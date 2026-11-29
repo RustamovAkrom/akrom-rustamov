@@ -1,0 +1,161 @@
+"use client";
+
+import { useMemo, useState } from "react";
+import { useTranslations } from "next-intl";
+import styles from "./page.module.css";
+
+type DecodedToken = {
+  header: Record<string, unknown>;
+  payload: Record<string, unknown>;
+  signature: string;
+};
+
+function decodeBase64Url(value: string): string {
+  const normalized = value.replace(/-/g, "+").replace(/_/g, "/");
+  const padded = normalized.padEnd(Math.ceil(normalized.length / 4) * 4, "=");
+  const binary = atob(padded);
+  const bytes = Uint8Array.from(binary, (character) => character.charCodeAt(0));
+  return new TextDecoder().decode(bytes);
+}
+
+function decodeJwt(value: string): DecodedToken {
+  const parts = value.trim().split(".");
+  if (parts.length !== 3 || parts.some((part) => part.length === 0)) {
+    throw new Error("invalid");
+  }
+
+  const header: unknown = JSON.parse(decodeBase64Url(parts[0]));
+  const payload: unknown = JSON.parse(decodeBase64Url(parts[1]));
+  if (!header || typeof header !== "object" || Array.isArray(header)) {
+    throw new Error("invalid");
+  }
+  if (!payload || typeof payload !== "object" || Array.isArray(payload)) {
+    throw new Error("invalid");
+  }
+
+  return {
+    header: header as Record<string, unknown>,
+    payload: payload as Record<string, unknown>,
+    signature: parts[2],
+  };
+}
+
+function formatTimestamp(value: unknown, locale: string): string | null {
+  if (typeof value !== "number" || !Number.isFinite(value)) return null;
+  return new Intl.DateTimeFormat(locale, {
+    dateStyle: "medium",
+    timeStyle: "medium",
+    timeZone: "UTC",
+  }).format(new Date(value * 1000));
+}
+
+export default function LabPage() {
+  const t = useTranslations("Lab");
+  const locale = useTranslations()("Common.footerLocation") ? "en-US" : "en-US";
+  const [token, setToken] = useState("");
+  const [submitted, setSubmitted] = useState(false);
+
+  const result = useMemo(() => {
+    if (!submitted || !token.trim()) return null;
+    try {
+      return { value: decodeJwt(token), error: false };
+    } catch {
+      return { value: null, error: true };
+    }
+  }, [submitted, token]);
+
+  const clear = () => {
+    setToken("");
+    setSubmitted(false);
+  };
+
+  return (
+    <main className={styles.page}>
+      <div className={styles.container}>
+        <header className={styles.hero}>
+          <p className={styles.eyebrow}><span />{t("eyebrow")}</p>
+          <h1>{t("title")}</h1>
+          <p className={styles.description}>{t("description")}</p>
+        </header>
+
+        <section className={styles.tool} aria-labelledby="jwt-title">
+          <div className={styles.toolHeader}>
+            <div>
+              <p className={styles.index}>01 / SECURITY UTILITY</p>
+              <h2 id="jwt-title">{t("jwtTitle")}</h2>
+              <p>{t("jwtDescription")}</p>
+            </div>
+            <span className={styles.localBadge}>{t("localBadge")}</span>
+          </div>
+
+          <label className={styles.label} htmlFor="jwt-input">{t("inputLabel")}</label>
+          <textarea
+            id="jwt-input"
+            className={styles.input}
+            value={token}
+            onChange={(event) => {
+              setToken(event.target.value);
+              setSubmitted(false);
+            }}
+            placeholder={t("inputPlaceholder")}
+            spellCheck={false}
+            autoCapitalize="off"
+            autoCorrect="off"
+            rows={4}
+          />
+          <div className={styles.actions}>
+            <button className={styles.primaryButton} type="button" onClick={() => setSubmitted(true)} disabled={!token.trim()}>
+              {t("decode")}
+            </button>
+            <button className={styles.secondaryButton} type="button" onClick={clear}>{t("clear")}</button>
+          </div>
+
+          {result?.error && <p className={styles.error} role="alert">{t("invalid")}</p>}
+          {!result && <p className={styles.hint}>{t("empty")}</p>}
+
+          {result?.value && (
+            <div className={styles.results} aria-live="polite">
+              <article className={styles.resultPanel}>
+                <h3>{t("header")}</h3>
+                <pre>{JSON.stringify(result.value.header, null, 2)}</pre>
+              </article>
+              <article className={styles.resultPanel}>
+                <h3>{t("payload")}</h3>
+                <pre>{JSON.stringify(result.value.payload, null, 2)}</pre>
+              </article>
+              <article className={styles.resultPanel}>
+                <h3>{t("signature")}</h3>
+                <pre className={styles.signature}>{result.value.signature || "—"}</pre>
+              </article>
+              <div className={styles.claims}>
+                {(["iat", "nbf", "exp"] as const).map((claim) => {
+                  const value = result.value?.payload[claim];
+                  const formatted = formatTimestamp(value, "en-US");
+                  const label = claim === "iat" ? t("issued") : claim === "nbf" ? t("notBefore") : t("expires");
+                  return (
+                    <div className={styles.claim} key={claim}>
+                      <span>{label}</span>
+                      <strong>{formatted ?? "—"}</strong>
+                    </div>
+                  );
+                })}
+              </div>
+            </div>
+          )}
+
+          <p className={styles.privacy}>{t("privacy")}</p>
+          <p className={styles.warning}>{t("warning")}</p>
+        </section>
+
+        <section className={styles.toolbox}>
+          <div>
+            <p className={styles.index}>02 / DEVELOPER UTILITIES</p>
+            <h2>{t("toolboxTitle")}</h2>
+            <p>{t("toolboxDescription")}</p>
+          </div>
+          <span className={styles.comingSoon}>{t("comingSoon")}</span>
+        </section>
+      </div>
+    </main>
+  );
+}
