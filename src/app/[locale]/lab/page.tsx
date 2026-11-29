@@ -1,7 +1,7 @@
 "use client";
 
 import { useMemo, useState } from "react";
-import { useTranslations } from "next-intl";
+import { useLocale, useTranslations } from "next-intl";
 import styles from "./page.module.css";
 
 type DecodedToken = {
@@ -51,7 +51,8 @@ function formatTimestamp(value: unknown, locale: string): string | null {
 
 export default function LabPage() {
   const t = useTranslations("Lab");
-  const locale = useTranslations()("Common.footerLocation") ? "en-US" : "en-US";
+  const locale = useLocale();
+  const dateLocale = locale === "ru" ? "ru-RU" : locale === "uz" ? "uz-UZ" : "en-US";
   const [token, setToken] = useState("");
   const [submitted, setSubmitted] = useState(false);
 
@@ -130,7 +131,7 @@ export default function LabPage() {
               <div className={styles.claims}>
                 {(["iat", "nbf", "exp"] as const).map((claim) => {
                   const value = result.value?.payload[claim];
-                  const formatted = formatTimestamp(value, "en-US");
+                  const formatted = formatTimestamp(value, dateLocale);
                   const label = claim === "iat" ? t("issued") : claim === "nbf" ? t("notBefore") : t("expires");
                   return (
                     <div className={styles.claim} key={claim}>
