@@ -262,7 +262,8 @@
       "number": "Системы счисления",
       "encoding": "Кодировки",
       "security": "Безопасность",
-      "data": "Данные"
+      "data": "Данные",
+      "developer": "Инструменты разработчика"
     },
     "tool": {
       "numberTitle": "Конвертер систем счисления",
@@ -279,7 +280,16 @@
       "jwtDescription": "Локально декодируйте JSON Web Token и изучайте header, claims и временные метки.",
       "jsonTitle": "JSON Formatter",
       "jsonShort": "Проверка · форматирование · минификация",
-      "jsonDescription": "Проверяйте JSON, форматируйте его для чтения или минифицируйте перед передачей. Данные остаются в браузере."
+      "jsonDescription": "Проверяйте JSON, форматируйте его для чтения или минифицируйте перед передачей. Данные остаются в браузере.",
+      "timestampTitle": "Конвертер времени",
+      "timestampShort": "Unix seconds · milliseconds · ISO 8601",
+      "timestampDescription": "Преобразует Unix timestamp и даты ISO 8601. Различает секунды и миллисекунды, показывает время UTC.",
+      "uuidTitle": "Генератор UUID",
+      "uuidShort": "Генерация криптографически случайного UUID v4",
+      "uuidDescription": "Создаёт UUID v4 с помощью криптографического генератора браузера.",
+      "urlTitle": "Анализатор URL",
+      "urlShort": "Разбор URL · origin · path · query · fragment",
+      "urlDescription": "Разбирает абсолютный URL на протокол, хост, порт, путь, query и fragment."
     },
     "inputBase": "Исходная система счисления",
     "numberInput": "Значение",
@@ -317,7 +327,33 @@
     "copy": "Копировать",
     "copied": "Скопировано",
     "copyFailed": "Копирование недоступно",
-    "footerNote": "Все инструменты работают локально в браузере. Эта страница не отправляет и не сохраняет введённые данные."
+    "footerNote": "Все инструменты работают локально в браузере. Эта страница не отправляет и не сохраняет введённые данные.",
+    "openCatalog": "Поиск инструментов",
+    "launcherHint": "Откройте каталог, чтобы найти и запустить нужный инструмент.",
+    "closeCatalog": "Закрыть каталог",
+    "timestampInput": "Unix timestamp или дата ISO 8601",
+    "timestampPlaceholder": "1795950000 или 2026-11-29T10:00:00Z",
+    "timestampIso": "ISO 8601",
+    "timestampSeconds": "Unix seconds",
+    "timestampMilliseconds": "Unix milliseconds",
+    "timestampUtc": "Дата UTC",
+    "timestampInvalid": "Введите корректный Unix timestamp или дату ISO 8601.",
+    "timestampHint": "Числа меньше 100 миллиардов считаются секундами, большие — миллисекундами. Результат отображается в UTC.",
+    "generateUuid": "Сгенерировать UUID v4",
+    "uuidHint": "Используется crypto.randomUUID() в браузере. Идентификатор не отправляется на сервер.",
+    "urlInput": "Абсолютный URL",
+    "urlInvalid": "Введите корректный абсолютный URL со схемой, например https://example.com/path.",
+    "urlHint": "Разбор выполняется локально в браузере. Это не проверка безопасности URL: перед серверным запросом отдельно валидируйте назначение.",
+    "urlField": {
+      "protocol": "Протокол",
+      "hostname": "Хост",
+      "port": "Порт",
+      "origin": "Origin",
+      "pathname": "Путь",
+      "search": "Query string",
+      "hash": "Fragment",
+      "credentials": "Учётные данные"
+    }
   },
   "FocusAreas": {
     "eyebrow": "ТРИ СВЯЗАННЫХ НАПРАВЛЕНИЯ",
