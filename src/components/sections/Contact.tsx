@@ -52,7 +52,8 @@ export default function Contact({ className = "" }: { className?: string }) {
   };
 
   return (
-    <section className={`section contact ${styles.contact} ${className}`.trim()} id="contact">\n      <PixelField />
+    <section className={`section contact ${styles.contact} ${className}`.trim()} id="contact">
+      <PixelField />
       <div className="fireflies" aria-hidden="true">
         {fireflyPositions.map((firefly, index) => (
           <div
