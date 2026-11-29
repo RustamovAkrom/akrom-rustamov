@@ -289,7 +289,10 @@
       "uuidDescription": "Создаёт UUID v4 с помощью криптографического генератора браузера.",
       "urlTitle": "Анализатор URL",
       "urlShort": "Разбор URL · origin · path · query · fragment",
-      "urlDescription": "Разбирает абсолютный URL на протокол, хост, порт, путь, query и fragment."
+      "urlDescription": "Разбирает абсолютный URL на протокол, хост, порт, путь, query и fragment.",
+      "fileHashTitle": "Хеш файла",
+      "fileHashShort": "SHA-256 · SHA-384 · SHA-512 для проверки целостности",
+      "fileHashDescription": "Вычисляет криптографический digest локального файла для проверки целостности или сравнения артефактов. Файл читается в браузере и не загружается на сервер."
     },
     "inputBase": "Исходная система счисления",
     "numberInput": "Значение",
@@ -354,7 +357,12 @@
       "hash": "Fragment",
       "credentials": "Учётные данные"
     },
-    "backToCatalog": "Открыть каталог"
+    "backToCatalog": "Открыть каталог",
+    "fileHashInput": "Выберите файл",
+    "fileHashSize": "Выбранный файл: {size} МБ",
+    "fileHashAction": "Вычислить хеш файла",
+    "fileHashHint": "Ограничение — 32 МБ, поскольку Web Crypto читает выбранный файл в память целиком. Для больших файлов используйте потоковый hash-инструмент.",
+    "fileTooLarge": "Размер выбранного файла превышает лимит 32 МБ."
   },
   "FocusAreas": {
     "eyebrow": "ТРИ СВЯЗАННЫХ НАПРАВЛЕНИЯ",
