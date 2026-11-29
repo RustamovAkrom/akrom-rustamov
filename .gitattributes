@@ -1,0 +1,2 @@
+# Keep Contentlayer MDX frontmatter consistent across operating systems
+posts/**/*.mdx text eol=lf
