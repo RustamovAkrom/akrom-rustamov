@@ -172,9 +172,9 @@
     "description": "Dastur muhandisligi yo‘lidagi professional sertifikatlarim va erishgan yutuqlarim."
   },
   "Blog": {
-    "heroEyebrow": "Blog",
-    "heroTitle": "Dasturiy <em>qaydlar.</em>",
-    "heroSub": "Dasturlash va tizimlar haqida qaydlar.",
+    "heroEyebrow": "TADQIQOTLAR VA MUHANDISLIK QAYDLARI",
+    "heroTitle": "Muhandislik <em>tadqiqotlari.</em>",
+    "heroSub": "Texnik tahlillar, takrorlanadigan tajribalar hamda dasturiy tizimlar va xavfsizlik haqidagi amaliy qaydlar.",
     "searchPlaceholder": "Maqolalarni qidirish...",
     "filtersToggle": "Filtrlar",
     "tagAll": "Barchasi",
@@ -229,5 +229,25 @@
     "toolboxDescription": "Brauzerda ishlaydigan vositalar to‘plami bosqichma-bosqich kengaytiriladi.",
     "comingSoon": "ISHLAB CHIQILMOQDA",
     "privacy": "Kiritilgan ma’lumotlar brauzeringizda lokal qayta ishlanadi va serverga yuborilmaydi."
+  },
+  "FocusAreas": {
+    "eyebrow": "O‘ZARO BOG‘LIQ UCH YO‘NALISH",
+    "title": "Yaratish. Sinash. Tushunish.",
+    "description": "Backend tizimlar, ilovalar xavfsizligi va texnik tadqiqotlarni birlashtirgan muhandislik amaliyoti — ishlaydigan loyihalar va takrorlash mumkin bo‘lgan natijalar bilan.",
+    "build": {
+      "title": "Backend muhandisligi",
+      "description": "Aniq chegaralar, ishonchli ma’lumot oqimlari, kuzatuvchanlik va production cheklovlarini hisobga olgan API hamda backend xizmatlarini loyihalash.",
+      "action": "Loyihalarni ko‘rish"
+    },
+    "secure": {
+      "title": "Ilovalar xavfsizligi",
+      "description": "Tizimlardagi zaif holatlarni o‘rganish, protokollar va ilova xatti-harakatlarini tahlil qilish hamda himoya bo‘yicha amaliy bilimga aylantirish.",
+      "action": "Laboratoriyani ochish"
+    },
+    "research": {
+      "title": "Texnik tadqiqotlar",
+      "description": "Dalillar, kontekst va cheklovlar bilan takrorlanadigan tajribalar, muhandislik qaydlari va xavfsizlik tadqiqotlarini nashr etish.",
+      "action": "Tadqiqotlarni o‘qish"
+    }
   }
 }
