@@ -262,7 +262,8 @@
       "number": "Number bases",
       "encoding": "Encoding",
       "security": "Security",
-      "data": "Data"
+      "data": "Data",
+      "developer": "Developer utilities"
     },
     "tool": {
       "numberTitle": "Number base converter",
@@ -279,7 +280,16 @@
       "jwtDescription": "Decode a JSON Web Token and inspect its header, claims and timestamps locally.",
       "jsonTitle": "JSON Formatter",
       "jsonShort": "Validate · pretty-print · minify",
-      "jsonDescription": "Validate JSON, format it for readability or minify it for transport. Input stays in this browser."
+      "jsonDescription": "Validate JSON, format it for readability or minify it for transport. Input stays in this browser.",
+      "timestampTitle": "Timestamp Converter",
+      "timestampShort": "Unix seconds · milliseconds · ISO 8601",
+      "timestampDescription": "Convert Unix timestamps and ISO 8601 date strings. Detects seconds versus milliseconds and displays UTC output.",
+      "uuidTitle": "UUID Generator",
+      "uuidShort": "Generate cryptographically random UUID v4",
+      "uuidDescription": "Generate a UUID v4 using the browser cryptographic random generator.",
+      "urlTitle": "URL Inspector",
+      "urlShort": "Parse URL · origin · path · query · fragment",
+      "urlDescription": "Parse an absolute URL into its components and inspect protocol, host, port, path, query, and fragment."
     },
     "inputBase": "Input number system",
     "numberInput": "Value",
@@ -317,7 +327,33 @@
     "copy": "Copy",
     "copied": "Copied",
     "copyFailed": "Copy unavailable",
-    "footerNote": "All tools run locally in your browser. No input is uploaded or stored by this page."
+    "footerNote": "All tools run locally in your browser. No input is uploaded or stored by this page.",
+    "openCatalog": "Search developer tools",
+    "launcherHint": "Open the tool catalog to find and launch a utility.",
+    "closeCatalog": "Close tool catalog",
+    "timestampInput": "Unix timestamp or ISO 8601 date",
+    "timestampPlaceholder": "1795950000 or 2026-11-29T10:00:00Z",
+    "timestampIso": "ISO 8601",
+    "timestampSeconds": "Unix seconds",
+    "timestampMilliseconds": "Unix milliseconds",
+    "timestampUtc": "UTC date",
+    "timestampInvalid": "Enter a valid Unix timestamp or ISO 8601 date.",
+    "timestampHint": "Numeric values below 100 billion are treated as seconds; larger values are treated as milliseconds. Output is UTC.",
+    "generateUuid": "Generate UUID v4",
+    "uuidHint": "Uses crypto.randomUUID() in the browser. The generated identifier is not sent to a server.",
+    "urlInput": "Absolute URL",
+    "urlInvalid": "Enter a valid absolute URL including its scheme, for example https://example.com/path.",
+    "urlHint": "Parsing happens locally in your browser. Do not treat parsing as URL safety validation; validate destinations separately before making server-side requests.",
+    "urlField": {
+      "protocol": "Protocol",
+      "hostname": "Hostname",
+      "port": "Port",
+      "origin": "Origin",
+      "pathname": "Path",
+      "search": "Query string",
+      "hash": "Fragment",
+      "credentials": "User info"
+    }
   },
   "FocusAreas": {
     "eyebrow": "THREE CONNECTED PRACTICES",
