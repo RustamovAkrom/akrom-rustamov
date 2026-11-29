@@ -1,0 +1,49 @@
+---
+title: "Python’da ishonchli background job’lar: idempotency va Outbox"
+date: "2026-11-29"
+description: "Takroriy delivery, worker crash va database-broker failure holatlariga chidamli Celery hamda RabbitMQ workflow’lari."
+tags: ["Backend", "Engineering"]
+readingTime: "8 min"
+slug: "reliable-python-background-jobs"
+locale: "uz"
+---
+
+# Python’da ishonchli background job’lar
+
+Queue o‘zi workflow’ni ishonchli qilmaydi. Producer xabarni publish qilib, muvaffaqiyatni qayd etishdan oldin crash bo‘lishi mumkin. Worker side effect’ni bajarib, ack’dan oldin to‘xtashi mumkin. Timeout’dan keyin broker xabarni qayta yuboradi. Bular distributed system’dagi odatiy failure window’lardir.
+
+Amaliy maqsad — **idempotent processing bilan at-least-once delivery**, exactly-once degan sehrli va’da emas.
+
+## Versionlangan contract
+
+Message barqaror identifier va qayta ishlash uchun zarur minimal ma’lumotni olib yurishi kerak. ORM object o‘rniga identifier yuboring. Event type, schema version, aggregate ID va timestamp qo‘shing. Consumer chegarasida validate qiling.
+
+## Idempotent side effect
+
+Payment, email yoki provisioning uchun qaysi delivery bir xil operatsiya ekanini aniqlang. Idempotency key’ni database unique constraint ostida saqlang. Key yozuvi va business state o‘zgarishi bitta transaction’da bajarilishi kerak. External API qo‘llasa, barqaror key yuboring. In-memory set restart’da yo‘qoladi va worker’lar orasida umumiy emas.
+
+## Dual-write muammosi
+
+HTTP request PostgreSQL’da order yaratib, keyin RabbitMQ’ga event yuboradi. Commit bajarilib, publish bajarilmasa — order bor, downstream servislar esa xabarni olmaydi. Tartibni almashtirish teskari nomuvofiqlikni keltiradi.
+
+Transactional Outbox business state va event row’ni bitta transaction’da yozadi. Alohida publisher pending row’larni publish qilib, delivered deb belgilaydi. Publisher publish’dan keyin crash bo‘lishi mumkin, shuning uchun consumer idempotent bo‘lishi shart.
+
+## Cheklangan retry budget
+
+Bounded exponential backoff, jitter, maksimal urinishlar soni va deadline belgilang. Validation error yoki doimiy business rejection’ni qayta urinmang. Retry tugasa dead-letter queue’ga o‘tkazing. Eng eski message yoshi va dead-letter o‘sishiga alert qo‘ying.
+
+## Ordering va concurrency
+
+Broker topology kafolatlamasa global ordering bor deb hisoblamang. Account yoki aggregate bo‘yicha tartib kerak bo‘lsa, key bo‘yicha partition qiling va consumer’da version’ni tekshiring. Worker concurrency’ni downstream imkoniyatiga qarab tanlang, prefetch’ni cheklang va poison message’ni ajrating.
+
+## Failure holatlarini sinash
+
+Queue depth, eng eski message yoshi, publish/consume rate, retry count, dead-letter volume, processing latency va worker saturation’ni kuzating. Log va trace’larni event ID bilan bog‘lang.
+
+Worker’ni side effect’dan keyin, ack’dan oldin o‘chiring; broker’ni to‘xtating; message’ni replay qiling; upstream’ni sekinlashtiring.
+
+## Xulosa
+
+Ishonchli async processing aniq contract, durable state, idempotency, cheklangan retry va observability’dan quriladi. Celery va RabbitMQ delivery mexanizmini beradi; application correctness esa arxitektura mas’uliyatidir.
+
+**Manbalar:** [RabbitMQ reliability](https://www.rabbitmq.com/docs/reliability), [Celery tasks](https://docs.celeryq.dev/en/stable/userguide/tasks.html), [Transactional Outbox](https://microservices.io/patterns/data/transactional-outbox.html).
