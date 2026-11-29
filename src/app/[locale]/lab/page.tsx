@@ -4,6 +4,9 @@ import { useMemo, useState } from "react";
 import { useLocale, useTranslations } from "next-intl";
 import styles from "./page.module.css";
 
+const MAX_JWT_CHARS = 64_000;
+const MAX_JSON_CHARS = 256_000;
+
 type DecodedToken = {
   header: Record<string, unknown>;
   payload: Record<string, unknown>;
@@ -15,11 +18,13 @@ function decodeBase64Url(value: string): string {
   const padded = normalized.padEnd(Math.ceil(normalized.length / 4) * 4, "=");
   const binary = atob(padded);
   const bytes = Uint8Array.from(binary, (character) => character.charCodeAt(0));
-  return new TextDecoder().decode(bytes);
+  return new TextDecoder("utf-8", { fatal: true }).decode(bytes);
 }
 
 function decodeJwt(value: string): DecodedToken {
-  const parts = value.trim().split(".");
+  const token = value.trim();
+  if (token.length > MAX_JWT_CHARS) throw new Error("too_large");
+  const parts = token.split(".");
   if (parts.length !== 3 || parts.some((part) => part.length === 0)) {
     throw new Error("invalid");
   }
@@ -57,27 +62,36 @@ export default function LabPage() {
   const [submitted, setSubmitted] = useState(false);
   const [jsonInput, setJsonInput] = useState("");
   const [jsonResult, setJsonResult] = useState<string | null>(null);
-  const [jsonError, setJsonError] = useState(false);
+  const [jsonError, setJsonError] = useState<"jsonInvalid" | "jsonTooLarge" | null>(null);
 
   const result = useMemo(() => {
     if (!submitted || !token.trim()) return null;
     try {
-      return { value: decodeJwt(token), error: false };
-    } catch {
-      return { value: null, error: true };
+      return { value: decodeJwt(token), error: null };
+    } catch (error) {
+      return {
+        value: null,
+        error: error instanceof Error && error.message === "too_large" ? "tooLarge" : "invalid",
+      };
     }
   }, [submitted, token]);
 
   const formatJson = () => {
+    if (jsonInput.length > MAX_JSON_CHARS) {
+      setJsonResult(null);
+      setJsonError("jsonTooLarge");
+      return;
+    }
+
     try {
       const parsed: unknown = JSON.parse(jsonInput);
       const formatted = JSON.stringify(parsed, null, 2);
       if (formatted === undefined) throw new Error("Unsupported JSON value");
       setJsonResult(formatted);
-      setJsonError(false);
+      setJsonError(null);
     } catch {
       setJsonResult(null);
-      setJsonError(true);
+      setJsonError("jsonInvalid");
     }
   };
 
@@ -127,7 +141,7 @@ export default function LabPage() {
             <button className={styles.secondaryButton} type="button" onClick={clear}>{t("clear")}</button>
           </div>
 
-          {result?.error && <p className={styles.error} role="alert">{t("invalid")}</p>}
+          {result?.error && <p className={styles.error} role="alert">{t(result.error)}</p>}
           {!result && <p className={styles.hint}>{t("empty")}</p>}
 
           {result?.value && (
@@ -181,7 +195,7 @@ export default function LabPage() {
             onChange={(event) => {
               setJsonInput(event.target.value);
               setJsonResult(null);
-              setJsonError(false);
+              setJsonError(null);
             }}
             placeholder={t("jsonInputPlaceholder")}
             spellCheck={false}
@@ -194,7 +208,7 @@ export default function LabPage() {
               {t("formatJson")}
             </button>
           </div>
-          {jsonError && <p className={styles.error} role="alert">{t("jsonInvalid")}</p>}
+          {jsonError && <p className={styles.error} role="alert">{t(jsonError)}</p>}
           {jsonResult !== null && (
             <article className={styles.resultPanel} aria-live="polite">
               <h3>{t("jsonOutput")}</h3>
