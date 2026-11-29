@@ -338,5 +338,27 @@
       "description": "Dalillar, kontekst va cheklovlar bilan takrorlanadigan tajribalar, muhandislik qaydlari va xavfsizlik tadqiqotlarini nashr etish.",
       "action": "Tadqiqotlarni o‘qish"
     }
+  },
+  "EngineeringWorkflow": {
+    "eyebrow": "MUHANDISLIK YONDASHUVIM",
+    "title": "Muammodan ishonchli tizimgacha.",
+    "description": "Texnik qarorlarni haqiqiy talablar, o‘lchanadigan sifat va uzoq muddatli qo‘llab-quvvatlash bilan bog‘laydigan amaliy jarayon.",
+    "understand": {
+      "title": "Muammoni tushunish",
+      "description": "Texnologiya tanlashdan oldin foydalanuvchi ehtiyoji, cheklovlar, tahdid modeli va nosozlik holatlarini aniqlash."
+    },
+    "design": {
+      "title": "Chegaralarni loyihalash",
+      "description": "API shartnomalari, ma’lumotlar egaligi, servis chegaralari va rivojlana oladigan sodda arxitekturani belgilash."
+    },
+    "validate": {
+      "title": "Xatti-harakatni tekshirish",
+      "description": "Faqat odatiy holatlarni emas, chekka vaziyatlar, xavfsizlik taxminlari, unumdorlik chegaralari va tiklanishni ham sinash."
+    },
+    "deliver": {
+      "title": "Yetkazish va yaxshilash",
+      "description": "Kuzatiladigan va hujjatlashtirilgan dasturiy ta’minotni chiqarish, keyin fikr-mulohaza va real ko‘rsatkichlar asosida yaxshilash."
+    },
+    "note": "Arxitektura faqat ko‘rinish uchun emas. Qarorlar talablar, dalillar va ekspluatatsiya cheklovlariga asoslanadi."
   }
 }
