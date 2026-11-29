@@ -581,3 +581,94 @@
     transform: none;
   }
 }
+
+
+/* Large display typography: letterforms filled with a restrained code mosaic. */
+.home :global(.hero__name .hn-line),
+.home :global(.s-title),
+.home :global(.section h2:not(.modal-title)) {
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='176' height='48' viewBox='0 0 176 48'%3E%3Crect width='176' height='48' fill='none'/%3E%3Cg fill='%237de8d7' font-family='monospace' font-size='8' font-weight='700' opacity='.9'%3E%3Ctext x='2' y='10'%3E01 / BUILD / 0x%3C/text%3E%3Ctext x='2' y='23'%3EAPI :: TRACE :: 101%3C/text%3E%3Ctext x='2' y='36'%3ESECURE / 0101 / SYS%3C/text%3E%3C/g%3E%3C/svg%3E");
+  background-size: 176px 48px;
+  background-position: 0 0;
+  background-clip: text;
+  -webkit-background-clip: text;
+  color: transparent;
+  -webkit-text-fill-color: transparent;
+  transition: background-position .9s var(--ease), filter .45s var(--ease);
+}
+
+.home :global(.hero__name .hn-stroke) {
+  -webkit-text-stroke: 1px var(--acc-cyan);
+  text-shadow: none;
+}
+
+.home :global(.hero__name:hover .hn-line),
+.home :global(.s-title:hover),
+.home :global(.section h2:not(.modal-title):hover) {
+  background-position: 88px 24px;
+  filter: drop-shadow(0 0 16px var(--glow-cyan));
+}
+
+.home :global(.s-title em) {
+  background: inherit;
+  background-clip: text;
+  -webkit-background-clip: text;
+  color: transparent;
+  -webkit-text-fill-color: transparent;
+  text-shadow: none;
+}
+
+.home :global(.section .s-label::after) {
+  display: none;
+}
+
+.home :global(.section .s-label) {
+  border-radius: 2px;
+  box-shadow: none;
+}
+
+.home :global(.section-anim) {
+  clip-path: none;
+  filter: none;
+  transform: translate3d(0, 34px, 0);
+}
+
+.home :global(.section-anim:nth-of-type(even)) {
+  transform: translate3d(0, 34px, 0);
+}
+
+.home :global(.section-anim.section-visible) {
+  transform: translate3d(0, 0, 0);
+}
+
+.home :global(.section-anim::after) {
+  box-shadow: none;
+}
+
+.home :global(.about__highlight:hover),
+.home :global(.sk:hover),
+.home :global(.svc:hover),
+.home :global(.blog-card:hover),
+.home :global(.cert:hover),
+.home :global(.funfact:hover) {
+  transform: translateY(-5px);
+}
+
+@media (max-width: 760px) {
+  .home :global(.section-anim),
+  .home :global(.section-anim:nth-of-type(even)) {
+    transform: translate3d(0, 18px, 0);
+  }
+
+  .home :global(.section-anim.section-visible) {
+    transform: none;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .home :global(.hero__name .hn-line),
+  .home :global(.s-title),
+  .home :global(.section h2:not(.modal-title)) {
+    transition: none;
+  }
+}
