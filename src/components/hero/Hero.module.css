@@ -13,8 +13,8 @@
   z-index: 1;
   inset: 0;
   background:
-    linear-gradient(90deg, var(--bg) 0%, transparent 18%, transparent 82%, var(--bg) 100%),
-    linear-gradient(180deg, color-mix(in srgb, var(--bg) 10%, transparent), transparent 24%, transparent 76%, color-mix(in srgb, var(--bg) 22%, transparent));
+    linear-gradient(90deg, color-mix(in srgb, var(--bg) 28%, transparent), transparent 18%, transparent 82%, color-mix(in srgb, var(--bg) 28%, transparent)),
+    linear-gradient(180deg, color-mix(in srgb, var(--bg) 10%, transparent), transparent 22%, transparent 82%, color-mix(in srgb, var(--bg) 22%, transparent));
   content: "";
   pointer-events: none;
 }
@@ -23,14 +23,14 @@
   position: absolute;
   z-index: 2;
   inset: 0;
-  background: radial-gradient(ellipse at center, transparent 54%, color-mix(in srgb, var(--bg) 34%, transparent) 100%);
+  background: radial-gradient(ellipse at center, transparent 62%, color-mix(in srgb, var(--bg) 20%, transparent) 100%);
   pointer-events: none;
 }
 
 @media (max-width: 760px) {
   .animationBackground::after {
     background:
-      linear-gradient(90deg, color-mix(in srgb, var(--bg) 32%, transparent), transparent 24%, transparent 76%, color-mix(in srgb, var(--bg) 32%, transparent)),
-      linear-gradient(180deg, color-mix(in srgb, var(--bg) 14%, transparent), transparent 28%, transparent 82%, color-mix(in srgb, var(--bg) 30%, transparent));
+      linear-gradient(90deg, color-mix(in srgb, var(--bg) 22%, transparent), transparent 20%, transparent 80%, color-mix(in srgb, var(--bg) 22%, transparent)),
+      linear-gradient(180deg, color-mix(in srgb, var(--bg) 12%, transparent), transparent 24%, transparent 78%, color-mix(in srgb, var(--bg) 24%, transparent));
   }
 }
