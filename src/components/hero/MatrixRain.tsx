@@ -84,13 +84,13 @@ function initializeMatrixRain(canvas: HTMLCanvasElement, context: CanvasRenderin
     const columnCount = Math.ceil(width / columnGap);
     columns.length = 0;
 
-    const layerCount = lowPower.matches ? 2 : 3;
+    const layerCount = lowPower.matches ? 1 : 2;
     for (let layer = 0; layer < layerCount; layer += 1) {
       const depth = layer / (layerCount - 1);
       const scale = 0.72 + depth * 0.48;
       const layerFontSize = fontSize * scale;
       const layerColumnGap = layerFontSize * (0.82 + Math.random() * 0.18);
-      const layerColumnCount = Math.ceil(width / layerColumnGap * (1.12 + depth * 0.12));
+      const layerColumnCount = Math.ceil(width / layerColumnGap * (0.58 + depth * 0.16));
       for (let index = 0; index < layerColumnCount; index += 1) {
         const x = Math.random() * width;
         const y = Math.random() * height;
@@ -112,7 +112,7 @@ function initializeMatrixRain(canvas: HTMLCanvasElement, context: CanvasRenderin
   function drawStaticFrame() {
     context.clearRect(0, 0, width, height);
     for (const column of columns) {
-      context.globalAlpha = document.documentElement.dataset.theme === "light" ? 0.68 : 0.42;
+      context.globalAlpha = document.documentElement.dataset.theme === "light" ? 0.36 : 0.30;
       context.fillStyle = systemColors[column.system];
       context.font = `${document.documentElement.dataset.theme === "light" ? "700 " : ""}${fontSize * column.scale}px "JetBrains Mono", monospace`;
       for (let index = 0; index < column.glyphs.length; index += 1) {
@@ -162,9 +162,9 @@ function initializeMatrixRain(canvas: HTMLCanvasElement, context: CanvasRenderin
         if (glyphY < -cellSize || glyphY > height) continue;
 
         if (isLightTheme) {
-          context.globalAlpha = index === 0 ? 1 : Math.max(0.18, 0.82 - index * 0.05);
+          context.globalAlpha = index === 0 ? 1 : Math.max(0.10, 0.52 - index * 0.035);
         } else {
-          context.globalAlpha = index === 0 ? 0.95 : Math.max(0.06, 0.64 - index * 0.05);
+          context.globalAlpha = index === 0 ? 0.95 : Math.max(0.035, 0.42 - index * 0.035);
         }
         context.globalAlpha *= 0.38 + column.depth * 0.62;
         context.fillStyle = index === 0 ? headColor : systemColors[column.system];
