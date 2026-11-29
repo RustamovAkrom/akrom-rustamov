@@ -157,26 +157,30 @@
 }
 
 .home :global(.section-anim) {
-  clip-path: inset(5% 2% 5% round 24px);
-  filter: blur(6px);
+  clip-path: inset(7% 2% 7% round 28px);
+  filter: blur(10px) saturate(.72);
   opacity: 0;
-  transform: translate3d(0, 34px, 0) scale(0.985);
+  transform: perspective(1400px) translate3d(0, 48px, 0) rotateX(1.8deg) scale(.975);
+  transform-origin: 50% 0;
   transition:
-    clip-path 0.9s var(--ease),
-    filter 0.75s var(--ease),
-    opacity 0.75s var(--ease),
-    transform 0.9s var(--ease);
+    clip-path 1.05s var(--ease),
+    filter .9s var(--ease),
+    opacity .85s var(--ease),
+    transform 1.05s var(--ease);
+  will-change: clip-path, filter, opacity, transform;
 }
 
 .home :global(.section-anim:nth-of-type(even)) {
-  transform: translate3d(18px, 0, 0) scale(0.99);
+  transform: perspective(1400px) translate3d(34px, 22px, 0) rotateY(-2deg) rotateX(1deg) scale(.975);
+  transform-origin: 100% 50%;
 }
 
 .home :global(.section-anim.section-visible) {
   clip-path: inset(0 round 0);
-  filter: blur(0);
+  filter: blur(0) saturate(1);
   opacity: 1;
-  transform: translate3d(0, 0, 0) scale(1);
+  transform: perspective(1400px) translate3d(0, 0, 0) rotateX(0) rotateY(0) scale(1);
+  will-change: auto;
 }
 
 .home :global(.section-anim::after) {
