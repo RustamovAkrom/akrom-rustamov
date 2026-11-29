@@ -7,5 +7,5 @@ import styles from "./PixelField.module.css";
  * CSS-only animation keeps the effect inexpensive and respects reduced motion.
  */
 export default function PixelField() {
-  return <div className={styles.field} aria-hidden="true" />;
+  return <div className={`${styles.field} section-pixels`} aria-hidden="true" />;
 }
