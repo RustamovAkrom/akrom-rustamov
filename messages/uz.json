@@ -15,8 +15,8 @@
   },
   "Hero": {
     "availability": "mavjud · Toshkent",
-    "role": "Python Backend Developer",
-    "tagline": "Sizning backend tizimingiz ishonchli va kengaytiriladigan bo‘lishini ta'minlayman.\nIlovani ishonchli tarzda yetkazib berish va xizmatni mustahkam saqlashga e'tibor beraman.",
+    "role": "Backend muhandisi · Xavfsizlik tadqiqotchisi",
+    "tagline": "Ishonchli backend tizimlarini yarataman, ilovalardagi zaifliklarni o‘rganaman va texnik xulosalarni amaliy vositalar hamda tushunarli tadqiqotlarga aylantiraman.",
     "projects": "Loyihalarni ko‘rish",
     "contact": "Bog‘lanish",
     "downloadCv": "CV yuklash",
