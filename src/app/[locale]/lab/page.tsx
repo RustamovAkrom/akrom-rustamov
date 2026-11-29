@@ -11,8 +11,8 @@ const MAX_HASH_CHARS = 1_000_000;
 
 type Base = 2 | 8 | 10 | 16;
 type ByteFormat = "text" | "hex" | "binary" | "base64" | "base64url";
-type ToolId = "number" | "bytes" | "hash" | "jwt" | "json";
-type Category = "all" | "number" | "encoding" | "security" | "data";
+type ToolId = "number" | "bytes" | "hash" | "jwt" | "json" | "timestamp" | "uuid" | "url";
+type Category = "all" | "number" | "encoding" | "security" | "data" | "developer";
 type DecodedToken = { header: Record<string, unknown>; payload: Record<string, unknown>; signature: string };
 
 function decodeBase64Url(value: string): string {
@@ -118,7 +118,7 @@ function toHex(bytes: Uint8Array): string {
   return Array.from(bytes, (byte) => byte.toString(16).padStart(2, "0")).join("");
 }
 
-const toolIds: ToolId[] = ["number", "bytes", "hash", "jwt", "json"];
+const toolIds: ToolId[] = ["number", "bytes", "hash", "jwt", "json", "timestamp", "uuid", "url"];
 
 export default function LabPage() {
   const t = useTranslations("Lab");
@@ -126,6 +126,11 @@ export default function LabPage() {
   const dateLocale = locale === "ru" ? "ru-RU" : locale === "uz" ? "uz-UZ" : "en-US";
 
   const [search, setSearch] = useState("");
+  const [catalogOpen, setCatalogOpen] = useState(false);
+  const [selectedTool, setSelectedTool] = useState<ToolId | null>(null);
+  const [timestampInput, setTimestampInput] = useState("1795950000");
+  const [uuidOutput, setUuidOutput] = useState("");
+  const [urlInput, setUrlInput] = useState("https://example.com:8443/path?query=value#section");
   const [category, setCategory] = useState<Category>("all");
   const [numberInput, setNumberInput] = useState("255");
   const [numberBase, setNumberBase] = useState<Base>(10);
@@ -170,10 +175,13 @@ export default function LabPage() {
     hash: { title: t("tool.hashTitle"), short: t("tool.hashShort"), description: t("tool.hashDescription") },
     jwt: { title: t("tool.jwtTitle"), short: t("tool.jwtShort"), description: t("tool.jwtDescription") },
     json: { title: t("tool.jsonTitle"), short: t("tool.jsonShort"), description: t("tool.jsonDescription") },
+    timestamp: { title: t("tool.timestampTitle"), short: t("tool.timestampShort"), description: t("tool.timestampDescription") },
+    uuid: { title: t("tool.uuidTitle"), short: t("tool.uuidShort"), description: t("tool.uuidDescription") },
+    url: { title: t("tool.urlTitle"), short: t("tool.urlShort"), description: t("tool.urlDescription") },
   };
   const categoryLabels: Record<Category, string> = {
     all: t("category.all"), number: t("category.number"), encoding: t("category.encoding"),
-    security: t("category.security"), data: t("category.data"),
+    security: t("category.security"), data: t("category.data"), developer: t("category.developer"),
   };
   const formatLabels: Record<ByteFormat, string> = {
     text: t("format.text"), hex: t("format.hex"), binary: t("format.binary"),
@@ -189,7 +197,8 @@ export default function LabPage() {
       (category === "number" && id === "number") ||
       (category === "encoding" && id === "bytes") ||
       (category === "security" && (id === "hash" || id === "jwt")) ||
-      (category === "data" && id === "json");
+      (category === "data" && id === "json") ||
+      (category === "developer" && (id === "timestamp" || id === "uuid" || id === "url"));
     const searchable = (toolMetadata[id].title + " " + toolMetadata[id].short + " " + toolMetadata[id].description).toLocaleLowerCase();
     return matchesCategory && (!search.trim() || searchable.includes(search.trim().toLocaleLowerCase()));
   });
@@ -226,10 +235,38 @@ export default function LabPage() {
   };
 
   const jumpToTool = (id: ToolId) => {
-    document.getElementById("tool-" + id)?.scrollIntoView({ behavior: "smooth", block: "start" });
+    setSelectedTool(id);
+    setCatalogOpen(false);
+    setSearch("");
+    setCategory("all");
+  };
+
+  const timestampResult = useMemo(() => {
+    const raw = timestampInput.trim();
+    if (!raw) return null;
+    const numeric = Number(raw);
+    const date = Number.isFinite(numeric)
+      ? new Date(Math.abs(numeric) < 100_000_000_000 ? numeric * 1000 : numeric)
+      : new Date(raw);
+    if (Number.isNaN(date.getTime())) return null;
+    return { iso: date.toISOString(), unixSeconds: Math.floor(date.getTime() / 1000), unixMilliseconds: date.getTime(), utc: date.toUTCString() };
+  }, [timestampInput]);
+
+  const urlResult = useMemo(() => {
+    try {
+      const parsed = new URL(urlInput);
+      return { protocol: parsed.protocol, hostname: parsed.hostname, port: parsed.port || "—", origin: parsed.origin, pathname: parsed.pathname, search: parsed.search || "—", hash: parsed.hash || "—", credentials: parsed.username || parsed.password ? "present" : "none" };
+    } catch { return null; }
+  }, [urlInput]);
+
+  const generateUuid = () => {
+    if (globalThis.crypto?.randomUUID) setUuidOutput(globalThis.crypto.randomUUID());
+    else setUuidOutput("");
   };
 
   const formatLabel = (format: ByteFormat) => formatLabels[format];
+
+  useMemo(() => { return null; }, []);
 
   return (
     <main className={styles.page}>
@@ -240,33 +277,46 @@ export default function LabPage() {
           <p className={styles.description}>{t("description")}</p>
         </header>
 
-        <section className={styles.directory} aria-label={t("directoryTitle")}>
-          <div className={styles.directoryHeading}>
-            <div><p className={styles.index}>00 / TOOL DIRECTORY</p><h2>{t("directoryTitle")}</h2></div>
-            <span className={styles.toolCount}>{t("toolCount", { count: visibleTools.length })}</span>
-          </div>
-          <label className={styles.searchLabel} htmlFor="tool-search">{t("searchLabel")}</label>
-          <input id="tool-search" className={styles.searchInput} type="search" value={search} onChange={(event) => setSearch(event.target.value)} placeholder={t("searchPlaceholder")} />
-          <div className={styles.filters} role="group" aria-label={t("categoryLabel")}>
-            {(["all", "number", "encoding", "security", "data"] as const).map((item) => (
-              <button key={item} type="button" className={category === item ? styles.filterActive : styles.filter} aria-pressed={category === item} onClick={() => setCategory(item)}>
-                {categoryLabels[item]}
-              </button>
-            ))}
-          </div>
-          <div className={styles.directoryGrid}>
-            {visibleTools.map((id, index) => (
-              <button className={styles.directoryCard} key={id} type="button" onClick={() => jumpToTool(id)}>
-                <span className={styles.directoryNumber}>{String(index + 1).padStart(2, "0")}</span>
-                <span className={styles.directoryCardText}><strong>{toolMetadata[id].title}</strong><small>{toolMetadata[id].short}</small></span>
-                <span className={styles.directoryArrow} aria-hidden="true">↘</span>
-              </button>
-            ))}
-            {visibleTools.length === 0 && <p className={styles.noResults}>{t("noResults")}</p>}
-          </div>
+        <section className={styles.launcher} aria-label={t("directoryTitle")}>
+          <button type="button" className={styles.launcherButton} onClick={() => setCatalogOpen(true)} aria-haspopup="dialog">
+            <span className={styles.launcherIcon} aria-hidden="true">⌕</span>
+            <span className={styles.launcherText}><strong>{t("openCatalog")}</strong><small>{t("searchPlaceholder")}</small></span>
+            <kbd>⌘ K</kbd>
+          </button>
+          <p className={styles.launcherHint}>{t("launcherHint")}</p>
         </section>
+        {catalogOpen && (
+          <div className={styles.modalBackdrop} role="presentation" onMouseDown={(event) => { if (event.target === event.currentTarget) setCatalogOpen(false); }}>
+            <section className={styles.catalogModal} role="dialog" aria-modal="true" aria-labelledby="catalog-title">
+              <div className={styles.modalHeader}>
+                <div><p className={styles.index}>00 / TOOL CATALOG</p><h2 id="catalog-title">{t("directoryTitle")}</h2></div>
+                <button type="button" className={styles.modalClose} onClick={() => setCatalogOpen(false)} aria-label={t("closeCatalog")}>×</button>
+              </div>
+              <label className={styles.searchLabel} htmlFor="tool-search">{t("searchLabel")}</label>
+              <input id="tool-search" autoFocus className={styles.searchInput} type="search" value={search} onChange={(event) => setSearch(event.target.value)} placeholder={t("searchPlaceholder")} />
+              <div className={styles.filters} role="group" aria-label={t("categoryLabel")}>
+                {(["all", "number", "encoding", "security", "data", "developer"] as const).map((item) => (
+                  <button key={item} type="button" className={category === item ? styles.filterActive : styles.filter} aria-pressed={category === item} onClick={() => setCategory(item)}>{categoryLabels[item]}</button>
+                ))}
+              </div>
+              <div className={styles.modalResults}>
+                <span className={styles.toolCount}>{t("toolCount", { count: visibleTools.length })}</span>
+                <div className={styles.directoryGrid}>
+                  {visibleTools.map((id, index) => (
+                    <button className={styles.directoryCard} key={id} type="button" onClick={() => jumpToTool(id)}>
+                      <span className={styles.directoryNumber}>{String(index + 1).padStart(2, "0")}</span>
+                      <span className={styles.directoryCardText}><strong>{toolMetadata[id].title}</strong><small>{toolMetadata[id].short}</small></span>
+                      <span className={styles.directoryArrow} aria-hidden="true">↗</span>
+                    </button>
+                  ))}
+                  {visibleTools.length === 0 && <p className={styles.noResults}>{t("noResults")}</p>}
+                </div>
+              </div>
+            </section>
+          </div>
+        )}
 
-        {visibleTools.includes("number") && (
+        {selectedTool === "number" && (
           <section className={styles.tool} id="tool-number" aria-labelledby="number-title">
             <div className={styles.toolHeader}><div><p className={styles.index}>01 / NUMBER SYSTEMS</p><h2 id="number-title">{t("tool.numberTitle")}</h2><p>{t("tool.numberDescription")}</p></div><span className={styles.localBadge}>{t("localBadge")}</span></div>
             <div className={styles.formGrid}>
@@ -284,7 +334,7 @@ export default function LabPage() {
           </section>
         )}
 
-        {visibleTools.includes("bytes") && (
+        {selectedTool === "bytes" && (
           <section className={styles.tool} id="tool-bytes" aria-labelledby="bytes-title">
             <div className={styles.toolHeader}><div><p className={styles.index}>02 / ENCODING & BYTES</p><h2 id="bytes-title">{t("tool.bytesTitle")}</h2><p>{t("tool.bytesDescription")}</p></div><span className={styles.localBadge}>{t("localBadge")}</span></div>
             <div className={styles.formGrid}>
@@ -299,7 +349,7 @@ export default function LabPage() {
           </section>
         )}
 
-        {visibleTools.includes("hash") && (
+        {selectedTool === "hash" && (
           <section className={styles.tool} id="tool-hash" aria-labelledby="hash-title">
             <div className={styles.toolHeader}><div><p className={styles.index}>03 / CRYPTOGRAPHIC HASHES</p><h2 id="hash-title">{t("tool.hashTitle")}</h2><p>{t("tool.hashDescription")}</p></div><span className={styles.localBadge}>{t("localBadge")}</span></div>
             <div className={styles.formGrid}><div><label className={styles.label} htmlFor="hash-algorithm">{t("algorithm")}</label><select id="hash-algorithm" className={styles.select} value={hashAlgorithm} onChange={(event) => setHashAlgorithm(event.target.value as typeof hashAlgorithm)}><option>SHA-256</option><option>SHA-384</option><option>SHA-512</option></select></div><div className={styles.fieldNote}>{t("hashInputLimit")}</div></div>
@@ -312,7 +362,7 @@ export default function LabPage() {
           </section>
         )}
 
-        {visibleTools.includes("jwt") && (
+        {selectedTool === "jwt" && (
           <section className={styles.tool} id="tool-jwt" aria-labelledby="jwt-title">
             <div className={styles.toolHeader}><div><p className={styles.index}>04 / TOKEN INSPECTION</p><h2 id="jwt-title">{t("jwtTitle")}</h2><p>{t("jwtDescription")}</p></div><span className={styles.localBadge}>{t("localBadge")}</span></div>
             <label className={styles.label} htmlFor="jwt-input">{t("inputLabel")}</label>
@@ -325,7 +375,7 @@ export default function LabPage() {
           </section>
         )}
 
-        {visibleTools.includes("json") && (
+        {selectedTool === "json" && (
           <section className={styles.tool} id="tool-json" aria-labelledby="json-title">
             <div className={styles.toolHeader}><div><p className={styles.index}>05 / DATA FORMATTING</p><h2 id="json-title">{t("jsonTitle")}</h2><p>{t("jsonDescription")}</p></div><span className={styles.localBadge}>{t("localBadge")}</span></div>
             <label className={styles.label} htmlFor="json-input">{t("jsonInputLabel")}</label>
@@ -334,6 +384,39 @@ export default function LabPage() {
             {jsonError && <p className={styles.error} role="alert">{t(jsonError)}</p>}
             {jsonResult !== null && <article className={styles.resultPanel} aria-live="polite"><div className={styles.outputHeading}><h3>{t("jsonOutput")}</h3><button type="button" className={styles.copyButton} onClick={() => void copyValue("json", jsonResult)}>{copied === "json" ? t("copied") : t("copy")}</button></div><pre>{jsonResult}</pre></article>}
             <p className={styles.privacy}>{t("privacy")}</p>
+          </section>
+        )}
+
+        {selectedTool === "timestamp" && (
+          <section className={styles.tool} id="tool-timestamp" aria-labelledby="timestamp-title">
+            <div className={styles.toolHeader}><div><p className={styles.index}>06 / TIME CONVERSION</p><h2 id="timestamp-title">{t("tool.timestampTitle")}</h2><p>{t("tool.timestampDescription")}</p></div><span className={styles.localBadge}>{t("localBadge")}</span></div>
+            <label className={styles.label} htmlFor="timestamp-input">{t("timestampInput")}</label>
+            <input id="timestamp-input" className={styles.textInput} value={timestampInput} onChange={(event) => setTimestampInput(event.target.value)} placeholder={t("timestampPlaceholder")} spellCheck={false} />
+            {timestampResult ? <div className={styles.valueGrid}>
+              {([{key:"iso",label:t("timestampIso"),value:timestampResult.iso},{key:"seconds",label:t("timestampSeconds"),value:String(timestampResult.unixSeconds)},{key:"milliseconds",label:t("timestampMilliseconds"),value:String(timestampResult.unixMilliseconds)},{key:"utc",label:t("timestampUtc"),value:timestampResult.utc}]).map((item) => <article className={styles.valueCard} key={item.key}><div className={styles.valueHeading}><span>{item.label}</span><button type="button" className={styles.copyButton} onClick={() => void copyValue("timestamp-"+item.key,item.value)}>{copied === "timestamp-"+item.key ? t("copied") : t("copy")}</button></div><code>{item.value}</code></article>)}
+            </div> : <p className={styles.error} role="alert">{t("timestampInvalid")}</p>}
+            <p className={styles.hint}>{t("timestampHint")}</p>
+          </section>
+        )}
+
+        {selectedTool === "uuid" && (
+          <section className={styles.tool} id="tool-uuid" aria-labelledby="uuid-title">
+            <div className={styles.toolHeader}><div><p className={styles.index}>07 / IDENTIFIERS</p><h2 id="uuid-title">{t("tool.uuidTitle")}</h2><p>{t("tool.uuidDescription")}</p></div><span className={styles.localBadge}>{t("localBadge")}</span></div>
+            <div className={styles.actions}><button className={styles.primaryButton} type="button" onClick={generateUuid}>{t("generateUuid")}</button></div>
+            {uuidOutput && <div className={styles.hashOutput}><code>{uuidOutput}</code><button type="button" className={styles.copyButton} onClick={() => void copyValue("uuid",uuidOutput)}>{copied === "uuid" ? t("copied") : t("copy")}</button></div>}
+            <p className={styles.hint}>{t("uuidHint")}</p>
+          </section>
+        )}
+
+        {selectedTool === "url" && (
+          <section className={styles.tool} id="tool-url" aria-labelledby="url-title">
+            <div className={styles.toolHeader}><div><p className={styles.index}>08 / URL INSPECTION</p><h2 id="url-title">{t("tool.urlTitle")}</h2><p>{t("tool.urlDescription")}</p></div><span className={styles.localBadge}>{t("localBadge")}</span></div>
+            <label className={styles.label} htmlFor="url-input">{t("urlInput")}</label>
+            <input id="url-input" className={styles.textInput} value={urlInput} onChange={(event) => setUrlInput(event.target.value)} spellCheck={false} autoCapitalize="off" autoCorrect="off" />
+            {urlResult ? <div className={styles.valueGrid}>
+              {([{key:"protocol",value:urlResult.protocol},{key:"hostname",value:urlResult.hostname},{key:"port",value:urlResult.port},{key:"origin",value:urlResult.origin},{key:"pathname",value:urlResult.pathname},{key:"search",value:urlResult.search},{key:"hash",value:urlResult.hash},{key:"credentials",value:urlResult.credentials}]).map((item) => <article className={styles.valueCard} key={item.key}><div className={styles.valueHeading}><span>{t("urlField."+item.key)}</span><button type="button" className={styles.copyButton} onClick={() => void copyValue("url-"+item.key,item.value)}>{copied === "url-"+item.key ? t("copied") : t("copy")}</button></div><code>{item.value}</code></article>)}
+            </div> : <p className={styles.error} role="alert">{t("urlInvalid")}</p>}
+            <p className={styles.hint}>{t("urlHint")}</p>
           </section>
         )}
 
