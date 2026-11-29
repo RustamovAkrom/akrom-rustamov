@@ -133,7 +133,7 @@ export default function LabPage() {
   const [hashInput, setHashInput] = useState("");
   const [hashAlgorithm, setHashAlgorithm] = useState<"SHA-256" | "SHA-384" | "SHA-512">("SHA-256");
   const [hashOutput, setHashOutput] = useState("");
-  const [hashError, setHashError] = useState("");
+  const [hashError, setHashError] = useState<"hashTooLarge" | "hashUnavailable" | "hashFailed" | null>(null);
   const [hashBusy, setHashBusy] = useState(false);
   const [token, setToken] = useState("");
   const [submitted, setSubmitted] = useState(false);
@@ -156,25 +156,37 @@ export default function LabPage() {
 
   const jwtResult = useMemo(() => {
     if (!submitted || !token.trim()) return null;
-    try { return { value: decodeJwt(token), error: null as string | null }; }
+    try { return { value: decodeJwt(token), error: null as "tooLarge" | "invalid" | null }; }
     catch (error) {
-      return { value: null, error: error instanceof Error && error.message === "too_large" ? "tooLarge" : "invalid" };
+      return { value: null, error: (error instanceof Error && error.message === "too_large" ? "tooLarge" : "invalid") as "tooLarge" | "invalid" };
     }
   }, [submitted, token]);
 
-  const visibleTools = useMemo(() => {
-    const needle = search.trim().toLocaleLowerCase();
-    return toolIds.filter((id) => {
-      const matchesCategory =
-        category === "all" ||
-        (category === "number" && id === "number") ||
-        (category === "encoding" && id === "bytes") ||
-        (category === "security" && (id === "hash" || id === "jwt")) ||
-        (category === "data" && id === "json");
-      const searchable = (t("tool." + id + "Title") + " " + t("tool." + id + "Short") + " " + t("tool." + id + "Description")).toLocaleLowerCase();
-      return matchesCategory && (!needle || searchable.includes(needle));
-    });
-  }, [category, search, t]);
+  const toolMetadata: Record<ToolId, { title: string; short: string; description: string }> = {
+    number: { title: t("tool.numberTitle"), short: t("tool.numberShort"), description: t("tool.numberDescription") },
+    bytes: { title: t("tool.bytesTitle"), short: t("tool.bytesShort"), description: t("tool.bytesDescription") },
+    hash: { title: t("tool.hashTitle"), short: t("tool.hashShort"), description: t("tool.hashDescription") },
+    jwt: { title: t("tool.jwtTitle"), short: t("tool.jwtShort"), description: t("tool.jwtDescription") },
+    json: { title: t("tool.jsonTitle"), short: t("tool.jsonShort"), description: t("tool.jsonDescription") },
+  };
+  const categoryLabels: Record<Category, string> = {
+    all: t("category.all"), number: t("category.number"), encoding: t("category.encoding"),
+    security: t("category.security"), data: t("category.data"),
+  };
+  const formatLabels: Record<ByteFormat, string> = {
+    text: t("format.text"), hex: t("format.hex"), binary: t("format.binary"),
+    base64: t("format.base64"), base64url: t("format.base64url"),
+  };
+  const visibleTools = toolIds.filter((id) => {
+    const matchesCategory =
+      category === "all" ||
+      (category === "number" && id === "number") ||
+      (category === "encoding" && id === "bytes") ||
+      (category === "security" && (id === "hash" || id === "jwt")) ||
+      (category === "data" && id === "json");
+    const searchable = (toolMetadata[id].title + " " + toolMetadata[id].short + " " + toolMetadata[id].description).toLocaleLowerCase();
+    return matchesCategory && (!search.trim() || searchable.includes(search.trim().toLocaleLowerCase()));
+  });
 
   const copyValue = async (key: string, value: string) => {
     if (!value) return;
@@ -184,7 +196,7 @@ export default function LabPage() {
 
   const createHash = async () => {
     setHashOutput("");
-    setHashError("");
+    setHashError(null);
     if (!hashInput) return;
     if (hashInput.length > MAX_HASH_CHARS) { setHashError("hashTooLarge"); return; }
     if (!globalThis.isSecureContext || !globalThis.crypto?.subtle) { setHashError("hashUnavailable"); return; }
@@ -211,7 +223,7 @@ export default function LabPage() {
     document.getElementById("tool-" + id)?.scrollIntoView({ behavior: "smooth", block: "start" });
   };
 
-  const formatLabel = (format: ByteFormat) => t("format." + format);
+  const formatLabel = (format: ByteFormat) => formatLabels[format];
 
   return (
     <main className={styles.page}>
@@ -232,7 +244,7 @@ export default function LabPage() {
           <div className={styles.filters} role="group" aria-label={t("categoryLabel")}>
             {(["all", "number", "encoding", "security", "data"] as const).map((item) => (
               <button key={item} type="button" className={category === item ? styles.filterActive : styles.filter} aria-pressed={category === item} onClick={() => setCategory(item)}>
-                {t("category." + item)}
+                {categoryLabels[item]}
               </button>
             ))}
           </div>
@@ -240,7 +252,7 @@ export default function LabPage() {
             {visibleTools.map((id, index) => (
               <button className={styles.directoryCard} key={id} type="button" onClick={() => jumpToTool(id)}>
                 <span className={styles.directoryNumber}>{String(index + 1).padStart(2, "0")}</span>
-                <span className={styles.directoryCardText}><strong>{t("tool." + id + "Title")}</strong><small>{t("tool." + id + "Short")}</small></span>
+                <span className={styles.directoryCardText}><strong>{toolMetadata[id].title}</strong><small>{toolMetadata[id].short}</small></span>
                 <span className={styles.directoryArrow} aria-hidden="true">↘</span>
               </button>
             ))}
