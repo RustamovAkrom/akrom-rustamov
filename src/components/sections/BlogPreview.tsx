@@ -8,7 +8,10 @@ export default function BlogPreview({ className = "" }: { className?: string }) 
     const locale = useLocale();
     const t = useTranslations('Sections');
     const common = useTranslations('Common');
-    const previewPosts = allPosts.filter((post) => post.locale === locale).slice(0, 3);
+    const previewPosts = allPosts
+        .filter((post) => post.locale === locale)
+        .sort((a, b) => new Date(b.date).getTime() - new Date(a.date).getTime())
+        .slice(0, 3);
 
     return (
         <section className={`section blog ${className}`.trim()} id="blog">
