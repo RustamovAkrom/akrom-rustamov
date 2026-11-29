@@ -2,7 +2,6 @@
 
 import Image from "next/image";
 import { useTranslations } from "next-intl";
-import { sporePositions } from "@/lib/fireflies";
 import avatarImage from "../../../public/images/avatar.png";
 import MatrixRain from "./MatrixRain";
 import styles from "./Hero.module.css";
@@ -15,9 +14,6 @@ export default function Hero() {
       <div className={styles.animationBackground} aria-hidden="true">
         <MatrixRain />
         <div className={styles.edgeBlur} />
-      </div>
-      <div className="spores" aria-hidden="true">
-        {sporePositions.map((spore, index) => <div key={index} className="spore" style={{ left: spore.left, top: spore.top, animationDelay: spore.delay, animationDuration: spore.duration }} />)}
       </div>
       <div className="orb-wrap" id="heroOrb">
         <div className="orb">
