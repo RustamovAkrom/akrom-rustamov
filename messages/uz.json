@@ -250,7 +250,7 @@
     "jsonInvalid": "JSON noto‘g‘ri. Vergul, qo‘shtirnoq, qavs va qiymat turlarini tekshiring.",
     "jsonOutput": "Formatlangan natija",
     "tooLarge": "Token brauzerda tekshirish uchun juda katta.",
-    "jsonTooLarge": "JSON hajmi brauzerdagi 256 KB limitdan oshdi."
+    "jsonTooLarge": "JSON hajmi brauzerdagi 256 000 belgilik limitdan oshdi."
   },
   "FocusAreas": {
     "eyebrow": "O‘ZARO BOG‘LIQ UCH YO‘NALISH",
