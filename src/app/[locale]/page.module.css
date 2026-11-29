@@ -672,3 +672,47 @@
     transition: none;
   }
 }
+
+
+[data-theme="light"] .home :global(.hero__name .hn-line),
+[data-theme="light"] .home :global(.s-title),
+[data-theme="light"] .home :global(.section h2:not(.modal-title)) {
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='176' height='48' viewBox='0 0 176 48'%3E%3Crect width='176' height='48' fill='none'/%3E%3Cg fill='%23125d6f' font-family='monospace' font-size='8' font-weight='700' opacity='.95'%3E%3Ctext x='2' y='10'%3E01 / BUILD / 0x%3C/text%3E%3Ctext x='2' y='23'%3EAPI :: TRACE :: 101%3C/text%3E%3Ctext x='2' y='36'%3ESECURE / 0101 / SYS%3C/text%3E%3C/g%3E%3C/svg%3E");
+}
+
+.home :global(.skills-item),
+.home :global(.c-link),
+.home :global(.hero__soc),
+.home :global(.section a.btn),
+.home :global(.focus-card),
+.home :global(.workflow-step) {
+  transition: color .25s var(--ease), border-color .3s var(--ease), background-color .3s var(--ease), transform .3s var(--ease), box-shadow .3s var(--ease);
+}
+
+.home :global(.skills-item:hover),
+.home :global(.c-link:hover),
+.home :global(.hero__soc:hover),
+.home :global(.section a.btn:hover) {
+  transform: translateY(-3px);
+}
+
+.home :global(.skills-item:hover) {
+  border-color: var(--bd-hi);
+  background-color: var(--glow);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .home :global(.skills-item),
+  .home :global(.c-link),
+  .home :global(.hero__soc),
+  .home :global(.section a.btn) {
+    transition: none;
+  }
+
+  .home :global(.skills-item:hover),
+  .home :global(.c-link:hover),
+  .home :global(.hero__soc:hover),
+  .home :global(.section a.btn:hover) {
+    transform: none;
+  }
+}
