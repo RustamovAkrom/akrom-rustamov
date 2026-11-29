@@ -250,7 +250,7 @@
     "jsonInvalid": "Invalid JSON. Check commas, quotes, brackets and value types.",
     "jsonOutput": "Formatted output",
     "tooLarge": "This token is too large to inspect in the browser.",
-    "jsonTooLarge": "JSON input exceeds the 256 KB browser-side limit."
+    "jsonTooLarge": "JSON input exceeds the 256,000-character browser-side limit."
   },
   "FocusAreas": {
     "eyebrow": "THREE CONNECTED PRACTICES",
