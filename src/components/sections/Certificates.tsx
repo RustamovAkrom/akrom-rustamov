@@ -22,7 +22,8 @@ export default function Certificates({ className = "" }: { className?: string })
   const [active, setActive] = useState<LocalizedCertificate | null>(null);
 
   return (
-    <section className={`section certs ${className}`.trim()} id="certificates">\n      <PixelField />
+    <section className={`section certs ${className}`.trim()} id="certificates">
+      <PixelField />
       <div className="container">
         <div className="s-head reveal">
           <span className="s-label mono">{t('Sections.certificatesLabel')}</span>
