@@ -252,7 +252,7 @@
     "tooLarge": "This token is too large to inspect in the browser.",
     "jsonTooLarge": "JSON input exceeds the 256,000-character browser-side limit.",
     "directoryTitle": "Find a tool",
-    "toolCount": "{count, plural, one {# tool} other {# tools}}",
+    "toolCount": "{count} tools",
     "searchLabel": "Search utilities",
     "searchPlaceholder": "Search: binary, hex, SHA-256, JWT, JSON…",
     "categoryLabel": "Filter tools",
