@@ -55,6 +55,9 @@ export default function LabPage() {
   const dateLocale = locale === "ru" ? "ru-RU" : locale === "uz" ? "uz-UZ" : "en-US";
   const [token, setToken] = useState("");
   const [submitted, setSubmitted] = useState(false);
+  const [jsonInput, setJsonInput] = useState("");
+  const [jsonResult, setJsonResult] = useState<string | null>(null);
+  const [jsonError, setJsonError] = useState(false);
 
   const result = useMemo(() => {
     if (!submitted || !token.trim()) return null;
@@ -64,6 +67,17 @@ export default function LabPage() {
       return { value: null, error: true };
     }
   }, [submitted, token]);
+
+  const formatJson = () => {
+    try {
+      const parsed: unknown = JSON.parse(jsonInput);
+      setJsonResult(JSON.stringify(parsed, null, 2));
+      setJsonError(false);
+    } catch {
+      setJsonResult(null);
+      setJsonError(true);
+    }
+  };
 
   const clear = () => {
     setToken("");
@@ -148,9 +162,48 @@ export default function LabPage() {
           <p className={styles.warning}>{t("warning")}</p>
         </section>
 
+        <section className={styles.tool} aria-labelledby="json-title">
+          <div className={styles.toolHeader}>
+            <div>
+              <p className={styles.index}>02 / DEVELOPER UTILITY</p>
+              <h2 id="json-title">{t("jsonTitle")}</h2>
+              <p>{t("jsonDescription")}</p>
+            </div>
+            <span className={styles.localBadge}>{t("localBadge")}</span>
+          </div>
+          <label className={styles.label} htmlFor="json-input">{t("jsonInputLabel")}</label>
+          <textarea
+            id="json-input"
+            className={styles.input}
+            value={jsonInput}
+            onChange={(event) => {
+              setJsonInput(event.target.value);
+              setJsonResult(null);
+              setJsonError(false);
+            }}
+            placeholder={t("jsonInputPlaceholder")}
+            spellCheck={false}
+            autoCapitalize="off"
+            autoCorrect="off"
+            rows={7}
+          />
+          <div className={styles.actions}>
+            <button className={styles.primaryButton} type="button" onClick={formatJson} disabled={!jsonInput.trim()}>
+              {t("formatJson")}
+            </button>
+          </div>
+          {jsonError && <p className={styles.error} role="alert">{t("jsonInvalid")}</p>}
+          {jsonResult !== null && (
+            <article className={styles.resultPanel} aria-live="polite">
+              <h3>{t("jsonOutput")}</h3>
+              <pre>{jsonResult}</pre>
+            </article>
+          )}
+          <p className={styles.privacy}>{t("privacy")}</p>
+        </section>
+
         <section className={styles.toolbox}>
           <div>
-            <p className={styles.index}>02 / DEVELOPER UTILITIES</p>
             <h2>{t("toolboxTitle")}</h2>
             <p>{t("toolboxDescription")}</p>
           </div>
