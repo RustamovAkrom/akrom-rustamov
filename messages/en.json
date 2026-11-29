@@ -228,7 +228,14 @@
     "toolboxTitle": "Developer Toolbox",
     "toolboxDescription": "A growing collection of browser-side utilities. More tools will be added incrementally.",
     "comingSoon": "IN DEVELOPMENT",
-    "privacy": "Your input is processed locally in this browser and is not sent to a server."
+    "privacy": "Your input is processed locally in this browser and is not sent to a server.",
+    "jsonTitle": "JSON Formatter",
+    "jsonDescription": "Validate JSON and format it with consistent indentation. The content stays in this browser.",
+    "jsonInputLabel": "Paste JSON",
+    "jsonInputPlaceholder": "{\"service\":\"api\",\"enabled\":true}",
+    "formatJson": "Format JSON",
+    "jsonInvalid": "Invalid JSON. Check commas, quotes, brackets and value types.",
+    "jsonOutput": "Formatted output"
   },
   "FocusAreas": {
     "eyebrow": "THREE CONNECTED PRACTICES",
