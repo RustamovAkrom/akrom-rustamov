@@ -179,6 +179,10 @@ export default function LabPage() {
     text: t("format.text"), hex: t("format.hex"), binary: t("format.binary"),
     base64: t("format.base64"), base64url: t("format.base64url"),
   };
+  const baseLabels: Record<string, string> = {
+    decimal: t("base.decimal"), binary: t("base.binary"),
+    octal: t("base.octal"), hexadecimal: t("base.hexadecimal"),
+  };
   const visibleTools = toolIds.filter((id) => {
     const matchesCategory =
       category === "all" ||
@@ -273,7 +277,7 @@ export default function LabPage() {
             <div className={styles.valueGrid}>
               {([{ base: 10 as Base, key: "decimal" }, { base: 2 as Base, key: "binary" }, { base: 8 as Base, key: "octal" }, { base: 16 as Base, key: "hexadecimal" }]).map((item) => {
                 const value = numberResult.value === null ? "" : formatInteger(numberResult.value, item.base);
-                return <article className={styles.valueCard} key={item.key}><div className={styles.valueHeading}><span>{t("base." + item.key)}</span><button type="button" className={styles.copyButton} disabled={!value} onClick={() => void copyValue("base-" + item.key, value)}>{copied === "base-" + item.key ? t("copied") : t("copy")}</button></div><code>{value || "—"}</code></article>;
+                return <article className={styles.valueCard} key={item.key}><div className={styles.valueHeading}><span>{baseLabels[item.key]}</span><button type="button" className={styles.copyButton} disabled={!value} onClick={() => void copyValue("base-" + item.key, value)}>{copied === "base-" + item.key ? t("copied") : t("copy")}</button></div><code>{value || "—"}</code></article>;
               })}
             </div>
             <p className={styles.hint}>{t("numberHint")}</p>
@@ -333,6 +337,7 @@ export default function LabPage() {
           </section>
         )}
 
+        {copied === "copyFailed" && <p className={styles.error} role="status">{t("copyFailed")}</p>}
         <p className={styles.footerNote}>{t("footerNote")}</p>
       </div>
     </main>
