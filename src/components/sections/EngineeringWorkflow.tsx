@@ -15,7 +15,8 @@ export default function EngineeringWorkflow({ className = "" }: { className?: st
   const t = useTranslations("EngineeringWorkflow");
 
   return (
-    <section className={`section ${styles.section} ${className}`.trim()} aria-labelledby="engineering-workflow-title">\n      <PixelField />
+    <section className={`section ${styles.section} ${className}`.trim()} aria-labelledby="engineering-workflow-title">
+      <PixelField />
       <div className="container">
         <header className={styles.heading}>
           <p className={styles.eyebrow}>{t("eyebrow")}</p>
