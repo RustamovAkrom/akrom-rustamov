@@ -245,7 +245,7 @@
     "jsonTitle": "JSON Formatter",
     "jsonDescription": "Validate JSON and format it with consistent indentation. The content stays in this browser.",
     "jsonInputLabel": "Paste JSON",
-    "jsonInputPlaceholder": "\"service\": \"api\", \"enabled\": true",
+    "jsonInputPlaceholder": "Paste a JSON object or array…",
     "formatJson": "Format JSON",
     "jsonInvalid": "Invalid JSON. Check commas, quotes, brackets and value types.",
     "jsonOutput": "Formatted output",
@@ -295,7 +295,8 @@
       "text": "Text (UTF-8)",
       "hex": "Hexadecimal",
       "binary": "Binary bytes",
-      "base64": "Base64"
+      "base64": "Base64",
+      "base64url": "Base64 URL-safe"
     },
     "convertFrom": "Convert from",
     "convertTo": "Convert to",
