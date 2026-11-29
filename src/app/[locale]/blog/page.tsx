@@ -99,6 +99,7 @@ export default function BlogPage() {
             <h1 className="blog-hero__title">
               {t.rich("heroTitle", { em: (chunks) => <em>{chunks}</em> })}
             </h1>
+            <p className="blog-hero__sub">{t("heroSub")}</p>
           </div>
         </div>
       </section>
