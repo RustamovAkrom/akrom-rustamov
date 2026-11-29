@@ -338,5 +338,27 @@
       "description": "Publish reproducible experiments, engineering notes and security investigations with evidence, context and limitations.",
       "action": "Read research"
     }
+  },
+  "EngineeringWorkflow": {
+    "eyebrow": "HOW I ENGINEER",
+    "title": "From problem to reliable system.",
+    "description": "A practical workflow that keeps technical decisions connected to real requirements, measurable quality, and long-term maintainability.",
+    "understand": {
+      "title": "Understand the problem",
+      "description": "Clarify the user need, constraints, threat model, and failure scenarios before choosing a technology."
+    },
+    "design": {
+      "title": "Design the boundaries",
+      "description": "Shape clear API contracts, data ownership, service boundaries, and the simplest architecture that can evolve."
+    },
+    "validate": {
+      "title": "Verify the behavior",
+      "description": "Test edge cases, security assumptions, performance limits, and failure recovery—not only the happy path."
+    },
+    "deliver": {
+      "title": "Ship and improve",
+      "description": "Deliver observable, documented software, then use real feedback and operational signals to guide the next iteration."
+    },
+    "note": "No cargo-cult architecture. Decisions follow requirements, evidence, and operational constraints."
   }
 }
