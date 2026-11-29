@@ -9,7 +9,9 @@
     "contact": "Contact",
     "menu": "Menu",
     "theme": "Toggle theme",
-    "language": "Choose language"
+    "language": "Choose language",
+    "lab": "Lab",
+    "research": "Research"
   },
   "Hero": {
     "availability": "available · Tashkent",
@@ -97,21 +99,66 @@
   },
   "Quote": {
     "items": [
-      { "text": "First understand the problem, then write the solution.", "author": "John Johnson" },
-      { "text": "Any fool can write code that a computer can understand. Good programmers write code that humans can understand.", "author": "Martin Fowler" },
-      { "text": "Simplicity is the foundation of good architecture.", "author": "Unknown" },
-      { "text": "Make it work, make it right, then make it fast.", "author": "Kent Beck" },
-      { "text": "Making code understandable is more important than simply writing good code.", "author": "Unknown" },
-      { "text": "Talk is cheap. Show me the code.", "author": "Linus Torvalds" },
-      { "text": "Programs must be written for people to read, and only incidentally for machines to execute.", "author": "Harold Abelson" },
-      { "text": "Adding complexity is easy. Keeping it simple is the real skill.", "author": "Unknown" },
-      { "text": "A good program makes complex things simple.", "author": "Grady Booch" },
-      { "text": "Perfection is achieved not when there is nothing more to add, but when there is nothing left to take away.", "author": "Antoine de Saint-Exupery" },
-      { "text": "Code is written once but read hundreds of times.", "author": "Unknown" },
-      { "text": "Good architecture accounts not only for today’s requirements, but for tomorrow’s changes.", "author": "Unknown" },
-      { "text": "The best optimization is to remove unnecessary complexity first.", "author": "Unknown" },
-      { "text": "Code shouldn’t just work — it should be easy to maintain.", "author": "Unknown" },
-      { "text": "A professional developer doesn’t write code, they create solutions to problems.", "author": "Unknown" }
+      {
+        "text": "First understand the problem, then write the solution.",
+        "author": "John Johnson"
+      },
+      {
+        "text": "Any fool can write code that a computer can understand. Good programmers write code that humans can understand.",
+        "author": "Martin Fowler"
+      },
+      {
+        "text": "Simplicity is the foundation of good architecture.",
+        "author": "Unknown"
+      },
+      {
+        "text": "Make it work, make it right, then make it fast.",
+        "author": "Kent Beck"
+      },
+      {
+        "text": "Making code understandable is more important than simply writing good code.",
+        "author": "Unknown"
+      },
+      {
+        "text": "Talk is cheap. Show me the code.",
+        "author": "Linus Torvalds"
+      },
+      {
+        "text": "Programs must be written for people to read, and only incidentally for machines to execute.",
+        "author": "Harold Abelson"
+      },
+      {
+        "text": "Adding complexity is easy. Keeping it simple is the real skill.",
+        "author": "Unknown"
+      },
+      {
+        "text": "A good program makes complex things simple.",
+        "author": "Grady Booch"
+      },
+      {
+        "text": "Perfection is achieved not when there is nothing more to add, but when there is nothing left to take away.",
+        "author": "Antoine de Saint-Exupery"
+      },
+      {
+        "text": "Code is written once but read hundreds of times.",
+        "author": "Unknown"
+      },
+      {
+        "text": "Good architecture accounts not only for today’s requirements, but for tomorrow’s changes.",
+        "author": "Unknown"
+      },
+      {
+        "text": "The best optimization is to remove unnecessary complexity first.",
+        "author": "Unknown"
+      },
+      {
+        "text": "Code shouldn’t just work — it should be easy to maintain.",
+        "author": "Unknown"
+      },
+      {
+        "text": "A professional developer doesn’t write code, they create solutions to problems.",
+        "author": "Unknown"
+      }
     ]
   },
   "GitHub": {
@@ -154,5 +201,33 @@
     "description": "The page you’re looking for doesn’t exist or has been moved.",
     "goHome": "← Go Home",
     "viewBlog": "View Blog"
+  },
+  "Lab": {
+    "lab": "Lab",
+    "research": "Research",
+    "eyebrow": "AKROM.DEV / LAB",
+    "title": "Practical tools for engineers.",
+    "description": "Small, focused utilities for backend development and application security. Processing stays in your browser unless a tool clearly says otherwise.",
+    "jwtTitle": "JWT Inspector",
+    "jwtDescription": "Decode a JSON Web Token and inspect its header, claims and timestamps locally.",
+    "jwtAction": "Open inspector",
+    "localBadge": "LOCAL · NO UPLOAD",
+    "inputLabel": "Paste a JWT",
+    "inputPlaceholder": "eyJhbGciOi...",
+    "decode": "Inspect token",
+    "clear": "Clear",
+    "header": "Header",
+    "payload": "Payload",
+    "signature": "Signature",
+    "expires": "Expires",
+    "issued": "Issued at",
+    "notBefore": "Not before",
+    "invalid": "This does not look like a valid three-part JWT.",
+    "empty": "Paste a token to inspect its structure.",
+    "warning": "Decoding is not signature verification. Never paste production secrets into a tool you do not trust.",
+    "toolboxTitle": "Developer Toolbox",
+    "toolboxDescription": "A growing collection of browser-side utilities. More tools will be added incrementally.",
+    "comingSoon": "IN DEVELOPMENT",
+    "privacy": "Your input is processed locally in this browser and is not sent to a server."
   }
 }
