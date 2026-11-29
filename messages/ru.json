@@ -245,7 +245,7 @@
     "jsonTitle": "JSON Formatter",
     "jsonDescription": "Проверяйте корректность JSON и форматируйте его с едиными отступами. Данные остаются в браузере.",
     "jsonInputLabel": "Вставьте JSON",
-    "jsonInputPlaceholder": "\"service\": \"api\", \"enabled\": true",
+    "jsonInputPlaceholder": "Вставьте JSON-объект или массив…",
     "formatJson": "Форматировать JSON",
     "jsonInvalid": "Некорректный JSON. Проверьте запятые, кавычки, скобки и типы значений.",
     "jsonOutput": "Результат",
@@ -295,7 +295,8 @@
       "text": "Текст (UTF-8)",
       "hex": "Шестнадцатеричная",
       "binary": "Двоичные байты",
-      "base64": "Base64"
+      "base64": "Base64",
+      "base64url": "Base64 URL-safe"
     },
     "convertFrom": "Исходный формат",
     "convertTo": "Целевой формат",
