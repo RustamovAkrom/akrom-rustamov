@@ -252,7 +252,7 @@
     "tooLarge": "Токен слишком большой для обработки в браузере.",
     "jsonTooLarge": "Размер JSON превышает локальный лимит в 256 000 символов.",
     "directoryTitle": "Найти инструмент",
-    "toolCount": "{count, plural, one {# инструмент} few {# инструмента} many {# инструментов} other {# инструмента}}",
+    "toolCount": "{count} инструментов",
     "searchLabel": "Поиск инструментов",
     "searchPlaceholder": "Например: binary, hex, SHA-256, JWT, JSON…",
     "categoryLabel": "Фильтр инструментов",
