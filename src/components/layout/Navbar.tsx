@@ -17,6 +17,8 @@ export default function Navbar() {
     { label: t("about"), href: "/#about", dataS: "about" },
     { label: t("skills"), href: "/#skills", dataS: "skills" },
     { label: t("portfolio"), href: "/#portfolio", dataS: "portfolio" },
+    { label: t("lab"), href: "/lab", dataS: null },
+    { label: t("research"), href: "/blog", dataS: null },
     { label: t("services"), href: "/#services", dataS: "services" },
     { label: t("certificates"), href: "/#certificates", dataS: "certificates" },
     { label: t("blog"), href: "/blog", dataS: null },
@@ -33,7 +35,7 @@ export default function Navbar() {
         <Link href="/" className="nav__brand">AR<span className="nav__dot">.</span></Link>
         <ul className="nav__list" id="navList">
           {navLinks.map((link) => <li key={link.href}>
-            {link.href === "/blog" ? (
+            {link.href === "/blog" || link.href === "/lab" ? (
               <NextLink href="/blog" className="nav__a" onClick={closeMenu}>{link.label}</NextLink>
             ) : (
               <Link href={isHome ? link.href.slice(1) : link.href} className={`nav__a ${link.isCta ? "nav__a--cta" : ""}`} data-s={link.dataS ?? undefined} onClick={closeMenu}>{link.label}</Link>
