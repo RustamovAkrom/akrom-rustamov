@@ -1,0 +1,136 @@
+---
+title: "Web and API Security Testing: A Practical Field Guide"
+date: "2026-11-29"
+description: "A repeatable workflow for testing authentication, authorization, sessions, input handling, and API business logic with Burp Suite and OWASP ZAP."
+tags:
+  - "Cybersecurity"
+  - "Web Security"
+  - "API Security"
+  - "Burp Suite"
+  - "OWASP ZAP"
+readingTime: "12 min read"
+slug: web-api-security-testing-field-guide
+locale: en
+---
+
+# Web and API Security Testing: A Practical Field Guide
+
+A proxy is not a testing methodology. Burp Suite and OWASP ZAP help inspect HTTP traffic, but useful security work starts with understanding the application, its trust boundaries, and the permissions of each identity.
+
+Use this workflow only against systems you own or have explicit written permission to assess. For practice, use intentionally vulnerable applications and training labs.
+
+## 1. Map the application before testing
+
+Inventory the observable surface:
+
+- Entry points: web pages, REST endpoints, GraphQL operations, WebSockets, uploads, and authentication callbacks.
+- Identities: anonymous, normal user, support/operator, and administrator.
+- Sensitive objects: profiles, invoices, orders, files, API keys, and admin settings.
+- Trust boundaries: browser to API, API to database, service to service, and application to external provider.
+- State-changing operations: create, update, delete, approve, export, invite, and payment.
+
+For every endpoint, record method, path, authentication requirement, required role, input sources, object identifiers, and expected side effects. Treat OpenAPI as a starting point, then compare it with observed traffic. Undocumented routes and inconsistent behavior matter.
+
+## 2. Separate authentication, sessions, and authorization
+
+Authentication answers who the caller is. Authorization answers what that identity may do. Session management protects identity continuity across requests.
+
+Test them independently:
+
+1. Authentication: registration, login, password reset, MFA enrollment and recovery, account lockout, and identity-provider callbacks.
+2. Session lifecycle: cookie flags, rotation after login or privilege changes, logout invalidation, idle and absolute expiry, and concurrent sessions.
+3. Authorization: roles, object ownership, tenant boundaries, and permissions for every HTTP method.
+4. Recovery paths: password reset must not become a weaker alternate login mechanism.
+
+Inspect Secure, HttpOnly, and SameSite cookie attributes. Check whether tokens leak into URLs, browser storage, logs, or referrer data. For bearer tokens, the server must validate issuer, audience, expiry, signature policy, and key rotation. Decoding a JWT is not signature verification.
+
+## 3. Prioritize object-level authorization
+
+Broken Object Level Authorization (BOLA/IDOR) is a major API risk. A user may read their own invoice but must not read another user's invoice, even if both requests have the same shape.
+
+In a local lab with two test accounts:
+
+- Create one object as Account A and another as Account B.
+- Capture Account A's legitimate request in Burp Proxy.
+- Replay it as Account B, changing only the object identifier.
+- Repeat for read, update, delete, download, and nested resources.
+- Verify that the server rejects unauthorized access without leaking object metadata.
+
+UUIDs do not replace authorization. Unpredictable identifiers are not access control. The server must check the caller's permission for the specific object and action.
+
+Also test function-level authorization: can a normal account call an administrative endpoint directly? Test tenant isolation and mass assignment. Client-supplied fields such as role, owner_id, price, or is_verified must not override server-controlled state.
+
+## 4. Use Burp Suite and ZAP as inspection workbenches
+
+A practical manual loop:
+
+1. Configure a dedicated browser profile to use the local proxy.
+2. Install the proxy CA certificate only in that testing profile.
+3. Browse normally and build a baseline request history.
+4. Send a selected request to Burp Repeater or ZAP's request editor.
+5. Change one variable at a time: identity, role, object ID, content type, parameter location, or state.
+6. Compare status, body, headers, timing, and server-side side effects.
+7. Save minimal evidence and restore test data after state-changing tests.
+
+Passive scanning is useful for initial observations. Active scanning sends requests that may change state or affect availability. Run it only with agreed scope, test accounts, rate limits, and a rollback plan. A scanner cannot prove business logic is correct.
+
+## 5. Test input handling by context
+
+Input validation is not one generic control. Identify where data flows and how it is interpreted:
+
+- SQL/ORM: use parameterized queries; never concatenate untrusted values into SQL.
+- HTML output: apply context-aware output encoding and safe templating.
+- File paths: canonicalize paths and enforce an allowlisted storage root.
+- Server-side URL fetches: validate scheme, hostname, resolved IP, redirects, and egress policy to reduce SSRF risk.
+- XML: disable dangerous external entity processing when it is not required.
+- JSON: use explicit request schemas and reject unexpected fields.
+- Uploads: validate size and content, use safe storage, and set download headers. Do not trust the filename or client MIME type.
+
+For SQL injection research, understand the query context and confirm the issue with a harmless test in a lab. Automated tools can produce false positives and do not replace manual verification.
+
+## 6. API-specific checks
+
+Use the OWASP API Security Top 10 as a risk taxonomy, not a substitute for testing. Inspect:
+
+- Object-level and function-level authorization.
+- Authentication weaknesses and token lifecycle.
+- Unrestricted resource consumption and missing rate limits.
+- Sensitive business flows that can be automated or abused.
+- SSRF and unsafe consumption of third-party APIs.
+- Security misconfiguration, inventory gaps, and old API versions.
+- Trust in data returned by upstream services.
+
+For every endpoint ask: who can call it, which object can they affect, how often, with what payload size, and what external work does it trigger?
+
+## 7. Write reproducible findings
+
+A useful finding includes the affected endpoint, preconditions and role, minimal reproduction steps, expected versus actual behavior, realistic impact, sanitized request/response evidence, and a server-side remediation with a regression test.
+
+Avoid reports that only say a scanner found a medium risk. Explain the violated security property. Example: the API authenticates the user but does not verify that the invoice belongs to the user's tenant.
+
+## 8. Practice lab
+
+Use PortSwigger Web Security Academy or OWASP Juice Shop locally:
+
+1. Intercept a normal request and understand every parameter.
+2. Test access control with two accounts.
+3. Test session invalidation after logout and password change.
+4. Review an API endpoint for object ownership and mass assignment.
+5. Compare manual observations with passive scanner output.
+6. Write a finding and add a regression test to a sample API.
+
+Keep a notebook with the hypothesis, changed request, observed result, and conclusion. This develops reasoning rather than command memorization.
+
+## Further research
+
+- [OWASP Web Security Testing Guide](https://owasp.org/www-project-web-security-testing-guide/) — practical test cases for identity, authentication, authorization, sessions, input validation, business logic, and APIs.
+- [OWASP ASVS](https://asvs.owasp.org/) — verifiable application-security requirements; the project's stable release is ASVS 5.0.0.
+- [OWASP API Security Project](https://owasp.org/www-project-api-security/) — API risk categories and supporting material.
+- [PortSwigger Web Security Academy](https://portswigger.net/web-security) — free interactive web-security labs.
+- [Burp Suite documentation](https://portswigger.net/burp/documentation) — Proxy, Repeater, Intruder, and scanner workflows.
+- [OWASP ZAP documentation](https://www.zaproxy.org/docs/) — desktop, automation, authentication, and scan configuration.
+- [OWASP Juice Shop](https://owasp.org/www-project-juice-shop/) — intentionally vulnerable application for local practice.
+
+## Key principle
+
+A reliable web assessment is a sequence of testable hypotheses about identity, authorization, data flow, and business impact. Tools accelerate observation; they do not replace understanding the application.
