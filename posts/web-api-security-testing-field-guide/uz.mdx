@@ -1,0 +1,136 @@
+---
+title: "Web va API xavfsizligini test qilish: amaliy qo‘llanma"
+date: "2026-11-29"
+description: "Burp Suite va OWASP ZAP bilan authentication, authorization, session, input handling va API business logic’ni tizimli tekshirish."
+tags:
+  - "Cybersecurity"
+  - "Web Security"
+  - "API Security"
+  - "Burp Suite"
+  - "OWASP ZAP"
+readingTime: "12 daqiqa o‘qish"
+slug: web-api-security-testing-field-guide
+locale: uz
+---
+
+# Web va API xavfsizligini test qilish: amaliy qo‘llanma
+
+HTTP proxy — test metodologiyasi emas. Burp Suite va OWASP ZAP HTTP trafikni tekshirishga yordam beradi, lekin sifatli security testing ilova, trust boundary va har bir identity’ning permission’larini tushunishdan boshlanadi.
+
+Faqat o‘zingizga tegishli yoki yozma ruxsat berilgan tizimlarni tekshiring. Mashq uchun ataylab zaif qilingan ilovalar va training lab’lardan foydalaning.
+
+## 1. Testdan oldin ilova xaritasini tuzing
+
+Ilovaning ko‘rinadigan surface qismlarini inventory qiling:
+
+- Entry points: web pages, REST endpoints, GraphQL operations, WebSockets, uploads va authentication callbacks.
+- Identity’lar: anonymous, oddiy user, support/operator va administrator.
+- Sensitive objects: profiles, invoices, orders, files, API keys va admin settings.
+- Trust boundaries: browser → API, API → database, service → service va application → external provider.
+- State-changing operations: create, update, delete, approve, export, invite va payment.
+
+Har bir endpoint uchun method, path, authentication talabi, role, input manbalari, object ID va side effect’larni yozing. OpenAPI’dan boshlang, lekin uni real trafik bilan solishtiring.
+
+## 2. Authentication, session va authorization’ni ajrating
+
+Authentication — caller kimligini aniqlaydi. Authorization — unga nima qilish mumkinligini belgilaydi. Session management esa request’lar orasida identity’ni himoya qiladi.
+
+Alohida tekshiring:
+
+1. Authentication: registration, login, password reset, MFA, recovery, account lockout va identity-provider callbacks.
+2. Session lifecycle: cookie flags, login yoki privilege change’dan keyingi rotation, logout invalidation, idle/absolute expiry va parallel sessions.
+3. Authorization: roles, object ownership, tenant boundaries va har bir HTTP method uchun permissions.
+4. Recovery: password reset zaif alternativ login mexanizmiga aylanmasligi kerak.
+
+Cookie’larda Secure, HttpOnly va SameSite atributlarini tekshiring. Token URL, browser storage, logs yoki referrer’ga chiqib ketmasin. Bearer token uchun server issuer, audience, expiry, signature policy va key rotation’ni tekshirishi kerak. JWT decode qilish signature verification emas.
+
+## 3. Object-level authorization’ga ustuvorlik bering
+
+Broken Object Level Authorization (BOLA/IDOR) API uchun muhim risk. User o‘z invoice’ini o‘qishi mumkin, ammo boshqa user’nikini emas.
+
+Ikki test account bilan lokal lab’da:
+
+- Account A va Account B nomidan alohida obyekt yarating.
+- Account A’ning haqiqiy request’ini Burp Proxy’da ushlang.
+- Account B bilan autentifikatsiya qilingan holda faqat object ID’ni o‘zgartirib takrorlang.
+- Read, update, delete, download va nested resources uchun ham tekshiring.
+- Server ruxsatsiz kirishni rad etishi va object metadata’ni oshkor qilmasligini tekshiring.
+
+UUID authorization o‘rnini bosmaydi. Taxmin qilish qiyin bo‘lgan ID access control emas. Server aniq user’ning aniq object va action ustidagi huquqini tekshirishi shart.
+
+Function-level authorization’ni ham tekshiring: oddiy user admin endpoint’ni chaqira oladimi? Tenant isolation va mass assignment’ni tekshiring. role, owner_id, price yoki is_verified kabi server boshqaradigan field’larni client o‘zgartira olmasligi kerak.
+
+## 4. Burp Suite va ZAP’dan tahlil vositasi sifatida foydalaning
+
+Amaliy sikl:
+
+1. Alohida browser profile’ni lokal proxy’ga sozlang.
+2. Proxy CA certificate’ni faqat shu test profile’iga o‘rnating.
+3. Ilovadan odatdagidek foydalanib baseline request history yig‘ing.
+4. Request’ni Burp Repeater yoki ZAP request editor’iga yuboring.
+5. Bir vaqtda faqat bitta variable’ni o‘zgartiring: identity, role, object ID, content type, parameter location yoki state.
+6. Status, body, headers, timing va server-side side effect’larni solishtiring.
+7. Minimal evidence saqlang va state-changing testdan keyin test data’ni tiklang.
+
+Passive scanning dastlabki kuzatuv uchun foydali. Active scanning state’ni o‘zgartirishi yoki availability’ga ta’sir qilishi mumkin. Uni faqat kelishilgan scope, test accounts, rate limits va rollback plan bilan ishlating. Scanner business logic to‘g‘riligini isbotlamaydi.
+
+## 5. Input handling’ni kontekstga qarab tekshiring
+
+Input validation bitta universal control emas. Data qayerga borishi va qanday talqin qilinishini aniqlang:
+
+- SQL/ORM: parameterized query ishlating; untrusted qiymatlarni SQL bilan string concatenation qilmang.
+- HTML: context-aware output encoding va xavfsiz templating.
+- File paths: canonicalization va allowlisted storage root.
+- Server-side URL fetch: SSRF xavfini kamaytirish uchun scheme, hostname, resolved IP, redirects va egress policy’ni tekshirish.
+- XML: kerak bo‘lmagan joyda xavfli external entity processing’ni o‘chirish.
+- JSON: explicit request schemas va noma’lum field’larni rad etish.
+- Upload: size va content validation, xavfsiz storage va download headers. Filename yoki client MIME type’ga ishonmang.
+
+SQL injection’ni o‘rganishda avval query context’ni tushuning va muammoni lab’da xavfsiz test bilan tasdiqlang. Automated tool’lar false positive berishi mumkin.
+
+## 6. API uchun alohida tekshiruvlar
+
+OWASP API Security Top 10’ni risk taxonomy sifatida ishlating, test o‘rniga emas. Quyidagilarni tekshiring:
+
+- Object-level va function-level authorization.
+- Authentication zaifliklari va token lifecycle.
+- Unrestricted resource consumption va rate limit yo‘qligi.
+- Avtomatlashtirilishi yoki suiiste’mol qilinishi mumkin bo‘lgan sensitive business flow’lar.
+- SSRF va third-party API’lardan xavfsiz bo‘lmagan foydalanish.
+- Security misconfiguration, inventory bo‘shliqlari va eski API version’lar.
+- Upstream service ma’lumotlariga ortiqcha ishonish.
+
+Har bir endpoint uchun so‘rang: kim chaqira oladi, qaysi object’ni o‘zgartiradi, qanchalik tez-tez, qanday payload hajmi bilan va qanday external ishni ishga tushiradi?
+
+## 7. Qayta takrorlanadigan finding yozing
+
+Yaxshi finding endpoint, precondition va role, minimal reproduction steps, expected/actual behavior, real impact, sanitizatsiya qilingan request/response evidence va regression test bilan server-side remediation’ni o‘z ichiga oladi.
+
+“Scanner medium risk topdi” bilan cheklanmang. Qaysi security property buzilganini tushuntiring. Masalan, API user’ni authenticate qiladi, lekin invoice joriy tenant’ga tegishli ekanini tekshirmaydi.
+
+## 8. Amaliy lab
+
+PortSwigger Web Security Academy yoki lokal OWASP Juice Shop’dan foydalaning:
+
+1. Oddiy request’ni ushlang va har bir parametrni tushuning.
+2. Ikki account bilan access control’ni tekshiring.
+3. Logout va password change’dan keyin session invalidation’ni tekshiring.
+4. API endpoint’da object ownership va mass assignment’ni tahlil qiling.
+5. Manual kuzatuvlarni passive scanner natijalari bilan solishtiring.
+6. Finding yozing va sample API’ga regression test qo‘shing.
+
+Hypothesis, o‘zgartirilgan request, natija va xulosani qayd qiling. Bu command yodlashdan ko‘ra tahliliy fikrlashni rivojlantiradi.
+
+## Chuqur o‘rganish uchun resurslar
+
+- [OWASP Web Security Testing Guide](https://owasp.org/www-project-web-security-testing-guide/) — identity, authentication, authorization, sessions, input validation, business logic va API testlari.
+- [OWASP ASVS](https://asvs.owasp.org/) — application security uchun tekshiriladigan talablar; stable versiya ASVS 5.0.0.
+- [OWASP API Security Project](https://owasp.org/www-project-api-security/) — API risk kategoriyalari va materiallari.
+- [PortSwigger Web Security Academy](https://portswigger.net/web-security) — bepul interaktiv web-security lab’lar.
+- [Burp Suite documentation](https://portswigger.net/burp/documentation) — Proxy, Repeater, Intruder va scanner.
+- [OWASP ZAP documentation](https://www.zaproxy.org/docs/) — desktop, automation, authentication va scan configuration.
+- [OWASP Juice Shop](https://owasp.org/www-project-juice-shop/) — lokal mashq uchun ataylab zaif qilingan ilova.
+
+## Asosiy tamoyil
+
+Ishonchli web audit — identity, authorization, data flow va business impact haqidagi tekshiriladigan gipotezalar ketma-ketligi. Tool’lar kuzatuvni tezlashtiradi, lekin ilovani tushunish o‘rnini bosmaydi.
