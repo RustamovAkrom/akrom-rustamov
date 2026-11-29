@@ -262,7 +262,8 @@
       "number": "Sanoq tizimlari",
       "encoding": "Kodlash",
       "security": "Xavfsizlik",
-      "data": "Ma’lumotlar"
+      "data": "Ma’lumotlar",
+      "developer": "Dasturchi vositalari"
     },
     "tool": {
       "numberTitle": "Sanoq tizimlari konvertori",
@@ -279,7 +280,16 @@
       "jwtDescription": "JSON Web Tokenni brauzerda dekodlang va header, claims hamda vaqt belgilarini ko‘ring.",
       "jsonTitle": "JSON Formatter",
       "jsonShort": "Tekshirish · formatlash · minify",
-      "jsonDescription": "JSON ma’lumotini tekshiring, o‘qish uchun formatlang yoki uzatishdan oldin ixchamlang. Ma’lumot brauzerda qoladi."
+      "jsonDescription": "JSON ma’lumotini tekshiring, o‘qish uchun formatlang yoki uzatishdan oldin ixchamlang. Ma’lumot brauzerda qoladi.",
+      "timestampTitle": "Vaqt konvertori",
+      "timestampShort": "Unix seconds · milliseconds · ISO 8601",
+      "timestampDescription": "Unix timestamp va ISO 8601 sanalarini o‘giring. Sekund va millisekundni aniqlab, UTC natijani ko‘rsatadi.",
+      "uuidTitle": "UUID generator",
+      "uuidShort": "Kriptografik tasodifiy UUID v4 yaratish",
+      "uuidDescription": "Brauzerning kriptografik random generatori yordamida UUID v4 yarating.",
+      "urlTitle": "URL tahlilchisi",
+      "urlShort": "URL · origin · path · query · fragment",
+      "urlDescription": "Absolute URL’ni protocol, host, port, path, query va fragment qismlariga ajrating."
     },
     "inputBase": "Kiritilgan sanoq tizimi",
     "numberInput": "Qiymat",
@@ -317,7 +327,33 @@
     "copy": "Nusxalash",
     "copied": "Nusxalandi",
     "copyFailed": "Nusxalash mavjud emas",
-    "footerNote": "Barcha vositalar brauzeringizda lokal ishlaydi. Kiritilgan ma’lumotlar ushbu sahifa tomonidan yuborilmaydi yoki saqlanmaydi."
+    "footerNote": "Barcha vositalar brauzeringizda lokal ishlaydi. Kiritilgan ma’lumotlar ushbu sahifa tomonidan yuborilmaydi yoki saqlanmaydi.",
+    "openCatalog": "Vositalarni qidirish",
+    "launcherHint": "Kerakli vositani topish va ishga tushirish uchun katalogni oching.",
+    "closeCatalog": "Katalogni yopish",
+    "timestampInput": "Unix timestamp yoki ISO 8601 sana",
+    "timestampPlaceholder": "1795950000 yoki 2026-11-29T10:00:00Z",
+    "timestampIso": "ISO 8601",
+    "timestampSeconds": "Unix seconds",
+    "timestampMilliseconds": "Unix milliseconds",
+    "timestampUtc": "UTC sana",
+    "timestampInvalid": "To‘g‘ri Unix timestamp yoki ISO 8601 sana kiriting.",
+    "timestampHint": "100 milliarddan kichik sonlar sekund, kattalari millisekund deb olinadi. Natija UTC formatida.",
+    "generateUuid": "UUID v4 yaratish",
+    "uuidHint": "Brauzerda crypto.randomUUID() ishlatiladi. Yaratilgan ID serverga yuborilmaydi.",
+    "urlInput": "Absolute URL",
+    "urlInvalid": "Sxemasi bilan to‘g‘ri absolute URL kiriting, masalan https://example.com/path.",
+    "urlHint": "Tahlil brauzerda lokal bajariladi. Bu URL xavfsizligini tekshirish emas; server so‘rovidan oldin destination’ni alohida validate qiling.",
+    "urlField": {
+      "protocol": "Protocol",
+      "hostname": "Hostname",
+      "port": "Port",
+      "origin": "Origin",
+      "pathname": "Path",
+      "search": "Query string",
+      "hash": "Fragment",
+      "credentials": "User info"
+    }
   },
   "FocusAreas": {
     "eyebrow": "O‘ZARO BOG‘LIQ UCH YO‘NALISH",
