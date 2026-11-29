@@ -248,7 +248,9 @@
     "jsonInputPlaceholder": "{\"service\":\"api\",\"enabled\":true}",
     "formatJson": "Format JSON",
     "jsonInvalid": "Invalid JSON. Check commas, quotes, brackets and value types.",
-    "jsonOutput": "Formatted output"
+    "jsonOutput": "Formatted output",
+    "tooLarge": "This token is too large to inspect in the browser.",
+    "jsonTooLarge": "JSON input exceeds the 256 KB browser-side limit."
   },
   "FocusAreas": {
     "eyebrow": "THREE CONNECTED PRACTICES",
