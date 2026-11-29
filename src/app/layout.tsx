@@ -4,10 +4,10 @@ import "./globals.css";
 import Providers from "./providers";
 import Cursor from "@/components/cursor/Cursor";
 
-const siteUrl = "https://akrom-omega.vercel.app";
-const siteName = "Akrom Rustamov | Python Backend Developer";
+const siteUrl = "https://akrom-rustamov.vercel.app";
+const siteName = "AKROM.DEV | Engineering & Security Lab";
 const siteDescription =
-    "Akrom Rustamov is a Python backend developer building scalable APIs and backend systems with FastAPI, Django, PostgreSQL, and Docker.";
+    "Akrom Rustamov builds backend systems and explores application security. Practical developer tools, engineering projects and technical research.";
 
 const syne = Syne({
     variable: "--font-syne",
@@ -28,7 +28,7 @@ export const metadata: Metadata = {
         template: "%s | Akrom Rustamov",
     },
     description: siteDescription,
-    applicationName: "Akrom Rustamov Portfolio",
+    applicationName: "AKROM.DEV",
     keywords: ["Backend Developer", "Python", "FastAPI", "Django", "PostgreSQL", "REST API", "Akrom Rustamov"],
     authors: [{ name: "Akrom Rustamov" }],
     creator: "Akrom Rustamov",
@@ -79,12 +79,12 @@ const personJsonLd = {
     '@context': 'https://schema.org',
     '@type': 'Person',
     name: 'Akrom Rustamov',
-    jobTitle: 'Python Backend Developer',
-    url: 'https://akrom-omega.vercel.app',
+    jobTitle: 'Backend Developer & Cybersecurity Researcher',
+    url: siteUrl,
     sameAs: [
         'https://github.com/RustamovAkrom',
     ],
-    knowsAbout: ['Python', 'FastAPI', 'Django', 'PostgreSQL', 'REST API', 'System Design'],
+    knowsAbout: ['Python', 'FastAPI', 'Django', 'PostgreSQL', 'Backend Engineering', 'Application Security', 'System Design'],
     address: {
         '@type': 'PostalAddress',
         addressLocality: 'Tashkent',
