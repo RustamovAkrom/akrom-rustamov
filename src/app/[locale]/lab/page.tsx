@@ -11,7 +11,7 @@ const MAX_HASH_CHARS = 1_000_000;
 
 type Base = 2 | 8 | 10 | 16;
 type ByteFormat = "text" | "hex" | "binary" | "base64" | "base64url";
-type ToolId = "number" | "bytes" | "hash" | "jwt" | "json" | "timestamp" | "uuid" | "url";
+type ToolId = "number" | "bytes" | "hash" | "jwt" | "json" | "timestamp" | "uuid" | "url" | "filehash";
 type Category = "all" | "number" | "encoding" | "security" | "data" | "developer";
 type DecodedToken = { header: Record<string, unknown>; payload: Record<string, unknown>; signature: string };
 
@@ -118,7 +118,7 @@ function toHex(bytes: Uint8Array): string {
   return Array.from(bytes, (byte) => byte.toString(16).padStart(2, "0")).join("");
 }
 
-const toolIds: ToolId[] = ["number", "bytes", "hash", "jwt", "json", "timestamp", "uuid", "url"];
+const toolIds: ToolId[] = ["number", "bytes", "hash", "jwt", "json", "timestamp", "uuid", "url", "filehash"];
 
 export default function LabPage() {
   const t = useTranslations("Lab");
@@ -131,6 +131,10 @@ export default function LabPage() {
   const [timestampInput, setTimestampInput] = useState("1795950000");
   const [uuidOutput, setUuidOutput] = useState("");
   const [urlInput, setUrlInput] = useState("https://example.com:8443/path?query=value#section");
+  const [hashFile, setHashFile] = useState<File | null>(null);
+  const [fileHashOutput, setFileHashOutput] = useState("");
+  const [fileHashError, setFileHashError] = useState<"fileTooLarge" | "hashUnavailable" | "hashFailed" | null>(null);
+  const [fileHashBusy, setFileHashBusy] = useState(false);
   const [category, setCategory] = useState<Category>("all");
   const [numberInput, setNumberInput] = useState("255");
   const [numberBase, setNumberBase] = useState<Base>(10);
@@ -192,6 +196,7 @@ export default function LabPage() {
     timestamp: { title: t("tool.timestampTitle"), short: t("tool.timestampShort"), description: t("tool.timestampDescription") },
     uuid: { title: t("tool.uuidTitle"), short: t("tool.uuidShort"), description: t("tool.uuidDescription") },
     url: { title: t("tool.urlTitle"), short: t("tool.urlShort"), description: t("tool.urlDescription") },
+    filehash: { title: t("tool.fileHashTitle"), short: t("tool.fileHashShort"), description: t("tool.fileHashDescription") },
   };
   const categoryLabels: Record<Category, string> = {
     all: t("category.all"), number: t("category.number"), encoding: t("category.encoding"),
@@ -210,7 +215,7 @@ export default function LabPage() {
       category === "all" ||
       (category === "number" && id === "number") ||
       (category === "encoding" && id === "bytes") ||
-      (category === "security" && (id === "hash" || id === "jwt")) ||
+      (category === "security" && (id === "hash" || id === "jwt" || id === "filehash")) ||
       (category === "data" && id === "json") ||
       (category === "developer" && (id === "timestamp" || id === "uuid" || id === "url"));
     const searchable = (toolMetadata[id].title + " " + toolMetadata[id].short + " " + toolMetadata[id].description).toLocaleLowerCase();
@@ -272,6 +277,20 @@ export default function LabPage() {
       return { protocol: parsed.protocol, hostname: parsed.hostname, port: parsed.port || "—", origin: parsed.origin, pathname: parsed.pathname, search: parsed.search || "—", hash: parsed.hash || "—", credentials: parsed.username || parsed.password ? "present" : "none" };
     } catch { return null; }
   }, [urlInput]);
+
+  const createFileHash = async () => {
+    setFileHashOutput("");
+    setFileHashError(null);
+    if (!hashFile) return;
+    if (hashFile.size > 32 * 1024 * 1024) { setFileHashError("fileTooLarge"); return; }
+    if (!globalThis.isSecureContext || !globalThis.crypto?.subtle) { setFileHashError("hashUnavailable"); return; }
+    setFileHashBusy(true);
+    try {
+      const digest = await globalThis.crypto.subtle.digest(hashAlgorithm, await hashFile.arrayBuffer());
+      setFileHashOutput(toHex(new Uint8Array(digest)));
+    } catch { setFileHashError("hashFailed"); }
+    finally { setFileHashBusy(false); }
+  };
 
   const generateUuid = () => {
     if (globalThis.crypto?.randomUUID) setUuidOutput(globalThis.crypto.randomUUID());
@@ -403,6 +422,21 @@ export default function LabPage() {
             {jsonError && <p className={styles.error} role="alert">{t(jsonError)}</p>}
             {jsonResult !== null && <article className={styles.resultPanel} aria-live="polite"><div className={styles.outputHeading}><h3>{t("jsonOutput")}</h3><button type="button" className={styles.copyButton} onClick={() => void copyValue("json", jsonResult)}>{copied === "json" ? t("copied") : t("copy")}</button></div><pre>{jsonResult}</pre></article>}
             <p className={styles.privacy}>{t("privacy")}</p>
+          </section>
+        )}
+
+        {selectedTool === "filehash" && (
+          <section className={styles.tool} id="tool-filehash" aria-labelledby="filehash-title">
+            <div className={styles.toolHeader}><div><p className={styles.index}>09 / FILE INTEGRITY</p><h2 id="filehash-title">{t("tool.fileHashTitle")}</h2><p>{t("tool.fileHashDescription")}</p></div><span className={styles.localBadge}>{t("localBadge")}</span></div>
+            <div className={styles.formGrid}>
+              <div><label className={styles.label} htmlFor="file-hash-algorithm">{t("algorithm")}</label><select id="file-hash-algorithm" className={styles.select} value={hashAlgorithm} onChange={(event) => { setHashAlgorithm(event.target.value as typeof hashAlgorithm); setFileHashOutput(""); }}><option>SHA-256</option><option>SHA-384</option><option>SHA-512</option></select></div>
+              <div><label className={styles.label} htmlFor="file-hash-input">{t("fileHashInput")}</label><input id="file-hash-input" className={styles.textInput} type="file" onChange={(event) => { setHashFile(event.target.files?.[0] ?? null); setFileHashOutput(""); setFileHashError(null); }} /></div>
+            </div>
+            {hashFile && <p className={styles.fieldNote}>{hashFile.name} · {t("fileHashSize", { size: (hashFile.size / 1024 / 1024).toFixed(2) })}</p>}
+            <div className={styles.actions}><button className={styles.primaryButton} type="button" onClick={() => void createFileHash()} disabled={!hashFile || fileHashBusy}>{fileHashBusy ? t("hashing") : t("fileHashAction")}</button></div>
+            {fileHashError && <p className={styles.error} role="alert">{t(fileHashError)}</p>}
+            {fileHashOutput && <div className={styles.hashOutput}><code>{fileHashOutput}</code><button type="button" className={styles.copyButton} onClick={() => void copyValue("filehash",fileHashOutput)}>{copied === "filehash" ? t("copied") : t("copy")}</button></div>}
+            <p className={styles.hint}>{t("fileHashHint")}</p>
           </section>
         )}
 
