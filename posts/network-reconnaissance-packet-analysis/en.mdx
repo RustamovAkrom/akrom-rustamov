@@ -1,0 +1,166 @@
+---
+title: "Network Reconnaissance and Packet Analysis with Nmap and Wireshark"
+date: "2026-11-29"
+description: "Move from host discovery to service validation and packet-level reasoning using Nmap, Wireshark, and TShark."
+tags:
+  - "Cybersecurity"
+  - "Network Security"
+  - "Nmap"
+  - "Wireshark"
+  - "Traffic Analysis"
+readingTime: "11 min read"
+slug: network-reconnaissance-packet-analysis
+locale: en
+---
+
+# Network Reconnaissance and Packet Analysis with Nmap and Wireshark
+
+Nmap and Wireshark answer different questions. Nmap actively probes hosts and services to build an inventory. Wireshark examines packets to explain what happened on the wire. Together, they help validate observations instead of treating scan output as ground truth.
+
+Only scan networks and capture traffic where you have authorization. The examples use loopback, a private lab, or systems explicitly assigned to you.
+
+## 1. Define scope and a hypothesis
+
+Before scanning, record authorized IP ranges, excluded addresses, permitted scan window, maximum rate, allowed techniques, systems that must not be disrupted, and where results may be stored.
+
+A scan without scope is not a professional assessment. Keep the exact command, timestamp, source network, and tool version so another analyst can reproduce it.
+
+## 2. Nmap workflow: discovery, ports, services, validation
+
+Use a sequence that reduces uncertainty:
+
+1. Host discovery: identify addresses that appear active.
+2. Port discovery: identify reachable TCP/UDP ports.
+3. Service identification: determine what is listening.
+4. Version/configuration review: validate the service and its exposure.
+5. Focused follow-up: investigate only relevant services.
+
+Lab examples:
+
+~~~bash
+# Version and help
+nmap --version
+nmap -h
+
+# Discover live hosts in an isolated lab subnet
+nmap -sn 192.168.56.0/24
+
+# Inspect common TCP ports on one lab host
+nmap -sT --top-ports 100 192.168.56.10
+
+# Detect service versions on ports in scope
+nmap -sV -p 22,80,443 192.168.56.10
+
+# Save several output formats
+nmap -oA lab-host-baseline 192.168.56.10
+~~~
+
+Use the actual subnet and host assigned to your lab. Do not copy the example address blindly.
+
+The flags have distinct meanings. -sn performs host discovery without a port scan. -sT uses TCP connect scanning. -sV probes open ports to identify services and versions. -oA writes multiple output formats for later comparison and parsing.
+
+An open port means a probe reached a service that accepted or responded. It does not prove a vulnerability. Filtered means packet filtering or network behavior prevented Nmap from determining the port state.
+
+## 3. Treat results as evidence, not conclusions
+
+For each service, record port and transport, detected service/version, exposure (internal, VPN-only, public), whether it is expected, authentication/encryption requirements, owner, business purpose, and patch/support status.
+
+Do not equate a banner with a verified product version. Proxies, load balancers, backported patches, and custom banners can mislead fingerprinting. Validate important findings using service configuration, package inventory, vendor advisories, and an authorized application-level check.
+
+## 4. Wireshark: capture filters versus display filters
+
+Wireshark has two different filter languages:
+
+- Capture filters reduce what is recorded. They are applied before or during capture and use libpcap syntax.
+- Display filters hide or show packets in an existing capture. They can be changed repeatedly and use Wireshark field syntax.
+
+| Goal | Capture filter | Display filter |
+|---|---|---|
+| DNS | udp port 53 | dns |
+| HTTP | tcp port 80 | http |
+| TLS | tcp port 443 | tls |
+| Host | host 192.168.56.10 | ip.addr == 192.168.56.10 |
+| TCP reset | no simple equivalent | tcp.flags.reset == 1 |
+
+Do not paste a display filter into the capture-filter box. They are not interchangeable.
+
+For a short lab capture, choose the correct interface, apply a narrow capture filter when appropriate, generate a known test transaction, and stop the capture. Prefer a small reproducible PCAP over hours of unrelated traffic.
+
+## 5. A repeatable packet-analysis method
+
+For a connection investigation:
+
+1. Identify endpoints and the five-tuple: source IP, destination IP, source port, destination port, protocol.
+2. Build a timeline: DNS lookup, connection setup, TLS handshake, application request, response, and teardown.
+3. Follow the relevant TCP stream when payload visibility is available.
+4. Inspect retransmissions, duplicate ACKs, resets, zero windows, and unusual timing.
+5. Compare packet evidence with application logs and Nmap observations.
+6. State what the capture proves and what it cannot prove.
+
+Useful display filters:
+
+~~~text
+dns
+tcp
+tcp.analysis.retransmission
+tcp.flags.syn == 1 && tcp.flags.ack == 0
+tcp.flags.reset == 1
+ip.addr == 192.168.56.10
+~~~
+
+Encrypted TLS payloads are not readable merely because a capture exists. You can still inspect handshake metadata, certificates, negotiated protocol versions, endpoints, timing, and packet sizes. Decryption requires appropriate session secrets/keys and authorization. Do not intercept other users' private traffic.
+
+## 6. Diagnose common network symptoms
+
+- SYN retransmissions with no response: possible filtering, routing failure, host outage, or packet loss.
+- TCP reset: a host or intermediary actively rejected or terminated a connection.
+- Unexpected DNS address: investigate resolver configuration, split-horizon DNS, cache, and authoritative records.
+- TLS handshake failure: inspect SNI, certificate chain, protocol/cipher compatibility, system time, and middleboxes.
+- High retransmission rate: examine packet loss, MTU, congestion, wireless quality, and path asymmetry.
+
+A packet symptom rarely identifies one root cause. Correlate timestamps across endpoints and infrastructure.
+
+## 7. Use TShark for repeatable analysis
+
+TShark is Wireshark's command-line analyzer. It extracts structured fields from a PCAP without manually opening every packet.
+
+~~~bash
+# Read a capture and apply a display filter
+tshark -r lab.pcapng -Y "dns"
+
+# Extract selected fields
+tshark -r lab.pcapng -Y "dns" -T fields   -e frame.time -e ip.src -e ip.dst -e dns.qry.name
+
+# Summarize TCP conversations
+tshark -r lab.pcapng -q -z conv,tcp
+~~~
+
+For automation, pin the TShark version, define explicit fields, preserve the original PCAP, and store the extraction command. A parser should handle missing fields and malformed captures rather than assuming every packet has the same structure.
+
+## 8. Lab exercise: correlate scan and packet evidence
+
+In an isolated virtual network:
+
+1. Start a small service on a lab VM.
+2. Capture traffic on the lab interface.
+3. Run a narrow Nmap scan against that VM.
+4. Stop the capture and filter for the VM address.
+5. Identify discovery probes, TCP handshake packets, and service probes.
+6. Compare the packet timeline with Nmap output.
+7. Write what was observed and what remains uncertain.
+
+The goal is to understand why a tool reports a result, not merely to collect a screenshot.
+
+## Further research
+
+- [Nmap Reference Guide](https://nmap.org/book/man.html) — official options, scan types, discovery, service detection, and output formats.
+- [Nmap Host Discovery](https://nmap.org/book/man-host-discovery.html) — how Nmap determines which hosts appear online.
+- [Nmap Network Scanning](https://nmap.org/book/) — detailed explanations of scanning behavior and methodology.
+- [Wireshark documentation](https://www.wireshark.org/docs/) — User's Guide, command-line manuals, and display-filter reference.
+- [Wireshark User's Guide](https://www.wireshark.org/docs/wsug_html/) — packet inspection and display filters.
+- [Wireshark capture filter reference](https://wiki.wireshark.org/CaptureFilters) — capture-filter syntax and examples.
+- [Kali Linux documentation](https://www.kali.org/docs/) — installation, WSL, tools, and troubleshooting.
+
+## Key principle
+
+Nmap tells you what responded to a probe. Wireshark helps explain the packets behind that observation. Strong analysis connects the scan, capture, host configuration, and application evidence.
