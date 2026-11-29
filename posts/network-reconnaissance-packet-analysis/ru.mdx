@@ -1,0 +1,167 @@
+---
+title: "Сетевая разведка и анализ пакетов с Nmap и Wireshark"
+date: "2026-11-29"
+description: "От обнаружения хостов до проверки сервисов и анализа пакетов с помощью Nmap, Wireshark и TShark."
+tags:
+  - "Cybersecurity"
+  - "Network Security"
+  - "Nmap"
+  - "Wireshark"
+  - "Traffic Analysis"
+readingTime: "11 мин чтения"
+slug: network-reconnaissance-packet-analysis
+locale: ru
+---
+
+# Сетевая разведка и анализ пакетов с Nmap и Wireshark
+
+Nmap и Wireshark отвечают на разные вопросы. Nmap активно отправляет probes хостам и сервисам, чтобы построить inventory. Wireshark исследует пакеты и помогает понять, что происходило в сети. Вместе они позволяют проверять наблюдения, а не воспринимать вывод сканера как абсолютную истину.
+
+Сканируй только сети, на проверку которых у тебя есть разрешение. Примеры рассчитаны на loopback, частную лабораторию или специально выделенные системы.
+
+## 1. Определи scope и гипотезу
+
+До сканирования зафиксируй разрешённые IP-диапазоны, исключённые адреса, временное окно, максимальную скорость, разрешённые техники, системы, работу которых нельзя нарушать, и место хранения результатов.
+
+Сканирование без scope — не профессиональная проверка. Записывай точную команду, время, исходную сеть и версию инструмента, чтобы другой аналитик мог повторить работу.
+
+## 2. Процесс Nmap: discovery, ports, services, validation
+
+Используй последовательность, уменьшающую неопределённость:
+
+1. Host discovery: определить адреса, которые выглядят активными.
+2. Port discovery: найти доступные TCP/UDP-порты.
+3. Service identification: определить слушающие сервисы.
+4. Version/configuration review: подтвердить сервис и его экспозицию.
+5. Focused follow-up: исследовать только относящиеся к проверке сервисы.
+
+Примеры для лаборатории:
+
+~~~bash
+# Версия и справка
+nmap --version
+nmap -h
+
+# Поиск активных хостов в изолированной подсети
+nmap -sn 192.168.56.0/24
+
+# Проверка распространённых TCP-портов одного lab host
+nmap -sT --top-ports 100 192.168.56.10
+
+# Определение версий сервисов на портах в scope
+nmap -sV -p 22,80,443 192.168.56.10
+
+# Сохранение нескольких форматов
+nmap -oA lab-host-baseline 192.168.56.10
+~~~
+
+Используй фактическую подсеть своей лаборатории. Не копируй примерный IP без проверки.
+
+Параметры имеют разный смысл. -sn выполняет host discovery без port scan. -sT использует TCP connect scan. -sV отправляет probes для определения сервисов и версий. -oA сохраняет несколько форматов для сравнения и обработки.
+
+Open означает, что probe достиг сервиса, который принял соединение или ответил. Это не доказывает наличие уязвимости. Filtered означает, что фильтрация или сетевое поведение не позволили определить состояние порта.
+
+## 3. Интерпретируй результат как evidence, а не вывод
+
+Для каждого сервиса записывай порт и транспорт, обнаруженные сервис/версию, экспозицию (internal, VPN-only, public), ожидаем ли сервис, требования к аутентификации и шифрованию, владельца, назначение и статус обновлений.
+
+Не приравнивай banner к подтверждённой версии продукта. Proxy, load balancer, backported patches и custom banners могут вводить fingerprinting в заблуждение. Важные выводы проверяй по конфигурации, package inventory, advisories производителя и разрешённой проверке приложения.
+
+## 4. Wireshark: capture filters и display filters
+
+В Wireshark существуют два языка фильтров:
+
+- Capture filters уменьшают объём записываемых данных. Применяются до или во время захвата и используют синтаксис libpcap.
+- Display filters скрывают или показывают пакеты в существующем capture. Их можно менять, они используют синтаксис полей Wireshark.
+
+| Цель | Capture filter | Display filter |
+|---|---|---|
+| DNS | udp port 53 | dns |
+| HTTP | tcp port 80 | http |
+| TLS | tcp port 443 | tls |
+| Хост | host 192.168.56.10 | ip.addr == 192.168.56.10 |
+| TCP reset | нет простого аналога | tcp.flags.reset == 1 |
+
+Не вставляй display filter в поле capture filter. Они не взаимозаменяемы.
+
+Для короткого lab capture выбери правильный интерфейс, при необходимости задай узкий capture filter, создай известную тестовую транзакцию и останови захват. Лучше небольшой воспроизводимый PCAP, чем часы несвязанного трафика.
+
+## 5. Повторяемый метод анализа пакетов
+
+При исследовании соединения:
+
+1. Определи endpoints и five-tuple: source IP, destination IP, source port, destination port, protocol.
+2. Построй timeline: DNS lookup, connection setup, TLS handshake, application request, response и teardown.
+3. Используй Follow TCP Stream, если payload доступен.
+4. Исследуй retransmissions, duplicate ACKs, resets, zero windows и необычные задержки.
+5. Сравни packet evidence с логами приложения и наблюдениями Nmap.
+6. Укажи, что capture доказывает, а что доказать не может.
+
+Полезные display filters:
+
+~~~text
+dns
+tcp
+tcp.analysis.retransmission
+tcp.flags.syn == 1 && tcp.flags.ack == 0
+tcp.flags.reset == 1
+ip.addr == 192.168.56.10
+~~~
+
+Зашифрованный TLS payload нельзя прочитать только потому, что есть capture. Но можно изучить handshake metadata, сертификаты, согласованные версии протокола, endpoints, timing и размеры пакетов. Расшифровка требует session secrets/keys и разрешения. Не перехватывай приватный трафик других пользователей.
+
+## 6. Диагностика сетевых симптомов
+
+- SYN retransmissions без ответа: возможны filtering, routing failure, host outage или packet loss.
+- TCP reset: хост или промежуточное устройство активно отклонило либо завершило соединение.
+- Неожиданный DNS address: проверь resolver configuration, split-horizon DNS, cache и authoritative records.
+- TLS handshake failure: проверь SNI, certificate chain, protocol/cipher compatibility, system time и middleboxes.
+- Высокий retransmission rate: исследуй packet loss, MTU, congestion, качество Wi-Fi и path asymmetry.
+
+Один сетевой симптом редко указывает на единственную первопричину. Сопоставляй timestamps на endpoints и инфраструктуре.
+
+## 7. TShark для повторяемого анализа
+
+TShark — консольный анализатор Wireshark. Он извлекает структурированные поля из PCAP без ручного открытия каждого пакета.
+
+~~~bash
+# Прочитать capture и применить display filter
+tshark -r lab.pcapng -Y "dns"
+
+# Извлечь выбранные поля
+tshark -r lab.pcapng -Y "dns" -T fields \
+  -e frame.time -e ip.src -e ip.dst -e dns.qry.name
+
+# Сводка по TCP conversations
+tshark -r lab.pcapng -q -z conv,tcp
+~~~
+
+Для automation фиксируй версию TShark, явно задавай поля, сохраняй исходный PCAP и команду извлечения. Parser должен обрабатывать отсутствующие поля и повреждённые captures.
+
+## 8. Лабораторная работа: сопоставь scan и packet evidence
+
+В изолированной виртуальной сети:
+
+1. Запусти небольшой сервис на lab VM.
+2. Начни capture на лабораторном интерфейсе.
+3. Выполни узкое Nmap-сканирование VM.
+4. Останови capture и отфильтруй адрес VM.
+5. Найди discovery probes, TCP handshake и service probes.
+6. Сравни timeline пакетов с выводом Nmap.
+7. Запиши, что наблюдалось и какие неопределённости остались.
+
+Цель — понять, почему инструмент выдал результат, а не просто собрать скриншот.
+
+## Ресурсы для углублённого изучения
+
+- [Nmap Reference Guide](https://nmap.org/book/man.html) — официальные параметры, типы сканирования, discovery, service detection и форматы вывода.
+- [Nmap Host Discovery](https://nmap.org/book/man-host-discovery.html) — как Nmap определяет доступность хостов.
+- [Nmap Network Scanning](https://nmap.org/book/) — подробное объяснение сканирования и методологии.
+- [Wireshark documentation](https://www.wireshark.org/docs/) — User's Guide, консольные руководства и display-filter reference.
+- [Wireshark User's Guide](https://www.wireshark.org/docs/wsug_html/) — анализ пакетов и display filters.
+- [Wireshark capture filter reference](https://wiki.wireshark.org/CaptureFilters) — синтаксис capture filters и примеры.
+- [Kali Linux documentation](https://www.kali.org/docs/) — установка, WSL, инструменты и troubleshooting.
+
+## Главный принцип
+
+Nmap показывает, что ответило на probe. Wireshark помогает объяснить пакеты за этим наблюдением. Сильный анализ связывает scan, capture, конфигурацию хоста и evidence приложения.

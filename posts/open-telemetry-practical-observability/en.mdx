@@ -1,0 +1,66 @@
+---
+title: "Practical observability with OpenTelemetry: traces, metrics, and SLOs"
+date: "2026-11-29"
+description: "Instrument async services, connect logs to traces, and measure reliability without drowning in telemetry."
+tags:
+  - "Software Engineering"
+  - "Observability"
+  - "OpenTelemetry"
+  - "SRE"
+  - "Backend"
+readingTime: "8 min read"
+slug: "open-telemetry-practical-observability" #
+locale: en
+---
+
+# Practical observability with OpenTelemetry
+
+A dashboard full of charts is not observability. The useful question is whether an engineer can explain an unknown production failure from the signals a system emits.
+
+Combine three signals: **traces** show where time and failures occur across a request, **metrics** show aggregate behavior over time, and **logs** provide event context. OpenTelemetry gives them a common instrumentation and context model.
+
+## Instrument the request path
+
+Trace a request from ingress through application code, database, cache, and message broker. Propagate trace context across HTTP and messaging boundaries. For async jobs, carry trace context in message headers so a worker span can be linked to the originating request.
+
+Instrument boundaries that answer operational questions: dependency calls, queue publish/consume, database operations, and expensive business steps. Avoid a span for every trivial function.
+
+## Measure user impact
+
+For an API, start with request rate, error rate by meaningful class, latency distributions (especially p95 and p99), and saturation of worker pools, connection pools, and queues. For background processing, measure queue age, retry volume, processing duration, and dead-letter growth.
+
+Use histograms for latency. An average hides tail latency and can look healthy while users experience timeouts.
+
+## Make logs structured and safe
+
+Emit structured JSON with timestamp, severity, service, environment, trace ID, span ID, and stable business identifiers. Never log access tokens, passwords, session cookies, payment data, or unnecessary personal data.
+
+Keep high-cardinality identifiers in logs and traces rather than metric labels, where they can create unbounded time-series growth.
+
+## Define SLOs and error budgets
+
+An SLO turns “the service feels slow” into a measurable reliability target. Define an indicator users care about, such as successful requests under a latency threshold, then choose a target over a rolling window.
+
+Use an error budget to guide release risk. If the service consumes its budget too quickly, prioritize reliability work. Alert on burn rate rather than every isolated error.
+
+## Control telemetry cost
+
+Sampling is a policy decision. Keep enough traces to investigate errors and unusual latency while sampling routine healthy traffic. Tail-based sampling can retain traces after a collector identifies errors or slow spans, but it requires an appropriate collector architecture.
+
+Set retention and cardinality limits. More telemetry is not automatically more insight.
+
+## Rollout sequence
+
+1. Add OpenTelemetry SDK instrumentation at the API entry point.
+2. Propagate W3C Trace Context through HTTP and queue messages.
+3. Export traces and metrics through an OpenTelemetry Collector.
+4. Add RED metrics: rate, errors, duration.
+5. Link structured logs with trace and span IDs.
+6. Define one SLO and alert on error-budget burn.
+7. Test whether one request can be followed across services.
+
+## Takeaway
+
+Observability is an engineering capability, not a dashboard project. Instrument important boundaries, protect sensitive data, and make every signal answer an operational question.
+
+**Further reading:** [OpenTelemetry](https://opentelemetry.io/docs/), [CNCF Technology Radar Q3 2026](https://www.cncf.io/reports/the-cncf-technology-radar-q3-2026/), [Google SRE Workbook](https://sre.google/workbook/).

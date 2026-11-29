@@ -11,6 +11,7 @@ import { Link } from '@/i18n/navigation';
 import { useLocale, useTranslations } from 'next-intl';
 import type { AppLocale } from '@/i18n/routing';
 import { localizeClientData } from '@/lib/localize-client';
+import PixelField from '@/components/ui/PixelField';
 
 export default function Certificates({ className = "" }: { className?: string }) {
   const t = useTranslations();
@@ -22,6 +23,7 @@ export default function Certificates({ className = "" }: { className?: string })
 
   return (
     <section className={`section certs ${className}`.trim()} id="certificates">
+      <PixelField />
       <div className="container">
         <div className="s-head reveal">
           <span className="s-label mono">{t('Sections.certificatesLabel')}</span>

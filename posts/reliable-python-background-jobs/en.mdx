@@ -1,0 +1,54 @@
+---
+title: "Reliable background jobs in Python: idempotency and the outbox pattern"
+date: "2026-11-29"
+description: "Design Celery and RabbitMQ workflows that survive duplicate delivery, worker crashes, and database-broker failure windows."
+tags:
+  - "Backend"
+  - "Python"
+  - "Distributed Systems"
+  - "PostgreSQL"
+  - "RabbitMQ"
+readingTime: "8 min read"
+slug: "reliable-python-background-jobs"
+locale: en
+---
+
+# Reliable background jobs in Python
+
+A queue does not make a workflow reliable by itself. A producer can publish a message and crash before recording success. A worker can perform a side effect and die before acknowledging the message. A broker can redeliver after a timeout. These are normal distributed-system failure windows.
+
+The practical target is **at-least-once delivery with idempotent processing**, not magical exactly-once execution.
+
+## Define a versioned contract
+
+A message should carry a stable identifier and the minimum data needed for processing. Prefer identifiers over serialized ORM objects. Include event type, schema version, aggregate ID, and occurrence time. Validate messages at the consumer boundary.
+
+## Make side effects idempotent
+
+For a payment, email, or provisioning operation, define what makes two deliveries the same logical operation. Store an idempotency key under a unique database constraint. The idempotency record and business-state change must happen in the same transaction. For external APIs, pass a stable key when the provider supports it. An in-memory set is insufficient because it disappears on restart and is not shared across workers.
+
+## Solve the dual-write problem
+
+Suppose an HTTP request creates an order in PostgreSQL and then publishes an event to RabbitMQ. If the database commit succeeds but publishing fails, the order exists but downstream consumers never hear about it. Reversing the order creates the opposite inconsistency.
+
+The transactional outbox writes business state and an event row in one database transaction. A separate publisher reads pending rows, publishes them, and marks them delivered. It can still crash after publishing but before marking delivery, so consumers must remain idempotent.
+
+## Retry with a budget
+
+Use bounded exponential backoff with jitter, a maximum attempt count, and a deadline. Do not retry validation errors or permanent business rejections. Move exhausted messages to a dead-letter queue and alert on oldest-message age and dead-letter growth. Jitter helps prevent synchronized retry storms.
+
+## Control ordering and concurrency
+
+Do not assume global ordering unless broker topology guarantees it. If order matters per account or aggregate, partition by that key and enforce expected versions in the consumer. Set worker concurrency based on downstream capacity, not CPU count alone. Bound prefetch and isolate poison messages rather than requeueing them forever.
+
+## Operate and test failure paths
+
+Monitor queue depth, oldest-message age, publish/consume rates, retry count, dead-letter volume, processing latency, and worker saturation. Correlate logs and traces with event IDs and trace context.
+
+Test deliberately: kill a worker after a side effect but before acknowledgement, stop the broker, replay a message, and simulate a slow upstream API.
+
+## Takeaway
+
+Reliable async processing comes from explicit contracts, durable state, idempotency, bounded retries, and observability. Celery or RabbitMQ provides delivery mechanics; application correctness remains a system-design responsibility.
+
+**Further reading:** [RabbitMQ reliability](https://www.rabbitmq.com/docs/reliability), [Celery tasks](https://docs.celeryq.dev/en/stable/userguide/tasks.html), [Transactional Outbox](https://microservices.io/patterns/data/transactional-outbox.html).

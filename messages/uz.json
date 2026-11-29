@@ -9,12 +9,14 @@
     "contact": "Bog‘lanish",
     "menu": "Menyu",
     "theme": "Mavzuni almashtirish",
-    "language": "Tilni tanlash"
+    "language": "Tilni tanlash",
+    "lab": "Laboratoriya",
+    "research": "Tadqiqotlar"
   },
   "Hero": {
     "availability": "mavjud · Toshkent",
-    "role": "Python Backend Developer",
-    "tagline": "Sizning backend tizimingiz ishonchli va kengaytiriladigan bo‘lishini ta'minlayman.\nIlovani ishonchli tarzda yetkazib berish va xizmatni mustahkam saqlashga e'tibor beraman.",
+    "role": "Backend muhandisi · Xavfsizlik tadqiqotchisi",
+    "tagline": "Ishonchli backend tizimlarini yarataman va ilovalar qanday zaiflashishini o‘rganaman.\nTexnik xulosalarni amaliy vositalar va tushunarli tadqiqotlarga aylantiraman.",
     "projects": "Loyihalarni ko‘rish",
     "contact": "Bog‘lanish",
     "downloadCv": "CV yuklash",
@@ -97,27 +99,85 @@
   },
   "Quote": {
     "items": [
-      { "text": "Avval muammoni tushun, keyin yechim yoz.", "author": "John Johnson" },
-      { "text": "Har qanday odam kompyuter tushunadigan kod yoza oladi. Yaxshi dasturchilar odamlar tushunadigan kod yozadi.", "author": "Martin Fowler" },
-      { "text": "Soddalik — yaxshi arxitekturaning asosidir.", "author": "Unknown" },
-      { "text": "Avval ishlaydigan qil, keyin to‘g‘ri qil, keyin tezlashtir.", "author": "Kent Beck" },
-      { "text": "Yaxshi kod yozishdan ko‘ra, kodni tushunarli qilish muhimroq.", "author": "Unknown" },
-      { "text": "Gapirish oson. Menga kodni ko‘rsat.", "author": "Linus Torvalds" },
-      { "text": "Dasturlar avvalo insonlar o‘qishi uchun yoziladi, mashinalar bajarishi esa keyingi vazifa.", "author": "Harold Abelson" },
-      { "text": "Murakkablik qo‘shish oson. Oddiylikni saqlash — haqiqiy mahorat.", "author": "Unknown" },
-      { "text": "Yaxshi dastur murakkab jarayonlarni oddiy qilib ko‘rsatadi.", "author": "Grady Booch" },
-      { "text": "Mukammallik qo‘shadigan narsa qolmaganda emas, olib tashlaydigan narsa qolmaganda keladi.", "author": "Antoine de Saint-Exupery" },
-      { "text": "Kodni yozish bir marta, o‘qish esa yuzlab marta sodir bo‘ladi.", "author": "Unknown" },
-      { "text": "Yaxshi arxitektura bugungi talabni emak, ertangi o‘zgarishni ham hisobga oladi.", "author": "Unknown" },
-      { "text": "Eng yaxshi optimizatsiya — avval keraksiz murakkablikni olib tashlash.", "author": "Unknown" },
-      { "text": "Kod faqat ishlashi emas, uni qo‘llab-quvvatlash ham oson bo‘lishi kerak.", "author": "Unknown" },
-      { "text": "Professional dasturchi kod yozmaydi, u muammolarga yechim yaratadi.", "author": "Unknown" }
+      {
+        "text": "Avval muammoni tushun, keyin yechim yoz.",
+        "author": "John Johnson"
+      },
+      {
+        "text": "Har qanday odam kompyuter tushunadigan kod yoza oladi. Yaxshi dasturchilar odamlar tushunadigan kod yozadi.",
+        "author": "Martin Fowler"
+      },
+      {
+        "text": "Soddalik — yaxshi arxitekturaning asosidir.",
+        "author": "Unknown"
+      },
+      {
+        "text": "Avval ishlaydigan qil, keyin to‘g‘ri qil, keyin tezlashtir.",
+        "author": "Kent Beck"
+      },
+      {
+        "text": "Yaxshi kod yozishdan ko‘ra, kodni tushunarli qilish muhimroq.",
+        "author": "Unknown"
+      },
+      {
+        "text": "Gapirish oson. Menga kodni ko‘rsat.",
+        "author": "Linus Torvalds"
+      },
+      {
+        "text": "Dasturlar avvalo insonlar o‘qishi uchun yoziladi, mashinalar bajarishi esa keyingi vazifa.",
+        "author": "Harold Abelson"
+      },
+      {
+        "text": "Murakkablik qo‘shish oson. Oddiylikni saqlash — haqiqiy mahorat.",
+        "author": "Unknown"
+      },
+      {
+        "text": "Yaxshi dastur murakkab jarayonlarni oddiy qilib ko‘rsatadi.",
+        "author": "Grady Booch"
+      },
+      {
+        "text": "Mukammallik qo‘shadigan narsa qolmaganda emas, olib tashlaydigan narsa qolmaganda keladi.",
+        "author": "Antoine de Saint-Exupery"
+      },
+      {
+        "text": "Kodni yozish bir marta, o‘qish esa yuzlab marta sodir bo‘ladi.",
+        "author": "Unknown"
+      },
+      {
+        "text": "Yaxshi arxitektura bugungi talabni emak, ertangi o‘zgarishni ham hisobga oladi.",
+        "author": "Unknown"
+      },
+      {
+        "text": "Eng yaxshi optimizatsiya — avval keraksiz murakkablikni olib tashlash.",
+        "author": "Unknown"
+      },
+      {
+        "text": "Kod faqat ishlashi emas, uni qo‘llab-quvvatlash ham oson bo‘lishi kerak.",
+        "author": "Unknown"
+      },
+      {
+        "text": "Professional dasturchi kod yozmaydi, u muammolarga yechim yaratadi.",
+        "author": "Unknown"
+      }
     ]
   },
   "GitHub": {
     "repositories": "Repozitoriyalar",
     "followers": "Kuzatuvchilar",
-    "following": "Kuzatilganlar"
+    "following": "Kuzatilganlar",
+    "activityTitle": "So‘nggi ochiq faollik",
+    "publicOnly": "OCHIQ HODISALAR",
+    "noActivity": "Yaqinda ochiq hodisalar topilmadi.",
+    "events": {
+      "push": "Quyidagi repozitoriyga commit yubordi:",
+      "create": "Quyidagida branch yoki repo yaratdi:",
+      "pullRequest": "Quyidagi repozitoriyda pull requestni yangiladi:",
+      "issue": "Quyidagi repozitoriyda issue ustida ishladi:",
+      "star": "Yulduzcha qo‘ydi:",
+      "fork": "Fork yaratdi:",
+      "release": "Quyidagi repozitoriyda reliz chiqardi:",
+      "other": "Quyidagi repozitoriydagi faollik:"
+    }
   },
   "CertificatesPage": {
     "eyebrow": "Sertifikatlar",
@@ -125,9 +185,9 @@
     "description": "Dastur muhandisligi yo‘lidagi professional sertifikatlarim va erishgan yutuqlarim."
   },
   "Blog": {
-    "heroEyebrow": "Blog",
-    "heroTitle": "Dasturiy <em>qaydlar.</em>",
-    "heroSub": "Dasturlash va tizimlar haqida qaydlar.",
+    "heroEyebrow": "TADQIQOTLAR VA MUHANDISLIK QAYDLARI",
+    "heroTitle": "Muhandislik <em>tadqiqotlari.</em>",
+    "heroSub": "Texnik tahlillar, takrorlanadigan tajribalar hamda dasturiy tizimlar va xavfsizlik haqidagi amaliy qaydlar.",
     "searchPlaceholder": "Maqolalarni qidirish...",
     "filtersToggle": "Filtrlar",
     "tagAll": "Barchasi",
@@ -154,5 +214,196 @@
     "description": "Siz qidirayotgan sahifa mavjud emas yoki ko‘chirilgan.",
     "goHome": "← Bosh sahifa",
     "viewBlog": "Blogni ko‘rish"
+  },
+  "Lab": {
+    "lab": "Laboratoriya",
+    "research": "Tadqiqotlar",
+    "eyebrow": "AKROM.DEV / LAB",
+    "title": "Muhandislar uchun amaliy vositalar.",
+    "description": "Backend ishlab chiqish va ilovalar xavfsizligi uchun ixcham vositalar. Boshqacha ko‘rsatilmagan bo‘lsa, ma’lumotlar brauzerda qayta ishlanadi.",
+    "jwtTitle": "JWT Inspector",
+    "jwtDescription": "JSON Web Token tuzilmasi, header, claims va vaqt belgilarini brauzerda dekodlang.",
+    "jwtAction": "Inspectorni ochish",
+    "localBadge": "LOKAL · YUKLASH YO‘Q",
+    "inputLabel": "JWT tokenni kiriting",
+    "inputPlaceholder": "eyJhbGciOi...",
+    "decode": "Tokenni tekshirish",
+    "clear": "Tozalash",
+    "header": "Header",
+    "payload": "Payload",
+    "signature": "Imzo",
+    "expires": "Muddati tugaydi",
+    "issued": "Berilgan vaqt",
+    "notBefore": "Boshlanish vaqti",
+    "invalid": "Bu uch qismdan iborat to‘g‘ri JWT tokeniga o‘xshamaydi.",
+    "empty": "Tuzilmani ko‘rish uchun token kiriting.",
+    "warning": "Dekodlash imzoni tekshirmaydi. Ishlab turgan tizim sirlarini ishonchsiz vositalarga kiritmang.",
+    "toolboxTitle": "Developer Toolbox",
+    "toolboxDescription": "Brauzerda ishlaydigan vositalar to‘plami bosqichma-bosqich kengaytiriladi.",
+    "comingSoon": "ISHLAB CHIQILMOQDA",
+    "privacy": "Kiritilgan ma’lumotlar brauzeringizda lokal qayta ishlanadi va serverga yuborilmaydi.",
+    "jsonTitle": "JSON Formatter",
+    "jsonDescription": "JSON ma’lumotlarini tekshiring va bir xil chekinishlar bilan formatlang. Ma’lumotlar brauzerda qoladi.",
+    "jsonInputLabel": "JSON matnini kiriting",
+    "jsonInputPlaceholder": "JSON obyekt yoki massivini kiriting…",
+    "formatJson": "JSON formatlash",
+    "jsonInvalid": "JSON noto‘g‘ri. Vergul, qo‘shtirnoq, qavs va qiymat turlarini tekshiring.",
+    "jsonOutput": "Formatlangan natija",
+    "tooLarge": "Token brauzerda tekshirish uchun juda katta.",
+    "jsonTooLarge": "JSON hajmi brauzerdagi 256 000 belgilik limitdan oshdi.",
+    "directoryTitle": "Vositani topish",
+    "toolCount": "{count} ta vosita",
+    "searchLabel": "Vositalarni qidirish",
+    "searchPlaceholder": "Masalan: binary, hex, SHA-256, JWT, JSON…",
+    "categoryLabel": "Vositalarni filtrlash",
+    "noResults": "Bu so‘rov bo‘yicha vosita topilmadi. Boshqa so‘z yoki kategoriyani sinab ko‘ring.",
+    "category": {
+      "all": "Barchasi",
+      "number": "Sanoq tizimlari",
+      "encoding": "Kodlash",
+      "security": "Xavfsizlik",
+      "data": "Ma’lumotlar",
+      "developer": "Dasturchi vositalari"
+    },
+    "tool": {
+      "numberTitle": "Sanoq tizimlari konvertori",
+      "numberShort": "Decimal · binary · octal · hexadecimal",
+      "numberDescription": "Butun sonlarni o‘nlik, ikkilik, sakkizlik va o‘n oltilik tizimlar orasida o‘giring. Natijalar yozish davomida yangilanadi; katta sonlar ham qo‘llab-quvvatlanadi.",
+      "bytesTitle": "Matn va bayt konvertori",
+      "bytesShort": "Matn · UTF-8 · HEX · Binary · Base64",
+      "bytesDescription": "Matn va bayt ko‘rinishlarini ikki yo‘nalishda o‘giring. Payload, protokol ma’lumotlari, kodlash va xom baytlarni tekshirish uchun qulay.",
+      "hashTitle": "Hash generator",
+      "hashShort": "SHA-256 · SHA-384 · SHA-512",
+      "hashDescription": "Matn uchun SHA-2 digestni brauzerda hisoblang. Hash bir tomonlama bo‘lib, undan asl matnni qayta tiklab bo‘lmaydi.",
+      "jwtTitle": "JWT Inspector",
+      "jwtShort": "Header · claims · vaqt belgilari",
+      "jwtDescription": "JSON Web Tokenni brauzerda dekodlang va header, claims hamda vaqt belgilarini ko‘ring.",
+      "jsonTitle": "JSON Formatter",
+      "jsonShort": "Tekshirish · formatlash · minify",
+      "jsonDescription": "JSON ma’lumotini tekshiring, o‘qish uchun formatlang yoki uzatishdan oldin ixchamlang. Ma’lumot brauzerda qoladi.",
+      "timestampTitle": "Vaqt konvertori",
+      "timestampShort": "Unix seconds · milliseconds · ISO 8601",
+      "timestampDescription": "Unix timestamp va ISO 8601 sanalarini o‘giring. Sekund va millisekundni aniqlab, UTC natijani ko‘rsatadi.",
+      "uuidTitle": "UUID generator",
+      "uuidShort": "Kriptografik tasodifiy UUID v4 yaratish",
+      "uuidDescription": "Brauzerning kriptografik random generatori yordamida UUID v4 yarating.",
+      "urlTitle": "URL tahlilchisi",
+      "urlShort": "URL · origin · path · query · fragment",
+      "urlDescription": "Absolute URL’ni protocol, host, port, path, query va fragment qismlariga ajrating.",
+      "fileHashTitle": "Fayl hash’i",
+      "fileHashShort": "SHA-256 · SHA-384 · SHA-512 fayl yaxlitligi",
+      "fileHashDescription": "Yaxlitlikni tekshirish yoki artifact’larni solishtirish uchun lokal faylning kriptografik digest’ini hisoblaydi. Fayl brauzerda o‘qiladi va serverga yuklanmaydi."
+    },
+    "inputBase": "Kiritilgan sanoq tizimi",
+    "numberInput": "Qiymat",
+    "numberInvalid": "Son tanlangan sanoq tizimiga mos emas. Raqamlarni tekshiring.",
+    "numberHint": "Manfiy sonlar, 0b / 0o / 0x prefikslari va raqamlar orasidagi pastki chiziq qo‘llanadi. 4 096 belgigacha.",
+    "base": {
+      "decimal": "O‘nlik (10 asos)",
+      "binary": "Ikkilik (2 asos)",
+      "octal": "Sakkizlik (8 asos)",
+      "hexadecimal": "O‘n oltilik (16 asos)"
+    },
+    "format": {
+      "text": "Matn (UTF-8)",
+      "hex": "O‘n oltilik",
+      "binary": "Ikkilik baytlar",
+      "base64": "Base64",
+      "base64url": "Base64 URL-safe"
+    },
+    "convertFrom": "Qaysi formatdan",
+    "convertTo": "Qaysi formatga",
+    "sourceValue": "Kiritish",
+    "convertedValue": "Natija",
+    "bytesInvalid": "Ma’lumot tanlangan manba formatiga mos emas.",
+    "bytesHint": "HEX juft raqamlarni bo‘shliq, ikki nuqta yoki tire bilan qabul qiladi. Binary 8 bitli guruhlar bilan ishlaydi. Matn UTF-8 orqali kodlanadi.",
+    "algorithm": "Hash algoritmi",
+    "hashInputLimit": "Maksimal hajm: 1 000 000 belgi",
+    "hashSource": "Hash hisoblanadigan matn",
+    "hashing": "Hisoblanmoqda…",
+    "generateHash": "Hash yaratish",
+    "hashTooLarge": "Kiritilgan matn 1 000 000 belgilik limitdan oshdi.",
+    "hashUnavailable": "Hash hisoblash uchun brauzerda xavfsiz kontekst (HTTPS yoki localhost) va Web Crypto kerak.",
+    "hashFailed": "Brauzerda digest hisoblab bo‘lmadi.",
+    "hashHint": "SHA-256 / SHA-384 / SHA-512 qo‘llanadi. Parollarni oddiy hash bilan saqlamang; Argon2id kabi maxsus algoritmdan foydalaning.",
+    "minifyJson": "JSONni ixchamlash",
+    "copy": "Nusxalash",
+    "copied": "Nusxalandi",
+    "copyFailed": "Nusxalash mavjud emas",
+    "footerNote": "Barcha vositalar brauzeringizda lokal ishlaydi. Kiritilgan ma’lumotlar ushbu sahifa tomonidan yuborilmaydi yoki saqlanmaydi.",
+    "openCatalog": "Vositalarni qidirish",
+    "launcherHint": "Kerakli vositani topish va ishga tushirish uchun katalogni oching.",
+    "closeCatalog": "Katalogni yopish",
+    "timestampInput": "Unix timestamp yoki ISO 8601 sana",
+    "timestampPlaceholder": "1795950000 yoki 2026-11-29T10:00:00Z",
+    "timestampIso": "ISO 8601",
+    "timestampSeconds": "Unix seconds",
+    "timestampMilliseconds": "Unix milliseconds",
+    "timestampUtc": "UTC sana",
+    "timestampInvalid": "To‘g‘ri Unix timestamp yoki ISO 8601 sana kiriting.",
+    "timestampHint": "100 milliarddan kichik sonlar sekund, kattalari millisekund deb olinadi. Natija UTC formatida.",
+    "generateUuid": "UUID v4 yaratish",
+    "uuidHint": "Brauzerda crypto.randomUUID() ishlatiladi. Yaratilgan ID serverga yuborilmaydi.",
+    "urlInput": "Absolute URL",
+    "urlInvalid": "Sxemasi bilan to‘g‘ri absolute URL kiriting, masalan https://example.com/path.",
+    "urlHint": "Tahlil brauzerda lokal bajariladi. Bu URL xavfsizligini tekshirish emas; server so‘rovidan oldin destination’ni alohida validate qiling.",
+    "urlField": {
+      "protocol": "Protocol",
+      "hostname": "Hostname",
+      "port": "Port",
+      "origin": "Origin",
+      "pathname": "Path",
+      "search": "Query string",
+      "hash": "Fragment",
+      "credentials": "User info"
+    },
+    "backToCatalog": "Katalogni ochish",
+    "fileHashInput": "Faylni tanlang",
+    "fileHashSize": "Tanlangan fayl: {size} MB",
+    "fileHashAction": "Fayl hash’ini hisoblash",
+    "fileHashHint": "Web Crypto faylni to‘liq xotiraga o‘qigani sababli limit 32 MB. Katta fayllar uchun streaming hash vositasidan foydalaning.",
+    "fileTooLarge": "Tanlangan fayl 32 MB limitdan katta."
+  },
+  "FocusAreas": {
+    "eyebrow": "O‘ZARO BOG‘LIQ UCH YO‘NALISH",
+    "title": "Yaratish. Sinash. Tushunish.",
+    "description": "Backend tizimlar, ilovalar xavfsizligi va texnik tadqiqotlarni birlashtirgan muhandislik amaliyoti — ishlaydigan loyihalar va takrorlash mumkin bo‘lgan natijalar bilan.",
+    "build": {
+      "title": "Backend muhandisligi",
+      "description": "Aniq chegaralar, ishonchli ma’lumot oqimlari, kuzatuvchanlik va production cheklovlarini hisobga olgan API hamda backend xizmatlarini loyihalash.",
+      "action": "Loyihalarni ko‘rish"
+    },
+    "secure": {
+      "title": "Ilovalar xavfsizligi",
+      "description": "Tizimlardagi zaif holatlarni o‘rganish, protokollar va ilova xatti-harakatlarini tahlil qilish hamda himoya bo‘yicha amaliy bilimga aylantirish.",
+      "action": "Laboratoriyani ochish"
+    },
+    "research": {
+      "title": "Texnik tadqiqotlar",
+      "description": "Dalillar, kontekst va cheklovlar bilan takrorlanadigan tajribalar, muhandislik qaydlari va xavfsizlik tadqiqotlarini nashr etish.",
+      "action": "Tadqiqotlarni o‘qish"
+    }
+  },
+  "EngineeringWorkflow": {
+    "eyebrow": "MUHANDISLIK YONDASHUVIM",
+    "title": "Muammodan ishonchli tizimgacha.",
+    "description": "Texnik qarorlarni haqiqiy talablar, o‘lchanadigan sifat va uzoq muddatli qo‘llab-quvvatlash bilan bog‘laydigan amaliy jarayon.",
+    "understand": {
+      "title": "Muammoni tushunish",
+      "description": "Texnologiya tanlashdan oldin foydalanuvchi ehtiyoji, cheklovlar, tahdid modeli va nosozlik holatlarini aniqlash."
+    },
+    "design": {
+      "title": "Chegaralarni loyihalash",
+      "description": "API shartnomalari, ma’lumotlar egaligi, servis chegaralari va rivojlana oladigan sodda arxitekturani belgilash."
+    },
+    "validate": {
+      "title": "Xatti-harakatni tekshirish",
+      "description": "Faqat odatiy holatlarni emas, chekka vaziyatlar, xavfsizlik taxminlari, unumdorlik chegaralari va tiklanishni ham sinash."
+    },
+    "deliver": {
+      "title": "Yetkazish va yaxshilash",
+      "description": "Kuzatiladigan va hujjatlashtirilgan dasturiy ta’minotni chiqarish, keyin fikr-mulohaza va real ko‘rsatkichlar asosida yaxshilash."
+    },
+    "note": "Arxitektura faqat ko‘rinish uchun emas. Qarorlar talablar, dalillar va ekspluatatsiya cheklovlariga asoslanadi."
   }
 }

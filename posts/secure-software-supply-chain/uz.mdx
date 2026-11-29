@@ -1,0 +1,51 @@
+---
+title: "Software supply chain xavfsizligi"
+date: "2026-11-29"
+description: "Dependency, CI, build provenance, SBOM va imzolangan release’lar uchun amaliy himoya modeli."
+tags:
+  - "Cybersecurity"
+  - "AppSec"
+  - "Supply Chain"
+  - "CI/CD"
+  - "DevSecOps"
+readingTime: "8 daqiqa o‘qish"
+slug: "secure-software-supply-chain"
+locale: uz
+---
+
+# Software supply chain xavfsizligi
+
+Source repository yetkazib beriladigan dasturiy ta’minotning faqat bir qismi. Production artifact’ga package registry, transitive dependency, CI runner, workflow, release credential, container image va deployment tizimi ta’sir qiladi. Bitta qism buzilsa, review qilingan source o‘zgarmagan holda ham foydalanuvchiga boshqa artifact yetib borishi mumkin.
+
+Yetkazib berish yo‘lini **source → dependencies → build → artifact → deployment** sifatida ko‘ring. Har bir o‘tishda identity, integrity tekshiruvi va audit yozuvi bo‘lishi kerak.
+
+## Dependency inventarizatsiyasi
+
+Har bir release uchun CycloneDX yoki SPDX formatida SBOM yarating va uni immutable artifact digest bilan bog‘lang. Production dependency’larni lockfile orqali mahkamlang, diff’ni review qiling, ishonchli registry’dan foydalaning va keraksiz package’larni olib tashlang. Vulnerability scanner triage uchun foydali, lekin xavfsizlik kafolati emas.
+
+## CI — production infratuzilmasi
+
+Har bir job’ga faqat zarur permission bering. Read-only default ishlating, release environment’larni himoyalang va ishonchsiz pull request workflow’lariga publishing secret bermang. Qo‘llab-quvvatlansa, doimiy cloud key o‘rniga OIDC kabi qisqa muddatli identity federation’dan foydalaning. Third-party CI action’larni to‘liq commit SHA bilan pin qiling.
+
+## Tekshiriladigan artifact
+
+Har bir release uchun qaysi source revision artifact’ni yaratgani, qaysi builder va workflow build qilgani va artifact o‘zgarmaganini tekshirish mumkinligi aniq bo‘lsin. SLSA-compatible attestation kabi build provenance artifact digest’ini source va build jarayoni bilan bog‘laydi. Artifact va container image’larni imzolang, attestation e’lon qiling va deployment’dan oldin tekshiring.
+
+Imzo faqat kalit ma’lumotni imzolaganini bildiradi. Ishonch signer identity va policy’ga ham bog‘liq.
+
+## Policy’ni bosqichma-bosqich joriy qiling
+
+Deployment policy ruxsat etilgan registry, immutable image digest, tasdiqlangan CI identity imzosi, himoyalangan workflow provenance va workload’ga mos SBOM’ni talab qilishi mumkin. Audit mode’da boshlang, false positive’larni o‘lchang, keyin enforcement’ga o‘ting. Istisnolar egasi va tugash sanasiga ega bo‘lsin.
+
+## Joriy etish rejasi
+
+1. Dependency’larni lock qiling va release’da SBOM yarating.
+2. CI’dan static cloud credential’larni olib tashlang.
+3. CI action’larni SHA bilan pin qiling.
+4. Artifact’larni imzolang va provenance e’lon qiling.
+5. Deployment’dan oldin imzo va provenance’ni tekshiring.
+6. Release policy buzilishlariga alert qo‘shing.
+
+Supply-chain security — bitta scanner emas, identity, dependency, build va deployment bo‘ylab tekshiriladigan nazoratlar to‘plami.
+
+**Manbalar:** [OWASP Top 10:2025](https://owasp.org/Top10/2025/), [SLSA](https://slsa.dev/), [Sigstore](https://www.sigstore.dev/), [CycloneDX](https://cyclonedx.org/).

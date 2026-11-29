@@ -1,0 +1,66 @@
+---
+title: "Практическая observability с OpenTelemetry: traces, metrics и SLO"
+date: "2026-11-29"
+description: "Как инструментировать async-сервисы, связывать логи с traces и измерять надёжность без избытка telemetry."
+tags:
+  - "Software Engineering"
+  - "Observability"
+  - "OpenTelemetry"
+  - "SRE"
+  - "Backend"
+readingTime: "8 мин чтения"
+slug: "open-telemetry-practical-observability"
+locale: ru
+---
+
+# Практическая observability с OpenTelemetry
+
+Дашборд с графиками — ещё не observability. Важный вопрос: может ли инженер объяснить production-сбой по сигналам, которые выдаёт система?
+
+Объединяйте три сигнала: **traces** показывают, где возникают задержки и ошибки в запросе; **metrics** отражают агрегированное поведение; **logs** дают контекст событий. OpenTelemetry предоставляет общую модель инструментации и передачи контекста.
+
+## Инструментируйте путь запроса
+
+Трассируйте запрос от ingress через application code, database, cache и message broker. Передавайте trace context через HTTP и messaging boundaries. Для async job помещайте контекст в headers сообщения, чтобы span worker можно было связать с исходным запросом.
+
+Инструментируйте важные границы: вызовы зависимостей, publish/consume очереди, операции БД и дорогие бизнес-этапы. Не создавайте span для каждой мелкой функции.
+
+## Измеряйте влияние на пользователя
+
+Для API начните с request rate, error rate по значимым классам, распределения latency (особенно p95 и p99), saturation worker pools, connection pools и очередей. Для фоновых задач измеряйте возраст сообщений, retry volume, processing duration и dead-letter growth.
+
+Используйте histograms для latency. Среднее значение скрывает хвостовые задержки.
+
+## Структурированные и безопасные логи
+
+Пишите JSON с timestamp, severity, service, environment, trace ID, span ID и стабильными бизнес-идентификаторами. Не логируйте access tokens, пароли, session cookies, платёжные данные и ненужные персональные данные.
+
+Идентификаторы с высокой cardinality храните в logs и traces, а не в metric labels: иначе число time series будет неконтролируемо расти.
+
+## SLO и error budget
+
+SLO превращает «сервис медленный» в измеримую цель. Выберите indicator, важный пользователям, например долю успешных запросов быстрее заданного порога, и задайте target на rolling window.
+
+Error budget помогает управлять риском релизов. Если бюджет расходуется слишком быстро, приоритетом становится надёжность. Настраивайте alerts по burn rate, а не по каждой отдельной ошибке.
+
+## Контроль стоимости telemetry
+
+Sampling — это политика. Сохраняйте достаточно traces для расследования ошибок и необычных задержек, ограничивая обычный трафик. Tail-based sampling может сохранять trace после обнаружения ошибки или медленного span, но требует соответствующей архитектуры collector.
+
+Задайте retention и cardinality limits. Больше telemetry не всегда означает больше пользы.
+
+## Последовательность внедрения
+
+1. Добавить OpenTelemetry SDK на входе API.
+2. Передавать W3C Trace Context через HTTP и сообщения очереди.
+3. Экспортировать traces и metrics через OpenTelemetry Collector.
+4. Добавить RED metrics: rate, errors, duration.
+5. Связать structured logs с trace и span IDs.
+6. Определить SLO и alert по error-budget burn.
+7. Проверить, можно ли проследить один запрос через все сервисы.
+
+## Вывод
+
+Observability — инженерная способность, а не проект по созданию дашборда. Инструментируйте важные границы, защищайте чувствительные данные и добивайтесь, чтобы каждый сигнал отвечал на эксплуатационный вопрос.
+
+**Материалы:** [OpenTelemetry](https://opentelemetry.io/docs/), [CNCF Technology Radar Q3 2026](https://www.cncf.io/reports/the-cncf-technology-radar-q3-2026/), [Google SRE Workbook](https://sre.google/workbook/).

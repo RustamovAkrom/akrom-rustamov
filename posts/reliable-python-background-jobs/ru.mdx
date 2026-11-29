@@ -1,0 +1,54 @@
+---
+title: "Надёжные фоновые задачи в Python: идемпотентность и Outbox"
+date: "2026-11-29"
+description: "Как проектировать Celery и RabbitMQ workflow, устойчивые к повторной доставке, падению worker и сбоям между БД и брокером."
+tags:
+  - "Backend"
+  - "Python"
+  - "Distributed Systems"
+  - "PostgreSQL"
+  - "RabbitMQ"
+readingTime: "8 мин чтения"
+slug: "reliable-python-background-jobs"
+locale: ru
+---
+
+# Надёжные фоновые задачи в Python
+
+Очередь сама по себе не делает workflow надёжным. Producer может опубликовать сообщение и упасть до фиксации успеха. Worker может выполнить side effect и завершиться до подтверждения сообщения. После timeout брокер может доставить сообщение повторно. Это нормальные окна отказа распределённой системы.
+
+Практическая цель — **at-least-once delivery с идемпотентной обработкой**, а не магический exactly-once.
+
+## Версионируемый контракт
+
+Сообщение должно содержать стабильный идентификатор и минимум данных для обработки. Передавайте идентификаторы, а не сериализованные ORM-объекты. Добавьте тип события, версию схемы, aggregate ID и timestamp. Валидируйте сообщение на границе consumer.
+
+## Идемпотентные side effects
+
+Для платежа, письма или provisioning определите, какие доставки относятся к одной операции. Храните idempotency key под unique constraint БД. Запись ключа и изменение бизнес-состояния должны выполняться в одной транзакции. Для внешних API передавайте стабильный ключ, если провайдер его поддерживает. In-memory set исчезает после рестарта и не разделяется между worker.
+
+## Проблема dual-write
+
+HTTP-запрос создаёт заказ в PostgreSQL, затем публикует событие в RabbitMQ. Если commit прошёл, а публикация нет — заказ существует, но downstream не узнаёт о нём. Обратный порядок создаёт противоположную несогласованность.
+
+Transactional Outbox записывает бизнес-состояние и event row в одной транзакции. Отдельный publisher читает pending rows, публикует их и отмечает доставленными. Он может упасть после publish, но до отметки, поэтому consumer обязан быть идемпотентным.
+
+## Retry с ограниченным бюджетом
+
+Используйте bounded exponential backoff с jitter, максимальное число попыток и deadline. Не повторяйте validation errors и постоянные бизнес-отказы. После исчерпания попыток перемещайте сообщение в dead-letter queue. Настройте alerts на возраст старейшего сообщения и рост dead-letter.
+
+## Порядок и конкурентность
+
+Не предполагайте глобальный порядок, если broker topology его не гарантирует. Если порядок важен для account или aggregate, делайте partition по ключу и проверяйте версии в consumer. Worker concurrency выбирайте по возможностям downstream, ограничивайте prefetch и изолируйте poison messages.
+
+## Эксплуатация и тестирование отказов
+
+Мониторьте queue depth, возраст старейшего сообщения, publish/consume rate, retry count, dead-letter volume, processing latency и worker saturation. Связывайте логи и traces через event ID и trace context.
+
+Проверяйте отказы: завершайте worker после side effect, но до ack; останавливайте broker; повторно отправляйте сообщение; имитируйте медленный upstream API.
+
+## Вывод
+
+Надёжная async-обработка строится на явных контрактах, durable state, идемпотентности, ограниченных retry и observability. Celery и RabbitMQ дают механику доставки; корректность приложения остаётся задачей архитектуры.
+
+**Материалы:** [RabbitMQ reliability](https://www.rabbitmq.com/docs/reliability), [Celery tasks](https://docs.celeryq.dev/en/stable/userguide/tasks.html), [Transactional Outbox](https://microservices.io/patterns/data/transactional-outbox.html).

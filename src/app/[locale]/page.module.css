@@ -157,26 +157,30 @@
 }
 
 .home :global(.section-anim) {
-  clip-path: inset(5% 2% 5% round 24px);
-  filter: blur(6px);
+  clip-path: inset(7% 2% 7% round 28px);
+  filter: blur(10px) saturate(.72);
   opacity: 0;
-  transform: translate3d(0, 34px, 0) scale(0.985);
+  transform: perspective(1400px) translate3d(0, 48px, 0) rotateX(1.8deg) scale(.975);
+  transform-origin: 50% 0;
   transition:
-    clip-path 0.9s var(--ease),
-    filter 0.75s var(--ease),
-    opacity 0.75s var(--ease),
-    transform 0.9s var(--ease);
+    clip-path 1.05s var(--ease),
+    filter .9s var(--ease),
+    opacity .85s var(--ease),
+    transform 1.05s var(--ease);
+  will-change: clip-path, filter, opacity, transform;
 }
 
 .home :global(.section-anim:nth-of-type(even)) {
-  transform: translate3d(18px, 0, 0) scale(0.99);
+  transform: perspective(1400px) translate3d(34px, 22px, 0) rotateY(-2deg) rotateX(1deg) scale(.975);
+  transform-origin: 100% 50%;
 }
 
 .home :global(.section-anim.section-visible) {
   clip-path: inset(0 round 0);
-  filter: blur(0);
+  filter: blur(0) saturate(1);
   opacity: 1;
-  transform: translate3d(0, 0, 0) scale(1);
+  transform: perspective(1400px) translate3d(0, 0, 0) rotateX(0) rotateY(0) scale(1);
+  will-change: auto;
 }
 
 .home :global(.section-anim::after) {
@@ -574,6 +578,102 @@
   .home :global(.funfact:hover) {
     border-color: var(--bd);
     box-shadow: inset 0 1px 0 rgba(var(--star), 0.045), 0 18px 48px var(--glass-shadow);
+    transform: none;
+  }
+}
+
+
+
+/* Clear typography and restrained motion: no decorative glyph texture in text. */
+.home :global(.hero__name .hn-line),
+.home :global(.s-title),
+.home :global(.section h2:not(.modal-title)) {
+  background: none;
+  color: var(--text);
+  -webkit-text-fill-color: currentColor;
+  -webkit-text-stroke: 0;
+  text-shadow: none;
+  filter: none;
+  transition: color .25s var(--ease);
+}
+
+.home :global(.hero__name .hn-stroke) {
+  color: var(--acc-green);
+  -webkit-text-fill-color: currentColor;
+  -webkit-text-stroke: 0;
+}
+
+.home :global(.section .s-title em) {
+  color: var(--acc-cyan);
+  -webkit-text-fill-color: currentColor;
+  text-shadow: none;
+}
+
+.home :global(.section-anim),
+.home :global(.section-anim:nth-of-type(even)) {
+  clip-path: none;
+  filter: none;
+  opacity: 0;
+  transform: translate3d(0, 22px, 0);
+  transition: opacity .55s var(--ease), transform .65s var(--ease);
+  will-change: opacity, transform;
+}
+
+.home :global(.section-anim.section-visible) {
+  opacity: 1;
+  transform: none;
+  will-change: auto;
+}
+
+.home :global(.section-anim::after) {
+  box-shadow: none;
+  transition: none;
+}
+
+.home :global(.about__highlight),
+.home :global(.sk),
+.home :global(.svc),
+.home :global(.blog-card),
+.home :global(.cert),
+.home :global(.funfact),
+.home :global(.focus-card),
+.home :global(.step) {
+  transition: transform .24s ease, border-color .24s ease, box-shadow .24s ease;
+}
+
+.home :global(.about__highlight:hover),
+.home :global(.sk:hover),
+.home :global(.svc:hover),
+.home :global(.blog-card:hover),
+.home :global(.cert:hover),
+.home :global(.funfact:hover),
+.home :global(.focus-card:hover),
+.home :global(.step:hover) {
+  transform: translateY(-4px);
+  border-color: var(--bd-hi);
+  box-shadow: 0 12px 30px var(--glass-shadow);
+}
+
+@media (max-width: 760px) {
+  .home :global(.section-anim),
+  .home :global(.section-anim:nth-of-type(even)) {
+    transform: translate3d(0, 14px, 0);
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .home :global(.section-anim),
+  .home :global(.section-anim:nth-of-type(even)),
+  .home :global(.section-anim.section-visible),
+  .home :global(.about__highlight),
+  .home :global(.sk),
+  .home :global(.svc),
+  .home :global(.blog-card),
+  .home :global(.cert),
+  .home :global(.funfact),
+  .home :global(.focus-card),
+  .home :global(.step) {
+    transition: none;
     transform: none;
   }
 }

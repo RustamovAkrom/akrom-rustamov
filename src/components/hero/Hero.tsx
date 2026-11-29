@@ -2,7 +2,6 @@
 
 import Image from "next/image";
 import { useTranslations } from "next-intl";
-import { sporePositions } from "@/lib/fireflies";
 import avatarImage from "../../../public/images/avatar.png";
 import MatrixRain from "./MatrixRain";
 import styles from "./Hero.module.css";
@@ -15,9 +14,6 @@ export default function Hero() {
       <div className={styles.animationBackground} aria-hidden="true">
         <MatrixRain />
         <div className={styles.edgeBlur} />
-      </div>
-      <div className="spores" aria-hidden="true">
-        {sporePositions.map((spore, index) => <div key={index} className="spore" style={{ left: spore.left, top: spore.top, animationDelay: spore.delay, animationDuration: spore.duration }} />)}
       </div>
       <div className="orb-wrap" id="heroOrb">
         <div className="orb">
@@ -40,7 +36,6 @@ export default function Hero() {
         </div>
         <div className="hero__socs reveal in" style={{ "--d": ".30s" } as React.CSSProperties}>
           <a href="https://github.com/RustamovAkrom" target="_blank" rel="noopener noreferrer" className="hero__soc">GitHub</a>
-          <a href="https://linkedin.com" target="_blank" rel="noopener noreferrer" className="hero__soc">LinkedIn</a>
           <a href="https://profile.hackthebox.com/profile/019ff68d-b399-7237-a62e-b85bbafe0582" target="_blank" rel="noopener noreferrer" className="hero__soc">Hack The Box</a>
         </div>
       </div>

@@ -9,12 +9,14 @@
     "contact": "Contact",
     "menu": "Menu",
     "theme": "Toggle theme",
-    "language": "Choose language"
+    "language": "Choose language",
+    "lab": "Lab",
+    "research": "Research"
   },
   "Hero": {
     "availability": "available · Tashkent",
-    "role": "Python Backend Developer",
-    "tagline": "I make sure your backend system is reliable and scalable.\nI focus on delivering the application reliably and keeping the service robust.",
+    "role": "Backend Engineer · Security Researcher",
+    "tagline": "I build reliable backend systems and study how applications fail.\nI turn technical findings into practical tools and clear research.",
     "projects": "View projects",
     "contact": "Get in touch",
     "downloadCv": "Download CV",
@@ -97,27 +99,85 @@
   },
   "Quote": {
     "items": [
-      { "text": "First understand the problem, then write the solution.", "author": "John Johnson" },
-      { "text": "Any fool can write code that a computer can understand. Good programmers write code that humans can understand.", "author": "Martin Fowler" },
-      { "text": "Simplicity is the foundation of good architecture.", "author": "Unknown" },
-      { "text": "Make it work, make it right, then make it fast.", "author": "Kent Beck" },
-      { "text": "Making code understandable is more important than simply writing good code.", "author": "Unknown" },
-      { "text": "Talk is cheap. Show me the code.", "author": "Linus Torvalds" },
-      { "text": "Programs must be written for people to read, and only incidentally for machines to execute.", "author": "Harold Abelson" },
-      { "text": "Adding complexity is easy. Keeping it simple is the real skill.", "author": "Unknown" },
-      { "text": "A good program makes complex things simple.", "author": "Grady Booch" },
-      { "text": "Perfection is achieved not when there is nothing more to add, but when there is nothing left to take away.", "author": "Antoine de Saint-Exupery" },
-      { "text": "Code is written once but read hundreds of times.", "author": "Unknown" },
-      { "text": "Good architecture accounts not only for today’s requirements, but for tomorrow’s changes.", "author": "Unknown" },
-      { "text": "The best optimization is to remove unnecessary complexity first.", "author": "Unknown" },
-      { "text": "Code shouldn’t just work — it should be easy to maintain.", "author": "Unknown" },
-      { "text": "A professional developer doesn’t write code, they create solutions to problems.", "author": "Unknown" }
+      {
+        "text": "First understand the problem, then write the solution.",
+        "author": "John Johnson"
+      },
+      {
+        "text": "Any fool can write code that a computer can understand. Good programmers write code that humans can understand.",
+        "author": "Martin Fowler"
+      },
+      {
+        "text": "Simplicity is the foundation of good architecture.",
+        "author": "Unknown"
+      },
+      {
+        "text": "Make it work, make it right, then make it fast.",
+        "author": "Kent Beck"
+      },
+      {
+        "text": "Making code understandable is more important than simply writing good code.",
+        "author": "Unknown"
+      },
+      {
+        "text": "Talk is cheap. Show me the code.",
+        "author": "Linus Torvalds"
+      },
+      {
+        "text": "Programs must be written for people to read, and only incidentally for machines to execute.",
+        "author": "Harold Abelson"
+      },
+      {
+        "text": "Adding complexity is easy. Keeping it simple is the real skill.",
+        "author": "Unknown"
+      },
+      {
+        "text": "A good program makes complex things simple.",
+        "author": "Grady Booch"
+      },
+      {
+        "text": "Perfection is achieved not when there is nothing more to add, but when there is nothing left to take away.",
+        "author": "Antoine de Saint-Exupery"
+      },
+      {
+        "text": "Code is written once but read hundreds of times.",
+        "author": "Unknown"
+      },
+      {
+        "text": "Good architecture accounts not only for today’s requirements, but for tomorrow’s changes.",
+        "author": "Unknown"
+      },
+      {
+        "text": "The best optimization is to remove unnecessary complexity first.",
+        "author": "Unknown"
+      },
+      {
+        "text": "Code shouldn’t just work — it should be easy to maintain.",
+        "author": "Unknown"
+      },
+      {
+        "text": "A professional developer doesn’t write code, they create solutions to problems.",
+        "author": "Unknown"
+      }
     ]
   },
   "GitHub": {
     "repositories": "Repositories",
     "followers": "Followers",
-    "following": "Following"
+    "following": "Following",
+    "activityTitle": "Recent public activity",
+    "publicOnly": "PUBLIC EVENTS",
+    "noActivity": "No recent public events are available.",
+    "events": {
+      "push": "Pushed commits to",
+      "create": "Created a branch or repository in",
+      "pullRequest": "Updated a pull request in",
+      "issue": "Worked on an issue in",
+      "star": "Starred",
+      "fork": "Forked",
+      "release": "Published a release in",
+      "other": "Activity in"
+    }
   },
   "CertificatesPage": {
     "eyebrow": "Certificates",
@@ -125,9 +185,9 @@
     "description": "My professional certificates and achievements along the path of software engineering."
   },
   "Blog": {
-    "heroEyebrow": "Blog",
-    "heroTitle": "Engineering <em>notes.</em>",
-    "heroSub": "Notes on software and systems.",
+    "heroEyebrow": "RESEARCH & ENGINEERING NOTES",
+    "heroTitle": "Engineering <em>research.</em>",
+    "heroSub": "Technical investigations, reproducible experiments and practical notes on software systems and security.",
     "searchPlaceholder": "Search articles...",
     "filtersToggle": "Filters",
     "tagAll": "All",
@@ -154,5 +214,196 @@
     "description": "The page you’re looking for doesn’t exist or has been moved.",
     "goHome": "← Go Home",
     "viewBlog": "View Blog"
+  },
+  "Lab": {
+    "lab": "Lab",
+    "research": "Research",
+    "eyebrow": "AKROM.DEV / LAB",
+    "title": "Practical tools for engineers.",
+    "description": "Small, focused utilities for backend development and application security. Processing stays in your browser unless a tool clearly says otherwise.",
+    "jwtTitle": "JWT Inspector",
+    "jwtDescription": "Decode a JSON Web Token and inspect its header, claims and timestamps locally.",
+    "jwtAction": "Open inspector",
+    "localBadge": "LOCAL · NO UPLOAD",
+    "inputLabel": "Paste a JWT",
+    "inputPlaceholder": "eyJhbGciOi...",
+    "decode": "Inspect token",
+    "clear": "Clear",
+    "header": "Header",
+    "payload": "Payload",
+    "signature": "Signature",
+    "expires": "Expires",
+    "issued": "Issued at",
+    "notBefore": "Not before",
+    "invalid": "This does not look like a valid three-part JWT.",
+    "empty": "Paste a token to inspect its structure.",
+    "warning": "Decoding is not signature verification. Never paste production secrets into a tool you do not trust.",
+    "toolboxTitle": "Developer Toolbox",
+    "toolboxDescription": "A growing collection of browser-side utilities. More tools will be added incrementally.",
+    "comingSoon": "IN DEVELOPMENT",
+    "privacy": "Your input is processed locally in this browser and is not sent to a server.",
+    "jsonTitle": "JSON Formatter",
+    "jsonDescription": "Validate JSON and format it with consistent indentation. The content stays in this browser.",
+    "jsonInputLabel": "Paste JSON",
+    "jsonInputPlaceholder": "Paste a JSON object or array…",
+    "formatJson": "Format JSON",
+    "jsonInvalid": "Invalid JSON. Check commas, quotes, brackets and value types.",
+    "jsonOutput": "Formatted output",
+    "tooLarge": "This token is too large to inspect in the browser.",
+    "jsonTooLarge": "JSON input exceeds the 256,000-character browser-side limit.",
+    "directoryTitle": "Find a tool",
+    "toolCount": "{count} tools",
+    "searchLabel": "Search utilities",
+    "searchPlaceholder": "Search: binary, hex, SHA-256, JWT, JSON…",
+    "categoryLabel": "Filter tools",
+    "noResults": "No tools match this search. Try another term or category.",
+    "category": {
+      "all": "All tools",
+      "number": "Number bases",
+      "encoding": "Encoding",
+      "security": "Security",
+      "data": "Data",
+      "developer": "Developer utilities"
+    },
+    "tool": {
+      "numberTitle": "Number base converter",
+      "numberShort": "Decimal · binary · octal · hexadecimal",
+      "numberDescription": "Convert integers between decimal, binary, octal and hexadecimal. Results update as you type; large integers are supported.",
+      "bytesTitle": "Text & byte converter",
+      "bytesShort": "Text · UTF-8 · hex · binary · Base64",
+      "bytesDescription": "Convert text and byte representations in either direction. Useful for inspecting payloads, protocol data, encodings and raw bytes.",
+      "hashTitle": "Hash generator",
+      "hashShort": "SHA-256 · SHA-384 · SHA-512",
+      "hashDescription": "Generate a SHA-2 digest from text locally in your browser. A hash is one-way and cannot be decoded back to the original input.",
+      "jwtTitle": "JWT Inspector",
+      "jwtShort": "Decode token header, claims and timestamps",
+      "jwtDescription": "Decode a JSON Web Token and inspect its header, claims and timestamps locally.",
+      "jsonTitle": "JSON Formatter",
+      "jsonShort": "Validate · pretty-print · minify",
+      "jsonDescription": "Validate JSON, format it for readability or minify it for transport. Input stays in this browser.",
+      "timestampTitle": "Timestamp Converter",
+      "timestampShort": "Unix seconds · milliseconds · ISO 8601",
+      "timestampDescription": "Convert Unix timestamps and ISO 8601 date strings. Detects seconds versus milliseconds and displays UTC output.",
+      "uuidTitle": "UUID Generator",
+      "uuidShort": "Generate cryptographically random UUID v4",
+      "uuidDescription": "Generate a UUID v4 using the browser cryptographic random generator.",
+      "urlTitle": "URL Inspector",
+      "urlShort": "Parse URL · origin · path · query · fragment",
+      "urlDescription": "Parse an absolute URL into its components and inspect protocol, host, port, path, query, and fragment.",
+      "fileHashTitle": "File Hash",
+      "fileHashShort": "SHA-256 · SHA-384 · SHA-512 file integrity",
+      "fileHashDescription": "Calculate a cryptographic digest for a local file to verify integrity or compare artifacts. The file is read in your browser and is not uploaded."
+    },
+    "inputBase": "Input number system",
+    "numberInput": "Value",
+    "numberInvalid": "Invalid integer for the selected number system. Use digits valid for that base.",
+    "numberHint": "Supports negative values, 0b / 0o / 0x prefixes and underscores as digit separators. Up to 4,096 characters.",
+    "base": {
+      "decimal": "Decimal (base 10)",
+      "binary": "Binary (base 2)",
+      "octal": "Octal (base 8)",
+      "hexadecimal": "Hexadecimal (base 16)"
+    },
+    "format": {
+      "text": "Text (UTF-8)",
+      "hex": "Hexadecimal",
+      "binary": "Binary bytes",
+      "base64": "Base64",
+      "base64url": "Base64 URL-safe"
+    },
+    "convertFrom": "Convert from",
+    "convertTo": "Convert to",
+    "sourceValue": "Input",
+    "convertedValue": "Output",
+    "bytesInvalid": "Input is not valid for the selected source format.",
+    "bytesHint": "Hex accepts pairs of digits separated by spaces, colons or dashes. Binary accepts groups of 8 bits. Text is encoded as UTF-8.",
+    "algorithm": "Hash algorithm",
+    "hashInputLimit": "Maximum input: 1,000,000 characters",
+    "hashSource": "Text to hash",
+    "hashing": "Calculating…",
+    "generateHash": "Generate digest",
+    "hashTooLarge": "Input exceeds the 1,000,000-character limit.",
+    "hashUnavailable": "Hashing requires a browser with Web Crypto in a secure context (HTTPS or localhost).",
+    "hashFailed": "Could not calculate the digest in this browser.",
+    "hashHint": "SHA-256 / SHA-384 / SHA-512 are supported. Do not use a plain hash as password storage; use a password-hashing algorithm such as Argon2id.",
+    "minifyJson": "Minify JSON",
+    "copy": "Copy",
+    "copied": "Copied",
+    "copyFailed": "Copy unavailable",
+    "footerNote": "All tools run locally in your browser. No input is uploaded or stored by this page.",
+    "openCatalog": "Search developer tools",
+    "launcherHint": "Open the tool catalog to find and launch a utility.",
+    "closeCatalog": "Close tool catalog",
+    "timestampInput": "Unix timestamp or ISO 8601 date",
+    "timestampPlaceholder": "1795950000 or 2026-11-29T10:00:00Z",
+    "timestampIso": "ISO 8601",
+    "timestampSeconds": "Unix seconds",
+    "timestampMilliseconds": "Unix milliseconds",
+    "timestampUtc": "UTC date",
+    "timestampInvalid": "Enter a valid Unix timestamp or ISO 8601 date.",
+    "timestampHint": "Numeric values below 100 billion are treated as seconds; larger values are treated as milliseconds. Output is UTC.",
+    "generateUuid": "Generate UUID v4",
+    "uuidHint": "Uses crypto.randomUUID() in the browser. The generated identifier is not sent to a server.",
+    "urlInput": "Absolute URL",
+    "urlInvalid": "Enter a valid absolute URL including its scheme, for example https://example.com/path.",
+    "urlHint": "Parsing happens locally in your browser. Do not treat parsing as URL safety validation; validate destinations separately before making server-side requests.",
+    "urlField": {
+      "protocol": "Protocol",
+      "hostname": "Hostname",
+      "port": "Port",
+      "origin": "Origin",
+      "pathname": "Path",
+      "search": "Query string",
+      "hash": "Fragment",
+      "credentials": "User info"
+    },
+    "backToCatalog": "Open catalog",
+    "fileHashInput": "Choose a file",
+    "fileHashSize": "Selected file: {size} MB",
+    "fileHashAction": "Calculate file hash",
+    "fileHashHint": "Files are limited to 32 MB because Web Crypto digest reads the selected file into memory. For larger files, use a streaming hash utility.",
+    "fileTooLarge": "The selected file exceeds the 32 MB limit."
+  },
+  "FocusAreas": {
+    "eyebrow": "THREE CONNECTED PRACTICES",
+    "title": "Build. Break. Understand.",
+    "description": "One engineering practice across backend systems, application security and technical research — with working projects and reproducible results.",
+    "build": {
+      "title": "Backend engineering",
+      "description": "Design APIs and backend services around clear boundaries, reliable data flows, observability and production constraints.",
+      "action": "Explore projects"
+    },
+    "secure": {
+      "title": "Application security",
+      "description": "Study how systems fail, inspect protocols and application behavior, then turn findings into practical defensive knowledge.",
+      "action": "Open security lab"
+    },
+    "research": {
+      "title": "Technical research",
+      "description": "Publish reproducible experiments, engineering notes and security investigations with evidence, context and limitations.",
+      "action": "Read research"
+    }
+  },
+  "EngineeringWorkflow": {
+    "eyebrow": "HOW I ENGINEER",
+    "title": "From problem to reliable system.",
+    "description": "A practical workflow that keeps technical decisions connected to real requirements, measurable quality, and long-term maintainability.",
+    "understand": {
+      "title": "Understand the problem",
+      "description": "Clarify the user need, constraints, threat model, and failure scenarios before choosing a technology."
+    },
+    "design": {
+      "title": "Design the boundaries",
+      "description": "Shape clear API contracts, data ownership, service boundaries, and the simplest architecture that can evolve."
+    },
+    "validate": {
+      "title": "Verify the behavior",
+      "description": "Test edge cases, security assumptions, performance limits, and failure recovery—not only the happy path."
+    },
+    "deliver": {
+      "title": "Ship and improve",
+      "description": "Deliver observable, documented software, then use real feedback and operational signals to guide the next iteration."
+    },
+    "note": "No cargo-cult architecture. Decisions follow requirements, evidence, and operational constraints."
   }
 }

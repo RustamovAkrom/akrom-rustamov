@@ -1,0 +1,51 @@
+---
+title: "Securing the software supply chain"
+date: "2026-11-29"
+description: "A practical model for dependency trust, CI permissions, build provenance, SBOMs, and signed releases."
+tags:
+  - "Cybersecurity"
+  - "AppSec"
+  - "Supply Chain"
+  - "CI/CD"
+  - "DevSecOps"
+readingTime: "8 min read"
+slug: "secure-software-supply-chain"
+locale: en
+---
+
+# Securing the software supply chain
+
+Your source repository is only one part of the software you ship. Production artifacts also depend on package registries, transitive dependencies, CI runners, workflow definitions, release credentials, container images, and deployment systems. An attacker who compromises one of these can change what users install without changing reviewed source code.
+
+Model delivery as **source → dependencies → build → artifact → deployment**. Each transition needs an identity, an integrity check, and an auditable record.
+
+## Inventory dependencies
+
+Generate an SBOM in CycloneDX or SPDX format for every release and bind it to an immutable artifact digest. Pin production dependencies with a lockfile, review lockfile diffs, use trusted registries, and remove unused packages. Vulnerability scanners are useful for triage, not proof of safety. A pinned version improves reproducibility but does not prove that a package is trustworthy.
+
+## Treat CI as production infrastructure
+
+Give each job the minimum permissions it needs. Use read-only defaults, protect release environments, and keep untrusted pull-request workflows away from publishing secrets. Prefer short-lived identity federation such as OIDC over long-lived cloud keys. Pin third-party CI actions to full commit SHAs and review updates as dependency changes.
+
+## Make artifacts verifiable
+
+For every release, answer: which source revision produced it, which builder and workflow ran, and can a consumer verify the artifact has not changed? Build provenance (for example, SLSA-compatible attestations) links an artifact digest to its source and build process. Sign artifacts and container images, publish attestations, and verify them before deployment.
+
+A signature only proves that a key signed something. Trust also depends on the signer identity and policy.
+
+## Enforce policy incrementally
+
+A deployment policy can require an approved registry, immutable image digest, signature from an approved CI identity, provenance from a protected workflow, and an SBOM that meets workload-specific rules. Start in audit mode, measure false positives, then enforce. Exceptions need an owner and expiry date.
+
+## Rollout checklist
+
+1. Lock dependencies and generate an SBOM during release.
+2. Remove static cloud credentials from CI.
+3. Pin CI actions and reduce job permissions.
+4. Sign artifacts and publish provenance.
+5. Verify signatures and provenance before deployment.
+6. Alert on dependency, workflow, and release-policy violations.
+
+Measure releases with SBOMs, signed artifacts, verified provenance, and protected publishing workflows. Supply-chain security is not one scanner; it is a set of verifiable controls across identities, dependencies, builds, and deployment.
+
+**Further reading:** [OWASP Top 10:2025](https://owasp.org/Top10/2025/), [SLSA](https://slsa.dev/), [Sigstore](https://www.sigstore.dev/), [CycloneDX](https://cyclonedx.org/).

@@ -14,7 +14,9 @@ export default function BlogPage() {
   const pageRef = useRef<HTMLElement>(null);
 
   const localizedPosts = useMemo(
-    () => allPosts.filter((post) => post.locale === locale),
+    () => allPosts
+      .filter((post) => post.locale === locale)
+      .sort((a, b) => new Date(b.date).getTime() - new Date(a.date).getTime()),
     [locale],
   );
 
@@ -99,6 +101,7 @@ export default function BlogPage() {
             <h1 className="blog-hero__title">
               {t.rich("heroTitle", { em: (chunks) => <em>{chunks}</em> })}
             </h1>
+            <p className="blog-hero__sub">{t("heroSub")}</p>
           </div>
         </div>
       </section>

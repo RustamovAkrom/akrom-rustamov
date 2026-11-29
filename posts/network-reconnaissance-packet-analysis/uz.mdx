@@ -1,0 +1,166 @@
+---
+title: "Nmap va Wireshark bilan network reconnaissance va packet analysis"
+date: "2026-11-29"
+description: "Host discovery’dan service validation va packet-level tahlilgacha: Nmap, Wireshark va TShark bilan amaliy workflow."
+tags:
+  - "Cybersecurity"
+  - "Network Security"
+  - "Nmap"
+  - "Wireshark"
+  - "Traffic Analysis"
+readingTime: "11 daqiqa o‘qish"
+slug: network-reconnaissance-packet-analysis
+locale: uz
+---
+
+# Nmap va Wireshark bilan network reconnaissance va packet analysis
+
+Nmap va Wireshark turli savollarga javob beradi. Nmap host va service’larga faol probe yuborib inventory tuzadi. Wireshark packet’larni tahlil qilib, tarmoqda nima bo‘lganini tushuntiradi. Birgalikda ular scan natijasini mutlaq haqiqat deb qabul qilmasdan kuzatuvlarni tekshirishga yordam beradi.
+
+Faqat ruxsatingiz bor tarmoqlarni scan qiling va trafikni capture qiling. Misollar loopback, private lab yoki test uchun ajratilgan tizimlarga mo‘ljallangan.
+
+## 1. Scope va hypothesis belgilang
+
+Scan’dan oldin ruxsat etilgan IP range, excluded address, scan vaqti, maksimal rate, ruxsat etilgan technique, ishiga xalaqit berish mumkin bo‘lmagan tizimlar va natijalar saqlanadigan joyni yozing.
+
+Scope’siz scan professional assessment emas. Qayta takrorlash mumkin bo‘lishi uchun aniq command, timestamp, source network va tool version’ni saqlang.
+
+## 2. Nmap workflow: discovery, ports, services, validation
+
+Noaniqlikni kamaytiradigan ketma-ketlikdan foydalaning:
+
+1. Host discovery: faol ko‘rinadigan address’larni aniqlash.
+2. Port discovery: ochiq TCP/UDP portlarni topish.
+3. Service identification: qaysi service tinglayotganini aniqlash.
+4. Version/configuration review: service va uning exposure’ini tekshirish.
+5. Focused follow-up: faqat muhim service’larni o‘rganish.
+
+Lab uchun misollar:
+
+~~~bash
+# Version va help
+nmap --version
+nmap -h
+
+# Izolyatsiya qilingan lab subnet'dagi host'larni aniqlash
+nmap -sn 192.168.56.0/24
+
+# Bitta lab host'dagi keng tarqalgan TCP portlar
+nmap -sT --top-ports 100 192.168.56.10
+
+# Scope ichidagi portlarda service version aniqlash
+nmap -sV -p 22,80,443 192.168.56.10
+
+# Bir nechta output formatini saqlash
+nmap -oA lab-host-baseline 192.168.56.10
+~~~
+
+O‘z lab’ingizdagi haqiqiy subnet va host’dan foydalaning. Misoldagi IP’ni tekshirmasdan ko‘chirmang.
+
+Flag’larning ma’nosi turlicha. -sn port scan’siz host discovery bajaradi. -sT TCP connect scan ishlatadi. -sV service va version’ni aniqlash uchun probe yuboradi. -oA keyinchalik solishtirish va parse qilish uchun bir nechta output formatini yozadi.
+
+Open port probe service’ga yetib borganini va service javob berganini bildiradi. Bu vulnerability borligini isbotlamaydi. Filtered holatida filtering yoki network behavior port holatini aniqlashga to‘sqinlik qiladi.
+
+## 3. Natijani xulosa emas, evidence sifatida ko‘ring
+
+Har bir service uchun port va transport, service/version, exposure (internal, VPN-only, public), service kutilganmi, authentication/encryption talablari, egasi, biznes maqsadi va patch/support holatini yozing.
+
+Banner’ni tasdiqlangan product version deb qabul qilmang. Proxy, load balancer, backported patch va custom banner fingerprinting’ni chalg‘itishi mumkin. Muhim topilmalarni service configuration, package inventory, vendor advisory va ruxsat etilgan application-level check bilan tasdiqlang.
+
+## 4. Wireshark: capture filter va display filter farqi
+
+Wireshark’da ikki xil filter language bor:
+
+- Capture filter yozib olinadigan trafik hajmini kamaytiradi. Capture’dan oldin yoki davomida qo‘llanadi va libpcap syntax’dan foydalanadi.
+- Display filter mavjud capture ichidagi packet’larni yashiradi yoki ko‘rsatadi. Uni o‘zgartirish mumkin va Wireshark field syntax’dan foydalanadi.
+
+| Maqsad | Capture filter | Display filter |
+|---|---|---|
+| DNS | udp port 53 | dns |
+| HTTP | tcp port 80 | http |
+| TLS | tcp port 443 | tls |
+| Host | host 192.168.56.10 | ip.addr == 192.168.56.10 |
+| TCP reset | oddiy ekvivalenti yo‘q | tcp.flags.reset == 1 |
+
+Display filter’ni capture-filter maydoniga qo‘ymang. Ular bir-birining o‘rnini bosa olmaydi.
+
+Qisqa lab capture uchun to‘g‘ri interface’ni tanlang, kerak bo‘lsa tor capture filter qo‘llang, ma’lum test transaction yarating va capture’ni to‘xtating. Soatlab aloqasiz trafik yig‘ishdan ko‘ra kichik, qayta takrorlanadigan PCAP foydaliroq.
+
+## 5. Packet analysis uchun takrorlanadigan metod
+
+Connection’ni tekshirayotganda:
+
+1. Endpoint va five-tuple’ni aniqlang: source IP, destination IP, source port, destination port, protocol.
+2. Timeline tuzing: DNS lookup, connection setup, TLS handshake, application request, response va teardown.
+3. Payload ko‘rinadigan bo‘lsa Follow TCP Stream’dan foydalaning.
+4. Retransmission, duplicate ACK, reset, zero window va noodatiy timing’ni tekshiring.
+5. Packet evidence’ni application logs va Nmap kuzatuvlari bilan solishtiring.
+6. Capture nimani isbotlashi va nimani isbotlay olmasligini yozing.
+
+Foydali display filter’lar:
+
+~~~text
+dns
+tcp
+tcp.analysis.retransmission
+tcp.flags.syn == 1 && tcp.flags.ack == 0
+tcp.flags.reset == 1
+ip.addr == 192.168.56.10
+~~~
+
+TLS payload shifrlangan bo‘lsa, capture mavjudligi uni o‘qish mumkin degani emas. Lekin handshake metadata, certificate, protocol version, endpoint, timing va packet size’larni ko‘rish mumkin. Decryption session secrets/keys va ruxsatni talab qiladi. Boshqa foydalanuvchilarning private traffic’ini ushlamang.
+
+## 6. Keng tarqalgan network symptom’larni diagnostika qilish
+
+- Javobsiz SYN retransmission: filtering, routing failure, host outage yoki packet loss bo‘lishi mumkin.
+- TCP reset: host yoki intermediary connection’ni faol rad etdi yoki tugatdi.
+- DNS kutilmagan address qaytardi: resolver configuration, split-horizon DNS, cache va authoritative records’ni tekshiring.
+- TLS handshake failure: SNI, certificate chain, protocol/cipher compatibility, system time va middlebox’larni tekshiring.
+- Yuqori retransmission rate: packet loss, MTU, congestion, Wi-Fi sifati va path asymmetry’ni o‘rganing.
+
+Bitta symptom odatda bitta root cause’ni ko‘rsatmaydi. Endpoint va infrastructure timestamp’larini solishtiring.
+
+## 7. Takroriy tahlil uchun TShark
+
+TShark — Wireshark’ning command-line analyzer’i. U PCAP’dan structured field’larni har bir packet’ni qo‘lda ochmasdan chiqaradi.
+
+~~~bash
+# Capture'ni o‘qish va display filter qo‘llash
+tshark -r lab.pcapng -Y "dns"
+
+# Tanlangan field'larni chiqarish
+tshark -r lab.pcapng -Y "dns" -T fields   -e frame.time -e ip.src -e ip.dst -e dns.qry.name
+
+# TCP conversations summary
+tshark -r lab.pcapng -q -z conv,tcp
+~~~
+
+Automation uchun TShark version’ni pin qiling, field’larni aniq belgilang, original PCAP va extraction command’ni saqlang. Parser missing field va malformed capture’larni boshqarishi kerak.
+
+## 8. Lab: scan va packet evidence’ni bog‘lash
+
+Izolyatsiya qilingan virtual network’da:
+
+1. Lab VM’da kichik service ishga tushiring.
+2. Lab interface’da trafik capture qilishni boshlang.
+3. VM’ga tor Nmap scan bajaring.
+4. Capture’ni to‘xtating va VM address’i bo‘yicha filter qiling.
+5. Discovery probe, TCP handshake va service probe’larni toping.
+6. Packet timeline’ni Nmap output bilan solishtiring.
+7. Nima kuzatilgani va qaysi noaniqliklar qolganini yozing.
+
+Maqsad screenshot yig‘ish emas, tool nima sababdan shunday natija berganini tushunish.
+
+## Chuqur o‘rganish uchun resurslar
+
+- [Nmap Reference Guide](https://nmap.org/book/man.html) — rasmiy options, scan types, discovery, service detection va output format’lar.
+- [Nmap Host Discovery](https://nmap.org/book/man-host-discovery.html) — Nmap host online ekanini qanday aniqlashi.
+- [Nmap Network Scanning](https://nmap.org/book/) — scan behavior va metodologiya bo‘yicha batafsil kitob.
+- [Wireshark documentation](https://www.wireshark.org/docs/) — User's Guide, command-line manual va display-filter reference.
+- [Wireshark User's Guide](https://www.wireshark.org/docs/wsug_html/) — packet inspection va display filter’lar.
+- [Wireshark capture filter reference](https://wiki.wireshark.org/CaptureFilters) — capture filter syntax va misollar.
+- [Kali Linux documentation](https://www.kali.org/docs/) — installation, WSL, tools va troubleshooting.
+
+## Asosiy tamoyil
+
+Nmap probe’ga nima javob berganini ko‘rsatadi. Wireshark esa shu kuzatuv ortidagi packet’larni tushuntiradi. Kuchli tahlil scan, capture, host configuration va application evidence’ni bog‘laydi.

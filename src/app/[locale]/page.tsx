@@ -6,7 +6,8 @@ import About from "@/components/sections/About";
 import Skills from "@/components/sections/Skills";
 import Portfolio from "@/components/sections/Portfolio";
 import Services from "@/components/sections/Services";
-import GitHubActivity from "@/components/sections/GitHubActivity";
+import EngineeringWorkflow from "@/components/sections/EngineeringWorkflow";
+import FocusAreas from "@/components/sections/FocusAreas";
 import BlogPreview from "@/components/sections/BlogPreview";
 import Certificates from "@/components/sections/Certificates";
 import FunFacts from "@/components/sections/FunFacts";
@@ -34,7 +35,8 @@ export default function HomePage() {
       <AppInit />
       <main className={`${styles.home} flex flex-col justify-center items-center`}>
         <Hero />
-        <GitHubActivity className="section-anim" />
+        <FocusAreas className="section-anim" />
+        <EngineeringWorkflow className="section-anim" />
         <About className="section-anim" />
         <Skills className="section-anim" />
         <Portfolio className="section-anim" />
