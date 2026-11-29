@@ -289,7 +289,10 @@
       "uuidDescription": "Generate a UUID v4 using the browser cryptographic random generator.",
       "urlTitle": "URL Inspector",
       "urlShort": "Parse URL · origin · path · query · fragment",
-      "urlDescription": "Parse an absolute URL into its components and inspect protocol, host, port, path, query, and fragment."
+      "urlDescription": "Parse an absolute URL into its components and inspect protocol, host, port, path, query, and fragment.",
+      "fileHashTitle": "File Hash",
+      "fileHashShort": "SHA-256 · SHA-384 · SHA-512 file integrity",
+      "fileHashDescription": "Calculate a cryptographic digest for a local file to verify integrity or compare artifacts. The file is read in your browser and is not uploaded."
     },
     "inputBase": "Input number system",
     "numberInput": "Value",
@@ -354,7 +357,12 @@
       "hash": "Fragment",
       "credentials": "User info"
     },
-    "backToCatalog": "Open catalog"
+    "backToCatalog": "Open catalog",
+    "fileHashInput": "Choose a file",
+    "fileHashSize": "Selected file: {size} MB",
+    "fileHashAction": "Calculate file hash",
+    "fileHashHint": "Files are limited to 32 MB because Web Crypto digest reads the selected file into memory. For larger files, use a streaming hash utility.",
+    "fileTooLarge": "The selected file exceeds the 32 MB limit."
   },
   "FocusAreas": {
     "eyebrow": "THREE CONNECTED PRACTICES",
