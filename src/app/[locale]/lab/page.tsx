@@ -10,7 +10,7 @@ const MAX_CONVERTER_CHARS = 256_000;
 const MAX_HASH_CHARS = 1_000_000;
 
 type Base = 2 | 8 | 10 | 16;
-type ByteFormat = "text" | "hex" | "binary" | "base64";
+type ByteFormat = "text" | "hex" | "binary" | "base64" | "base64url";
 type ToolId = "number" | "bytes" | "hash" | "jwt" | "json";
 type Category = "all" | "number" | "encoding" | "security" | "data";
 type DecodedToken = { header: Record<string, unknown>; payload: Record<string, unknown>; signature: string };
@@ -94,8 +94,12 @@ function decodeBytes(value: string, format: ByteFormat): Uint8Array {
     for (let i = 0; i < normalized.length; i += 8) bytes[i / 8] = Number.parseInt(normalized.slice(i, i + 8), 2);
     return bytes;
   }
-  const normalized = value.replace(/\s/g, "");
-  if (!normalized || !/^[A-Za-z0-9+/]*={0,2}$/.test(normalized) || normalized.length % 4 !== 0) throw new Error("invalid");
+  let normalized = value.replace(/\s/g, "");
+  if (format === "base64url") normalized = normalized.replace(/-/g, "+").replace(/_/g, "/");
+  if (!normalized || !/^[A-Za-z0-9+/]*={0,2}$/.test(normalized)) throw new Error("invalid");
+  normalized = normalized.replace(/=+$/, "");
+  if (normalized.length % 4 === 1) throw new Error("invalid");
+  normalized = normalized.padEnd(Math.ceil(normalized.length / 4) * 4, "=");
   const binary = atob(normalized);
   return Uint8Array.from(binary, (character) => character.charCodeAt(0));
 }
@@ -104,6 +108,7 @@ function encodeBytes(bytes: Uint8Array, format: ByteFormat): string {
   if (format === "text") return new TextDecoder("utf-8", { fatal: true }).decode(bytes);
   if (format === "hex") return Array.from(bytes, (byte) => byte.toString(16).padStart(2, "0")).join(" ");
   if (format === "binary") return Array.from(bytes, (byte) => byte.toString(2).padStart(8, "0")).join(" ");
+  if (format === "base64url") return bytesToBase64(bytes).replace(/\+/g, "-").replace(/\//g, "_").replace(/=+$/, "");
   return bytesToBase64(bytes);
 }
 
@@ -166,7 +171,7 @@ export default function LabPage() {
         (category === "encoding" && id === "bytes") ||
         (category === "security" && (id === "hash" || id === "jwt")) ||
         (category === "data" && id === "json");
-      const searchable = (t("tool." + id + "Title") + " " + t("tool." + id + "Description")).toLocaleLowerCase();
+      const searchable = (t("tool." + id + "Title") + " " + t("tool." + id + "Short") + " " + t("tool." + id + "Description")).toLocaleLowerCase();
       return matchesCategory && (!needle || searchable.includes(needle));
     });
   }, [category, search, t]);
@@ -265,7 +270,7 @@ export default function LabPage() {
           <section className={styles.tool} id="tool-bytes" aria-labelledby="bytes-title">
             <div className={styles.toolHeader}><div><p className={styles.index}>02 / ENCODING & BYTES</p><h2 id="bytes-title">{t("tool.bytesTitle")}</h2><p>{t("tool.bytesDescription")}</p></div><span className={styles.localBadge}>{t("localBadge")}</span></div>
             <div className={styles.formGrid}>
-              <div><label className={styles.label} htmlFor="bytes-from">{t("convertFrom")}</label><select id="bytes-from" className={styles.select} value={bytesFrom} onChange={(event) => setBytesFrom(event.target.value as ByteFormat)}>{(["text", "hex", "binary", "base64"] as const).map((format) => <option key={format} value={format}>{formatLabel(format)}</option>)}</select></div>
+              <div><label className={styles.label} htmlFor="bytes-from">{t("convertFrom")}</label><select id="bytes-from" className={styles.select} value={bytesFrom} onChange={(event) => setBytesFrom(event.target.value as ByteFormat)}>{(["text", "hex", "binary", "base64", "base64url"] as const).map((format) => <option key={format} value={format}>{formatLabel(format)}</option>)}</select></div>
               <div><label className={styles.label} htmlFor="bytes-to">{t("convertTo")}</label><select id="bytes-to" className={styles.select} value={bytesTo} onChange={(event) => setBytesTo(event.target.value as ByteFormat)}>{(["text", "hex", "binary", "base64"] as const).map((format) => <option key={format} value={format}>{formatLabel(format)}</option>)}</select></div>
             </div>
             <label className={styles.label} htmlFor="bytes-input">{t("sourceValue")}</label>
