@@ -4,7 +4,6 @@ import { useState, type FormEvent } from "react";
 import { useTranslations } from "next-intl";
 import { useData } from "@/hooks/useData";
 import { contactData } from "@/lib/data";
-import { fireflyPositions, sporePositions } from "@/lib/fireflies";
 import type { ContactData } from "@/types";
 import styles from "./Contact.module.css";
 import PixelField from "@/components/ui/PixelField";
@@ -54,34 +53,6 @@ export default function Contact({ className = "" }: { className?: string }) {
   return (
     <section className={`section contact ${styles.contact} ${className}`.trim()} id="contact">
       <PixelField />
-      <div className="fireflies" aria-hidden="true">
-        {fireflyPositions.map((firefly, index) => (
-          <div
-            key={index}
-            className="firefly"
-            style={{
-              left: firefly.left,
-              top: firefly.top,
-              animationDelay: firefly.delay,
-              animationDuration: firefly.duration,
-            }}
-          />
-        ))}
-      </div>
-      <div className="spores" aria-hidden="true">
-        {sporePositions.map((spore, index) => (
-          <div
-            key={index}
-            className="spore"
-            style={{
-              left: spore.left,
-              top: spore.top,
-              animationDelay: spore.delay,
-              animationDuration: spore.duration,
-            }}
-          />
-        ))}
-      </div>
       <div className="container">
         <div className="contact-grid">
           <div className="contact-left">
