@@ -353,7 +353,8 @@
       "search": "Query string",
       "hash": "Fragment",
       "credentials": "User info"
-    }
+    },
+    "backToCatalog": "Katalogni ochish"
   },
   "FocusAreas": {
     "eyebrow": "O‘ZARO BOG‘LIQ UCH YO‘NALISH",
