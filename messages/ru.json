@@ -164,7 +164,20 @@
   "GitHub": {
     "repositories": "Репозитории",
     "followers": "Подписчики",
-    "following": "Подписки"
+    "following": "Подписки",
+    "activityTitle": "Последняя публичная активность",
+    "publicOnly": "ПУБЛИЧНЫЕ СОБЫТИЯ",
+    "noActivity": "Нет доступных недавних публичных событий.",
+    "events": {
+      "push": "Отправил коммиты в",
+      "create": "Создал ветку или репозиторий в",
+      "pullRequest": "Обновил pull request в",
+      "issue": "Работал над issue в",
+      "star": "Добавил в избранное",
+      "fork": "Создал fork",
+      "release": "Опубликовал релиз в",
+      "other": "Активность в"
+    }
   },
   "CertificatesPage": {
     "eyebrow": "Сертификаты",
