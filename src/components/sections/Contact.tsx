@@ -7,6 +7,7 @@ import { contactData } from "@/lib/data";
 import { fireflyPositions, sporePositions } from "@/lib/fireflies";
 import type { ContactData } from "@/types";
 import styles from "./Contact.module.css";
+import PixelField from "@/components/ui/PixelField";
 
 type SubmissionStatus = "idle" | "sending" | "success" | "error";
 type ContactMethod = "telegram" | "email" | "phone";
@@ -51,7 +52,7 @@ export default function Contact({ className = "" }: { className?: string }) {
   };
 
   return (
-    <section className={`section contact ${styles.contact} ${className}`.trim()} id="contact">
+    <section className={`section contact ${styles.contact} ${className}`.trim()} id="contact">\n      <PixelField />
       <div className="fireflies" aria-hidden="true">
         {fireflyPositions.map((firefly, index) => (
           <div
