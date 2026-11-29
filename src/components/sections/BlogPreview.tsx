@@ -47,7 +47,7 @@ export default function BlogPreview({ className = "" }: { className?: string }) 
                             </div>
                             <h3 className="blog-card__title">{post.title}</h3>
                             <p className="blog-card__excerpt">{post.description}</p>
-                            <span className="blog-card__link mono">Read more →</span>
+                            <span className="blog-card__link mono">{common("readMore")}</span>
                         </Link>
                     ))}
                 </div>
