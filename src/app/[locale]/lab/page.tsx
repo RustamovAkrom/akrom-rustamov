@@ -63,9 +63,11 @@ function parseInteger(value: string, base: Base): bigint {
 
 function formatInteger(value: bigint, base: Base): string {
   const raw = value.toString(base);
-  if (base === 2) return raw.replace(/(?!^)(?=(\d{4})+$)/g, " ");
-  if (base === 16) return raw.replace(/(?!^)(?=(.{4})+$)/g, " ").toUpperCase();
-  return raw;
+  if (base !== 2 && base !== 16) return raw;
+  const negative = raw.startsWith("-");
+  const digits = negative ? raw.slice(1) : raw;
+  const grouped = digits.replace(/\B(?=(.{4})+$)/g, " ");
+  return (negative ? "-" : "") + (base === 16 ? grouped.toUpperCase() : grouped);
 }
 
 function bytesToBase64(bytes: Uint8Array): string {
