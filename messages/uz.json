@@ -164,7 +164,20 @@
   "GitHub": {
     "repositories": "Repozitoriyalar",
     "followers": "Kuzatuvchilar",
-    "following": "Kuzatilganlar"
+    "following": "Kuzatilganlar",
+    "activityTitle": "So‘nggi ochiq faollik",
+    "publicOnly": "OCHIQ HODISALAR",
+    "noActivity": "Yaqinda ochiq hodisalar topilmadi.",
+    "events": {
+      "push": "Quyidagi repozitoriyga commit yubordi:",
+      "create": "Quyidagida branch yoki repo yaratdi:",
+      "pullRequest": "Quyidagi repozitoriyda pull requestni yangiladi:",
+      "issue": "Quyidagi repozitoriyda issue ustida ishladi:",
+      "star": "Yulduzcha qo‘ydi:",
+      "fork": "Fork yaratdi:",
+      "release": "Quyidagi repozitoriyda reliz chiqardi:",
+      "other": "Quyidagi repozitoriydagi faollik:"
+    }
   },
   "CertificatesPage": {
     "eyebrow": "Sertifikatlar",
