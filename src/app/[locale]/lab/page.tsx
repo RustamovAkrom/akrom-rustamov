@@ -1,6 +1,6 @@
 "use client";
 
-import { useMemo, useState } from "react";
+import { useEffect, useMemo, useState } from "react";
 import { useLocale, useTranslations } from "next-intl";
 import styles from "./page.module.css";
 
@@ -149,6 +149,20 @@ export default function LabPage() {
   const [jsonError, setJsonError] = useState<"jsonInvalid" | "jsonTooLarge" | null>(null);
   const [copied, setCopied] = useState("");
 
+  useEffect(() => {
+    if (!catalogOpen) return;
+    const previousOverflow = document.body.style.overflow;
+    document.body.style.overflow = "hidden";
+    const handleKeyDown = (event: KeyboardEvent) => {
+      if (event.key === "Escape") setCatalogOpen(false);
+    };
+    window.addEventListener("keydown", handleKeyDown);
+    return () => {
+      document.body.style.overflow = previousOverflow;
+      window.removeEventListener("keydown", handleKeyDown);
+    };
+  }, [catalogOpen]);
+
   const numberResult = useMemo(() => {
     if (!numberInput.trim()) return { value: null, error: false };
     try { return { value: parseInteger(numberInput, numberBase), error: false }; }
@@ -266,7 +280,6 @@ export default function LabPage() {
 
   const formatLabel = (format: ByteFormat) => formatLabels[format];
 
-  useMemo(() => { return null; }, []);
 
   return (
     <main className={styles.page}>
@@ -281,7 +294,6 @@ export default function LabPage() {
           <button type="button" className={styles.launcherButton} onClick={() => setCatalogOpen(true)} aria-haspopup="dialog">
             <span className={styles.launcherIcon} aria-hidden="true">⌕</span>
             <span className={styles.launcherText}><strong>{t("openCatalog")}</strong><small>{t("searchPlaceholder")}</small></span>
-            <kbd>⌘ K</kbd>
           </button>
           <p className={styles.launcherHint}>{t("launcherHint")}</p>
         </section>
@@ -313,6 +325,13 @@ export default function LabPage() {
                 </div>
               </div>
             </section>
+          </div>
+        )}
+
+        {selectedTool && (
+          <div className={styles.toolNavigation}>
+            <button type="button" className={styles.backToCatalog} onClick={() => setCatalogOpen(true)}>← {t("backToCatalog")}</button>
+            <span>{toolMetadata[selectedTool].title}</span>
           </div>
         )}
 
