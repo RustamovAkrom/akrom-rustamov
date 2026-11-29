@@ -172,9 +172,9 @@
     "description": "My professional certificates and achievements along the path of software engineering."
   },
   "Blog": {
-    "heroEyebrow": "Blog",
-    "heroTitle": "Engineering <em>notes.</em>",
-    "heroSub": "Notes on software and systems.",
+    "heroEyebrow": "RESEARCH & ENGINEERING NOTES",
+    "heroTitle": "Engineering <em>research.</em>",
+    "heroSub": "Technical investigations, reproducible experiments and practical notes on software systems and security.",
     "searchPlaceholder": "Search articles...",
     "filtersToggle": "Filters",
     "tagAll": "All",
@@ -229,5 +229,25 @@
     "toolboxDescription": "A growing collection of browser-side utilities. More tools will be added incrementally.",
     "comingSoon": "IN DEVELOPMENT",
     "privacy": "Your input is processed locally in this browser and is not sent to a server."
+  },
+  "FocusAreas": {
+    "eyebrow": "THREE CONNECTED PRACTICES",
+    "title": "Build. Break. Understand.",
+    "description": "One engineering practice across backend systems, application security and technical research — with working projects and reproducible results.",
+    "build": {
+      "title": "Backend engineering",
+      "description": "Design APIs and backend services around clear boundaries, reliable data flows, observability and production constraints.",
+      "action": "Explore projects"
+    },
+    "secure": {
+      "title": "Application security",
+      "description": "Study how systems fail, inspect protocols and application behavior, then turn findings into practical defensive knowledge.",
+      "action": "Open security lab"
+    },
+    "research": {
+      "title": "Technical research",
+      "description": "Publish reproducible experiments, engineering notes and security investigations with evidence, context and limitations.",
+      "action": "Read research"
+    }
   }
 }
