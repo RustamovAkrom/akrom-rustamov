@@ -5625,3 +5625,36 @@ SCROLLBAR + MISC
         flex-direction: column;
     }
 }
+
+
+/* Adaptive pixel atmosphere used by selected homepage sections. */
+:root {
+    --pixel-color: rgba(0, 117, 139, .22);
+    --pixel-line: rgba(0, 117, 139, .055);
+    --pixel-block: rgba(0, 151, 158, .10);
+}
+
+[data-theme="dark"] {
+    --pixel-color: rgba(74, 235, 222, .34);
+    --pixel-line: rgba(74, 235, 222, .075);
+    --pixel-block: rgba(184, 255, 77, .13);
+}
+
+[data-theme="light"] {
+    --pixel-color: rgba(18, 93, 111, .28);
+    --pixel-line: rgba(18, 93, 111, .065);
+    --pixel-block: rgba(0, 151, 158, .09);
+}
+
+.section-pixels {
+    position: absolute;
+    z-index: 0;
+    inset: 0;
+    overflow: hidden;
+    pointer-events: none;
+}
+
+.section > .container {
+    position: relative;
+    z-index: 1;
+}
