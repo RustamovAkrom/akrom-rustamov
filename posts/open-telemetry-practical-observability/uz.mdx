@@ -1,0 +1,61 @@
+---
+title: "OpenTelemetry bilan amaliy observability: traces, metrics va SLO"
+date: "2026-11-29"
+description: "Async servislarni instrument qilish, log’larni trace bilan bog‘lash va telemetry ortiqchaligisiz ishonchlilikni o‘lchash."
+tags: ["Software Engineering", "Engineering"]
+readingTime: "8 min"
+slug: "open-telemetry-practical-observability"
+locale: "uz"
+---
+
+# OpenTelemetry bilan amaliy observability
+
+Grafiklar bilan to‘la dashboard observability degani emas. Muhim savol: muhandis tizim signallari asosida production failure sababini tushuntira oladimi?
+
+Uchta signalni birlashtiring: **traces** request bo‘ylab vaqt va xatolar qayerda yuz berishini ko‘rsatadi; **metrics** umumiy xatti-harakatni o‘lchaydi; **logs** event kontekstini beradi. OpenTelemetry umumiy instrumentation va context modelini taqdim etadi.
+
+## Request yo‘lini instrument qiling
+
+Request’ni ingress’dan application code, database, cache va message broker’gacha kuzating. Trace context’ni HTTP va messaging boundary’lar orqali uzating. Async job uchun context’ni message header’lariga qo‘shing, worker span’ini boshlang‘ich request bilan bog‘lash mumkin bo‘lsin.
+
+Muhim boundary’larni instrument qiling: dependency call, queue publish/consume, database operation va qimmat business step. Har bir kichik function uchun span yaratmang.
+
+## Foydalanuvchi ta’sirini o‘lchang
+
+API uchun request rate, muhim sinflar bo‘yicha error rate, latency distribution (p95 va p99), worker pool, connection pool va queue saturation’dan boshlang. Background processing uchun message age, retry volume, processing duration va dead-letter growth’ni o‘lchang.
+
+Latency uchun histogram ishlating. Average tail latency’ni yashiradi.
+
+## Strukturali va xavfsiz loglar
+
+Timestamp, severity, service, environment, trace ID, span ID va barqaror business identifier’lar bilan structured JSON yozing. Access token, password, session cookie, payment data yoki keraksiz shaxsiy ma’lumotlarni log qilmang.
+
+Yuqori cardinality identifier’larni metric label’da emas, logs va traces’da saqlang.
+
+## SLO va error budget
+
+SLO «servis sekin» degan fikrni o‘lchanadigan maqsadga aylantiradi. Foydalanuvchi uchun muhim indicator’ni tanlang va rolling window uchun target belgilang.
+
+Error budget release risk’ini boshqaradi. Budget tez sarflansa, reliability ishlariga ustuvorlik bering. Har bir xatoga emas, burn rate’ga alert sozlang.
+
+## Telemetry xarajatini nazorat qilish
+
+Sampling — policy qarori. Error va noodatiy latency’ni tekshirish uchun yetarli trace saqlang, odatiy traffic’ni cheklang. Tail-based sampling xato yoki sekin span aniqlangandan keyin trace’ni saqlashi mumkin, ammo mos collector arxitekturasi kerak.
+
+Retention va cardinality limit belgilang. Ko‘proq telemetry doim ham ko‘proq insight bermaydi.
+
+## Joriy etish ketma-ketligi
+
+1. API entry point’ga OpenTelemetry SDK qo‘shing.
+2. W3C Trace Context’ni HTTP va queue message’lar orqali uzating.
+3. Trace va metric’larni OpenTelemetry Collector orqali eksport qiling.
+4. RED metrics: rate, errors, duration qo‘shing.
+5. Structured log’larni trace va span ID bilan bog‘lang.
+6. SLO belgilang va error-budget burn bo‘yicha alert qo‘ying.
+7. Bitta request’ni barcha servislar bo‘ylab kuzatish mumkinligini sinang.
+
+## Xulosa
+
+Observability — dashboard loyihasi emas, muhandislik qobiliyati. Muhim boundary’larni instrument qiling, maxfiy ma’lumotlarni himoyalang va har bir signal operatsion savolga javob bersin.
+
+**Manbalar:** [OpenTelemetry](https://opentelemetry.io/docs/), [CNCF Technology Radar Q3 2026](https://www.cncf.io/reports/the-cncf-technology-radar-q3-2026/), [Google SRE Workbook](https://sre.google/workbook/).
