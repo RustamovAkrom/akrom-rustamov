@@ -2,6 +2,7 @@
 
 import { useTranslations } from "next-intl";
 import styles from "./EngineeringWorkflow.module.css";
+import PixelField from "@/components/ui/PixelField";
 
 const steps = [
   { key: "understand", number: "01", code: "DISCOVERY" },
@@ -14,7 +15,7 @@ export default function EngineeringWorkflow({ className = "" }: { className?: st
   const t = useTranslations("EngineeringWorkflow");
 
   return (
-    <section className={`section ${styles.section} ${className}`.trim()} aria-labelledby="engineering-workflow-title">
+    <section className={`section ${styles.section} ${className}`.trim()} aria-labelledby="engineering-workflow-title">\n      <PixelField />
       <div className="container">
         <header className={styles.heading}>
           <p className={styles.eyebrow}>{t("eyebrow")}</p>
