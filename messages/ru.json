@@ -248,7 +248,9 @@
     "jsonInputPlaceholder": "{\"service\":\"api\",\"enabled\":true}",
     "formatJson": "Форматировать JSON",
     "jsonInvalid": "Некорректный JSON. Проверьте запятые, кавычки, скобки и типы значений.",
-    "jsonOutput": "Результат"
+    "jsonOutput": "Результат",
+    "tooLarge": "Токен слишком большой для обработки в браузере.",
+    "jsonTooLarge": "Размер JSON превышает локальный лимит 256 КБ."
   },
   "FocusAreas": {
     "eyebrow": "ТРИ СВЯЗАННЫХ НАПРАВЛЕНИЯ",
