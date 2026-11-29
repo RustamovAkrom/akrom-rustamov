@@ -417,3 +417,7 @@
 .modalResults > .toolCount { display:block; margin-bottom:10px; }
 .modalResults .directoryGrid { max-height:48vh; overflow:auto; }
 @media(max-width:680px){ .launcherButton { gap:10px; padding:14px; } .launcherButton kbd { display:none; } .modalBackdrop { padding:10px; } .catalogModal { max-height:90vh; } .modalResults .directoryGrid { grid-template-columns:1fr; max-height:55vh; } }
+
+.toolNavigation { display:flex; align-items:center; gap:16px; margin:0 0 14px; color:var(--muted); font-size:.78rem; }
+.backToCatalog { padding:8px 11px; border:1px solid var(--bd); border-radius:5px; color:var(--acc-cyan); font-size:.72rem; cursor:pointer; }
+.backToCatalog:hover { border-color:var(--bd-hi); background:var(--glow); }
