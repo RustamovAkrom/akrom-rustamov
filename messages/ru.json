@@ -228,7 +228,14 @@
     "toolboxTitle": "Developer Toolbox",
     "toolboxDescription": "Коллекция браузерных утилит будет постепенно расширяться.",
     "comingSoon": "В РАЗРАБОТКЕ",
-    "privacy": "Введённые данные обрабатываются локально в браузере и не отправляются на сервер."
+    "privacy": "Введённые данные обрабатываются локально в браузере и не отправляются на сервер.",
+    "jsonTitle": "JSON Formatter",
+    "jsonDescription": "Проверяйте корректность JSON и форматируйте его с едиными отступами. Данные остаются в браузере.",
+    "jsonInputLabel": "Вставьте JSON",
+    "jsonInputPlaceholder": "{\"service\":\"api\",\"enabled\":true}",
+    "formatJson": "Форматировать JSON",
+    "jsonInvalid": "Некорректный JSON. Проверьте запятые, кавычки, скобки и типы значений.",
+    "jsonOutput": "Результат"
   },
   "FocusAreas": {
     "eyebrow": "ТРИ СВЯЗАННЫХ НАПРАВЛЕНИЯ",
