@@ -71,7 +71,9 @@ export default function LabPage() {
   const formatJson = () => {
     try {
       const parsed: unknown = JSON.parse(jsonInput);
-      setJsonResult(JSON.stringify(parsed, null, 2));
+      const formatted = JSON.stringify(parsed, null, 2);
+      if (formatted === undefined) throw new Error("Unsupported JSON value");
+      setJsonResult(formatted);
       setJsonError(false);
     } catch {
       setJsonResult(null);
