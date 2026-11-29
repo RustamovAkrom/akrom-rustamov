@@ -5,6 +5,7 @@ import { useData } from '@/hooks/useData';
 import { skillsData } from '@/lib/data';
 import type { SkillCategory } from '@/types';
 import { useTranslations } from 'next-intl';
+import PixelField from '@/components/ui/PixelField';
 
 const categoryKeys: Record<string, string> = {
     Frontend: 'skillCategoryFrontend',
@@ -32,7 +33,7 @@ export default function Skills({ className = "" }: { className?: string }) {
     const categories = [...data].sort((a, b) => categoryOrder[a.title] - categoryOrder[b.title]);
 
     return (
-        <section className={`section skills ${className}`.trim()} id="skills">
+        <section className={`section skills ${className}`.trim()} id="skills">\n            <PixelField />
             <div className="container">
                 <div className="s-head reveal skill-head">
                     <span className="s-label mono">{t('skillsLabel')}</span>
