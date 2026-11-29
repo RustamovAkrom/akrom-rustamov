@@ -5516,3 +5516,12 @@ SCROLLBAR + MISC
 @media (hover: none) {
     .blog-post-card:hover { transform: none; }
 }
+
+
+.blog-hero__sub {
+    max-width: 66ch;
+    margin-top: 18px;
+    color: var(--muted);
+    font-size: .96rem;
+    line-height: 1.7;
+}
