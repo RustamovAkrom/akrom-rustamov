@@ -289,7 +289,10 @@
       "uuidDescription": "Brauzerning kriptografik random generatori yordamida UUID v4 yarating.",
       "urlTitle": "URL tahlilchisi",
       "urlShort": "URL · origin · path · query · fragment",
-      "urlDescription": "Absolute URL’ni protocol, host, port, path, query va fragment qismlariga ajrating."
+      "urlDescription": "Absolute URL’ni protocol, host, port, path, query va fragment qismlariga ajrating.",
+      "fileHashTitle": "Fayl hash’i",
+      "fileHashShort": "SHA-256 · SHA-384 · SHA-512 fayl yaxlitligi",
+      "fileHashDescription": "Yaxlitlikni tekshirish yoki artifact’larni solishtirish uchun lokal faylning kriptografik digest’ini hisoblaydi. Fayl brauzerda o‘qiladi va serverga yuklanmaydi."
     },
     "inputBase": "Kiritilgan sanoq tizimi",
     "numberInput": "Qiymat",
@@ -354,7 +357,12 @@
       "hash": "Fragment",
       "credentials": "User info"
     },
-    "backToCatalog": "Katalogni ochish"
+    "backToCatalog": "Katalogni ochish",
+    "fileHashInput": "Faylni tanlang",
+    "fileHashSize": "Tanlangan fayl: {size} MB",
+    "fileHashAction": "Fayl hash’ini hisoblash",
+    "fileHashHint": "Web Crypto faylni to‘liq xotiraga o‘qigani sababli limit 32 MB. Katta fayllar uchun streaming hash vositasidan foydalaning.",
+    "fileTooLarge": "Tanlangan fayl 32 MB limitdan katta."
   },
   "FocusAreas": {
     "eyebrow": "O‘ZARO BOG‘LIQ UCH YO‘NALISH",
