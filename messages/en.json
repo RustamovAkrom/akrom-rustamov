@@ -353,7 +353,8 @@
       "search": "Query string",
       "hash": "Fragment",
       "credentials": "User info"
-    }
+    },
+    "backToCatalog": "Open catalog"
   },
   "FocusAreas": {
     "eyebrow": "THREE CONNECTED PRACTICES",
