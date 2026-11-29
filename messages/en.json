@@ -164,7 +164,20 @@
   "GitHub": {
     "repositories": "Repositories",
     "followers": "Followers",
-    "following": "Following"
+    "following": "Following",
+    "activityTitle": "Recent public activity",
+    "publicOnly": "PUBLIC EVENTS",
+    "noActivity": "No recent public events are available.",
+    "events": {
+      "push": "Pushed commits to",
+      "create": "Created a branch or repository in",
+      "pullRequest": "Updated a pull request in",
+      "issue": "Worked on an issue in",
+      "star": "Starred",
+      "fork": "Forked",
+      "release": "Published a release in",
+      "other": "Activity in"
+    }
   },
   "CertificatesPage": {
     "eyebrow": "Certificates",
