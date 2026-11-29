@@ -353,7 +353,8 @@
       "search": "Query string",
       "hash": "Fragment",
       "credentials": "Учётные данные"
-    }
+    },
+    "backToCatalog": "Открыть каталог"
   },
   "FocusAreas": {
     "eyebrow": "ТРИ СВЯЗАННЫХ НАПРАВЛЕНИЯ",
