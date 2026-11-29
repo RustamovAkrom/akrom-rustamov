@@ -257,3 +257,11 @@
 @media (prefers-reduced-motion: reduce) {
   .page * { scroll-behavior: auto !important; animation-duration: .01ms !important; transition-duration: .01ms !important; }
 }
+
+
+.tool + .tool { margin-top: 18px; }
+.tool > .resultPanel { margin-top: 18px; }
+
+@media (prefers-reduced-motion: reduce) {
+  .tool, .toolbox { box-shadow: none; }
+}
