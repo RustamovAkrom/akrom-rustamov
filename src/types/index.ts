@@ -72,7 +72,10 @@ export interface Project {
   description: Localized;
   pills: string[];
   hue: number;
+  images: string[];
   github: string | null;
+  live: string | null;
+  stars: number | null;
   isPublic: boolean;
 }
 

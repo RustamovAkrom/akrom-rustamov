@@ -1,13 +1,12 @@
 'use client';
 
 import React from 'react';
-import { useData } from '@/hooks/useData';
 import { servicesData } from '@/lib/data';
 import type { LocalizedData, Service } from '@/types';
 import { useLocale, useTranslations } from 'next-intl';
 import type { AppLocale } from '@/i18n/routing';
 import { localizeClientData } from '@/lib/localize-client';
-import PixelField from '@/components/ui/PixelField';
+import PixelScene from '@/components/effects/PixelScene';
 
 const iconMap: Record<string, React.ReactNode> = {
     code: (
@@ -72,10 +71,11 @@ export default function Services({ className = "" }: { className?: string }) {
     const t = useTranslations('Sections');
     const locale = useLocale() as AppLocale;
     const fallback = localizeClientData(servicesData, locale);
-    const { data } = useData<LocalizedData<Service>[]>('/api/services', fallback);
+    const data = fallback as LocalizedData<Service>[];
 
     return (
-        <section className={`section services ${className}`.trim()} id="services">\n            <PixelField />
+        <section className={`section services ${className}`.trim()} id="services">
+            <PixelScene variant="city" />
             <div className="container">
                 <div className="s-head reveal">
                     <span className="s-label mono">{t('servicesLabel')}</span>

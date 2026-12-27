@@ -55,7 +55,7 @@ export default function CertificateActions({ cert }: Props) {
       <a
         className="cert-actions__button"
         href={cert.image}
-        download={`${cert.title}.jpg`}
+        download={`${cert.title}.webp`}
         aria-label={t('downloadCertificate', { title: cert.title })}
       >
         <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" aria-hidden="true">

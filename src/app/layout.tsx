@@ -1,18 +1,16 @@
 import type { Metadata } from "next";
-import { Syne, JetBrains_Mono } from "next/font/google";
+import { Manrope, JetBrains_Mono } from "next/font/google";
 import "./globals.css";
 import Providers from "./providers";
-import Cursor from "@/components/cursor/Cursor";
 
 const siteUrl = "https://akrom-rustamov.vercel.app";
 const siteName = "AKROM.DEV | Engineering & Security Lab";
 const siteDescription =
     "Akrom Rustamov builds backend systems and explores application security. Practical developer tools, engineering projects and technical research.";
 
-const syne = Syne({
+const manrope = Manrope({
     variable: "--font-syne",
-    subsets: ["latin"],
-    weight: ["400", "500", "600", "700", "800"],
+    subsets: ["latin", "cyrillic"],
 });
 
 const jetbrainsMono = JetBrains_Mono({
@@ -60,9 +58,9 @@ export const metadata: Metadata = {
         locale: "en_US",
         images: [
             {
-                url: "/about_me.jpg",
-                width: 736,
-                height: 1308,
+                url: "/about_me.webp",
+                width: 900,
+                height: 863,
                 alt: "Akrom Rustamov, Python Backend Developer",
             },
         ],
@@ -71,7 +69,7 @@ export const metadata: Metadata = {
         card: "summary_large_image",
         title: siteName,
         description: siteDescription,
-        images: ["/about_me.jpg"],
+        images: ["/about_me.webp"],
     },
 };
 
@@ -98,10 +96,8 @@ export default function RootLayout({
     children: React.ReactNode;
 }>) {
     return (
-        <html lang="en" className={`${syne.variable} ${jetbrainsMono.variable}`} data-theme="dark" data-scroll-behavior="smooth">
+        <html lang="en" className={`${manrope.variable} ${jetbrainsMono.variable}`} data-theme="dark" data-scroll-behavior="smooth">
             <head>
-                <link rel="preconnect" href="https://fonts.googleapis.com" />
-                <link rel="dns-prefetch" href="https://fonts.googleapis.com" />
                 <script
                     type="application/ld+json"
                     dangerouslySetInnerHTML={{ __html: JSON.stringify(personJsonLd) }}
@@ -110,9 +106,7 @@ export default function RootLayout({
             <body>
                 <Providers>
                     <div className="digital-background" aria-hidden="true" />
-                    <div className="grain" />
                     {children}
-                    <Cursor />
                 </Providers>
             </body>
         </html>

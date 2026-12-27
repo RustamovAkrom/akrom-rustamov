@@ -1,11 +1,10 @@
 'use client';
 
 import Image from 'next/image';
-import { useData } from '@/hooks/useData';
 import { skillsData } from '@/lib/data';
 import type { SkillCategory } from '@/types';
 import { useTranslations } from 'next-intl';
-import PixelField from '@/components/ui/PixelField';
+import PixelScene from '@/components/effects/PixelScene';
 
 const categoryKeys: Record<string, string> = {
     Frontend: 'skillCategoryFrontend',
@@ -29,11 +28,12 @@ function iconSlug(name: string) {
 
 export default function Skills({ className = "" }: { className?: string }) {
     const t = useTranslations('Sections');
-    const { data } = useData<SkillCategory[]>('/api/skills', skillsData);
+    const data: SkillCategory[] = skillsData;
     const categories = [...data].sort((a, b) => categoryOrder[a.title] - categoryOrder[b.title]);
 
     return (
-        <section className={`section skills ${className}`.trim()} id="skills">\n            <PixelField />
+        <section className={`section skills ${className}`.trim()} id="skills">
+            <PixelScene variant="rain" />
             <div className="container">
                 <div className="s-head reveal skill-head">
                     <span className="s-label mono">{t('skillsLabel')}</span>

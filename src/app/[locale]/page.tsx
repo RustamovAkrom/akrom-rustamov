@@ -1,6 +1,5 @@
-"use client";
-
-import { useEffect } from "react";
+import { setRequestLocale } from "next-intl/server";
+import type { AppLocale } from "@/i18n/routing";
 import Hero from "@/components/hero/Hero";
 import About from "@/components/sections/About";
 import Skills from "@/components/sections/Skills";
@@ -15,36 +14,26 @@ import Contact from "@/components/sections/Contact";
 import AppInit from "@/components/AppInit";
 import styles from "./page.module.css";
 
-export default function HomePage() {
-  useEffect(() => {
-    const observer = new IntersectionObserver(
-      (entries) => entries.forEach((entry) => {
-        if (entry.isIntersecting) {
-          entry.target.classList.add("section-visible");
-          observer.unobserve(entry.target);
-        }
-      }),
-      { threshold: 0.1, rootMargin: "0px 0px -60px 0px" },
-    );
-    document.querySelectorAll(".section-anim").forEach((element) => observer.observe(element));
-    return () => observer.disconnect();
-  }, []);
+export default async function HomePage({ params }: { params: Promise<{ locale: string }> }) {
+  const { locale } = await params;
+  setRequestLocale(locale as AppLocale);
 
+  // Every second section carries its own pixel-art scene.
   return (
     <>
       <AppInit />
-      <main className={`${styles.home} flex flex-col justify-center items-center`}>
+      <main className={styles.home}>
         <Hero />
-        <FocusAreas className="section-anim" />
-        <EngineeringWorkflow className="section-anim" />
-        <About className="section-anim" />
-        <Skills className="section-anim" />
-        <Portfolio className="section-anim" />
-        <Services className="section-anim" />
-        <BlogPreview className="section-anim" />
-        <Certificates className="section-anim" />
-        <FunFacts className="section-anim" />
-        <Contact className="section-anim" />
+        <FocusAreas />
+        <EngineeringWorkflow />
+        <About />
+        <Skills />
+        <Portfolio />
+        <Services />
+        <BlogPreview />
+        <Certificates />
+        <FunFacts />
+        <Contact />
       </main>
     </>
   );

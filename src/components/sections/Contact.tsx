@@ -2,11 +2,10 @@
 
 import { useState, type FormEvent } from "react";
 import { useTranslations } from "next-intl";
-import { useData } from "@/hooks/useData";
 import { contactData } from "@/lib/data";
 import type { ContactData } from "@/types";
 import styles from "./Contact.module.css";
-import PixelField from "@/components/ui/PixelField";
+import PixelScene from '@/components/effects/PixelScene';
 
 type SubmissionStatus = "idle" | "sending" | "success" | "error";
 type ContactMethod = "telegram" | "email" | "phone";
@@ -15,7 +14,7 @@ export default function Contact({ className = "" }: { className?: string }) {
   const t = useTranslations();
   const [status, setStatus] = useState<SubmissionStatus>("idle");
   const [contactMethod, setContactMethod] = useState<ContactMethod>("telegram");
-  const { data } = useData<ContactData>("/api/contact", contactData);
+  const data: ContactData = contactData;
 
   const handleSubmit = async (event: FormEvent<HTMLFormElement>) => {
     event.preventDefault();
@@ -52,7 +51,7 @@ export default function Contact({ className = "" }: { className?: string }) {
 
   return (
     <section className={`section contact ${styles.contact} ${className}`.trim()} id="contact">
-      <PixelField />
+      <PixelScene variant="waves" />
       <div className="container">
         <div className="contact-grid">
           <div className="contact-left">

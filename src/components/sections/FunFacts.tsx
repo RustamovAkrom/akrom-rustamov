@@ -1,7 +1,6 @@
-﻿'use client';
+'use client';
 
 import { useEffect, useRef } from 'react';
-import { useData } from '@/hooks/useData';
 import { funFactsData } from '@/lib/data';
 import type { FunFact, LocalizedData } from '@/types';
 import { useLocale, useTranslations } from 'next-intl';
@@ -69,7 +68,7 @@ export default function FunFacts({ className = "" }: { className?: string }) {
     const t = useTranslations('Sections');
     const locale = useLocale() as AppLocale;
     const fallback = localizeClientData(funFactsData, locale);
-    const { data } = useData<LocalizedData<FunFact>[]>('/api/funfacts', fallback);
+    const data = fallback as LocalizedData<FunFact>[];
 
     return (
         <section className={`section funfacts ${className}`.trim()} id="funfacts">

@@ -1,6 +1,5 @@
 'use client';
 
-import { useData } from '@/hooks/useData';
 import { certificatesData } from '@/lib/data';
 import type { LocalizedCertificate } from '@/types';
 import CertificateCard from '@/components/ui/CertificateCard';
@@ -11,19 +10,19 @@ import { Link } from '@/i18n/navigation';
 import { useLocale, useTranslations } from 'next-intl';
 import type { AppLocale } from '@/i18n/routing';
 import { localizeClientData } from '@/lib/localize-client';
-import PixelField from '@/components/ui/PixelField';
+import PixelScene from '@/components/effects/PixelScene';
 
 export default function Certificates({ className = "" }: { className?: string }) {
   const t = useTranslations();
   const locale = useLocale() as AppLocale;
   const fallback = localizeClientData(certificatesData, locale);
-  const { data } = useData<LocalizedCertificate[]>('/api/certificates', fallback);
+  const data = fallback as LocalizedCertificate[];
   const featured = data.filter((c) => c.featured).slice(0, 3);
   const [active, setActive] = useState<LocalizedCertificate | null>(null);
 
   return (
     <section className={`section certs ${className}`.trim()} id="certificates">
-      <PixelField />
+      <PixelScene variant="stars" />
       <div className="container">
         <div className="s-head reveal">
           <span className="s-label mono">{t('Sections.certificatesLabel')}</span>

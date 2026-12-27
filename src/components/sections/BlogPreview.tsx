@@ -1,5 +1,3 @@
-'use client';
-
 import { Link } from '@/i18n/navigation';
 import { useLocale, useTranslations } from 'next-intl';
 import { allPosts } from 'contentlayer/generated';
@@ -15,18 +13,6 @@ export default function BlogPreview({ className = "" }: { className?: string }) 
 
     return (
         <section className={`section blog ${className}`.trim()} id="blog">
-            <video
-                className="blog__video"
-                autoPlay
-                muted
-                loop
-                playsInline
-                preload="metadata"
-                poster="/images/avatar.png"
-                aria-hidden="true"
-            >
-                <source src="/world_video.mp4" type="video/mp4" />
-            </video>
             <div className="container">
                 <div className="s-head reveal">
                     <span className="s-label mono">{t("blogLabel")}</span>

@@ -2,7 +2,7 @@
 
 import { useTranslations } from "next-intl";
 import styles from "./EngineeringWorkflow.module.css";
-import PixelField from "@/components/ui/PixelField";
+import PixelScene from '@/components/effects/PixelScene';
 
 const steps = [
   { key: "understand", number: "01", code: "DISCOVERY" },
@@ -16,7 +16,7 @@ export default function EngineeringWorkflow({ className = "" }: { className?: st
 
   return (
     <section className={`section ${styles.section} ${className}`.trim()} aria-labelledby="engineering-workflow-title">
-      <PixelField />
+      <PixelScene variant="circuit" />
       <div className="container">
         <header className={styles.heading}>
           <p className={styles.eyebrow}>{t("eyebrow")}</p>

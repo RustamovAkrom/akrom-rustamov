@@ -1,7 +1,7 @@
 'use client';
 
 import Image from 'next/image';
-import aboutImage from '../../../public/about_me.png';
+import aboutImage from '../../../public/about_me.webp';
 import { aboutData } from '@/lib/data';
 import { useLocale, useTranslations } from 'next-intl';
 import type { AppLocale } from '@/i18n/routing';
