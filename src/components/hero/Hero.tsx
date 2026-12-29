@@ -1,49 +1,78 @@
+"use client";
+
+import { useEffect, useRef } from "react";
 import Image from "next/image";
 import { useTranslations } from "next-intl";
-import { Link } from "@/i18n/navigation";
 import avatarImage from "../../../public/images/avatar.webp";
-import HeroScene from "./HeroScene";
+import MatrixRain from "./MatrixRain";
 import styles from "./Hero.module.css";
-
-const chips = ["Python", "FastAPI", "Django", "PostgreSQL", "Redis", "Docker"];
-const ticker = [...chips, "Celery", "RabbitMQ", "NGINX", "Linux", "Go", "Burp Suite", "Wireshark", "Next.js"];
 
 export default function Hero() {
   const t = useTranslations("Hero");
+  const sectionRef = useRef<HTMLElement | null>(null);
+  const orbRef = useRef<HTMLDivElement | null>(null);
+
+  useEffect(() => {
+    const section = sectionRef.current;
+    const orb = orbRef.current;
+    if (!section || !orb) return;
+
+    // Pause the CSS animations once the hero is scrolled away.
+    const observer = new IntersectionObserver(([entry]) => {
+      section.dataset.paused = String(!entry.isIntersecting);
+    });
+    observer.observe(section);
+
+    const canTilt = window.matchMedia("(hover: hover) and (prefers-reduced-motion: no-preference)").matches;
+    let frameId = 0;
+    const onPointerMove = (event: PointerEvent) => {
+      window.cancelAnimationFrame(frameId);
+      frameId = window.requestAnimationFrame(() => {
+        orb.style.setProperty("--tilt-x", `${(event.clientX / window.innerWidth - 0.5) * 24}px`);
+        orb.style.setProperty("--tilt-y", `${(event.clientY / window.innerHeight - 0.5) * 24}px`);
+      });
+    };
+    if (canTilt) section.addEventListener("pointermove", onPointerMove, { passive: true });
+
+    return () => {
+      observer.disconnect();
+      window.cancelAnimationFrame(frameId);
+      section.removeEventListener("pointermove", onPointerMove);
+    };
+  }, []);
 
   return (
-    <section className={styles.hero} id="home">
-      <HeroScene />
+    <section className={styles.hero} id="home" ref={sectionRef}>
+      <MatrixRain />
       <div className={styles.inner}>
         <div className={styles.copy}>
-          <p className={styles.badge}><span />{t("availability")}</p>
-          <p className={styles.role}>{t("role")}</p>
-          <h1 className={styles.name}>Akrom<br /><span>Rustamov</span></h1>
-          <p className={styles.tag}>{t("tagline").replace("\n", " ")}</p>
+          <p className={styles.eyebrow}><span aria-hidden="true">&lt;</span>{t("role")}<span aria-hidden="true">/&gt;</span></p>
+          <h1 className={styles.name}>Akrom <span>Rustamov</span></h1>
+          <p className={styles.tag}>{t("tagline")}</p>
           <div className={styles.actions}>
-            <a href="#portfolio" className={styles.primary}>{t("projects")} →</a>
-            <Link href="/lab" className={styles.secondary}>{t("lab")}</Link>
-            <a href="/CV.pdf" target="_blank" rel="noopener" className={styles.secondary}>{t("downloadCv")}</a>
+            <a href="#portfolio" className={`btn solid ${styles.primary}`}>{t("projects")}</a>
+            <a href="#contact" className={`btn ghost ${styles.secondary}`}>{t("contact")}</a>
+            <a href="/CV.pdf" target="_blank" rel="noopener" className={`btn ghost ${styles.secondary}`}>{t("downloadCv")}</a>
           </div>
           <div className={styles.socials}>
-            <a href="https://github.com/RustamovAkrom" target="_blank" rel="noopener noreferrer">GitHub ↗</a>
-            <a href="https://profile.hackthebox.com/profile/019ff68d-b399-7237-a62e-b85bbafe0582" target="_blank" rel="noopener noreferrer">Hack The Box ↗</a>
+            <a href="https://github.com/RustamovAkrom" target="_blank" rel="noopener noreferrer">GitHub</a>
+            <a href="https://profile.hackthebox.com/profile/019ff68d-b399-7237-a62e-b85bbafe0582" target="_blank" rel="noopener noreferrer">Hack The Box</a>
           </div>
         </div>
-        <div className={styles.stage}>
-          <div className={styles.portrait}>
-            <Image src={avatarImage} alt="Akrom Rustamov" sizes="(max-width: 860px) 60vw, 340px" priority />
+        <div className={styles.orbWrap} ref={orbRef}>
+          <div className={styles.orb}>
+            <div className={styles.energy} />
+            <div className={styles.halo} />
+            <div className={styles.halo} />
+            <div className={styles.halo} />
+            <div className={styles.core}>
+              <Image src={avatarImage} alt="Akrom Rustamov" sizes="(max-width: 760px) 290px, 390px" priority />
+            </div>
           </div>
-          <ul className={styles.orbit} aria-hidden="true">
-            {chips.map((chip, index) => (
-              <li key={chip} style={{ "--i": index } as React.CSSProperties}><span>{chip}</span></li>
-            ))}
-          </ul>
+          <p className={styles.badge}><span />{t("availability")}</p>
         </div>
       </div>
-      <div className={styles.ticker} aria-hidden="true">
-        <div>{[...ticker, ...ticker].map((item, index) => <span key={index}>{item}</span>)}</div>
-      </div>
+      <div className={styles.scrollHint} aria-hidden="true"><div />{t("scroll")}</div>
     </section>
   );
 }
